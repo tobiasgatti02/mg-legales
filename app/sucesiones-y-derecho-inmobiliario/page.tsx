@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { TestimonialsCarousel } from "@/components/testimonials-carousel"
 import { WhatsAppForm } from "@/components/whatsapp-form"
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { MessageCircle, Phone, CheckCircle, Home, Users, Scale, MapPin } from "lucide-react"
 import Image from "next/image"
 export const metadata: Metadata = {
@@ -53,6 +54,44 @@ const motivos = [
   "Estrategias claras desde el inicio",
   "Enfoque práctico: soluciones concretas sin vueltas",
   "Honorarios y costos claros",
+]
+
+const preguntasFrecuentes = [
+  {
+    question: "¿Qué documentación básica se necesita?",
+    answer:
+      "Se requiere la partida de defunción original, el DNI de los herederos, actas que acrediten el vínculo (libreta o certificado de matrimonio, actas de nacimiento) y los títulos de propiedad o escrituras de los bienes.",
+  },
+  {
+    question: "¿Qué pasa si un heredero no quiere iniciar el trámite o no está de acuerdo?",
+    answer:
+      "No es necesario que todos los herederos firmen para iniciar el proceso. Cualquier heredero puede presentarse por su cuenta y el juez notificará a los demás para que se presenten a ejercer sus derechos.",
+  },
+  {
+    question: "¿Quiénes pueden iniciar el juicio sucesorio?",
+    answer:
+      "El cónyuge, los herederos y legatarios; el albacea; los acreedores de la persona fallecida y los acreedores de quienes heredan; y todos los que tengan en la sucesión algún derecho declarado por ley.",
+  },
+  {
+    question: "¿Dónde se realiza el trámite?",
+    answer:
+      "El lugar lo define el último domicilio legal que tenía la persona fallecida, sin importar en qué provincia o país se encuentren los bienes.",
+  },
+  {
+    question: "¿Qué es el tracto abreviado?",
+    answer:
+      "Cuando todas las personas que heredan están de acuerdo en vender uno o todos los inmuebles que integran el sucesorio, estos pueden ser transferidos por tracto abreviado. De esta manera, se ahorra la inscripción del inmueble a nombre de los herederos y se inscribe directamente a nombre del comprador.",
+  },
+  {
+    question: "¿Qué es la Declaratoria de Herederos?",
+    answer:
+      "Es la resolución que dicta un juez reconociendo formalmente a las personas que acreditan el vínculo como los legítimos herederos del fallecido.",
+  },
+  {
+    question: "¿Qué ocurre si hay bienes en distintas jurisdicciones?",
+    answer:
+      'El proceso central se tramita en el último domicilio del fallecido. Si hay inmuebles en otra provincia, se realiza un trámite complementario llamado "oficio ley 22.172" para inscribirlos en esa jurisdicción.',
+  },
 ]
 
 const opiniones = [
@@ -114,7 +153,7 @@ export default function SucesionesInmobiliarioPage() {
                     className="flex items-center gap-2"
                   >
                     <MessageCircle className="w-5 h-5" />
-                    Consultar por WhatsApp
+                    Consulta por WhatsApp
                   </a>
                 </Button>
 
@@ -185,13 +224,40 @@ export default function SucesionesInmobiliarioPage() {
         </div>
       </section>
 
+      <section id="preguntas" className="py-20 md:py-10 bg-white">
+        <div className="max-w-3xl mx-auto text-center mb-16 px-4">
+          <h2 className="font-sans text-3xl md:text-5xl font-bold text-[#0B3C5D] mb-6 text-balance">
+            Preguntas Frecuentes
+          </h2>
+
+          <div className="max-w-3xl mx-auto">
+            <Accordion type="single" collapsible className="w-full space-y-4">
+              {preguntasFrecuentes.map((faq, index) => (
+                <AccordionItem
+                  key={faq.question}
+                  value={`item-${index}`}
+                  className="border border-[#0B3C5D]/15 rounded-lg px-6 transition-all duration-300 hover:border-[#0B3C5D] data-[state=open]:border-[#0B3C5D] data-[state=open]:shadow-md last:border-b"
+                >
+                  <AccordionTrigger className="text-left font-semibold text-[#1A1A1A] hover:text-[#0B3C5D] hover:no-underline py-5">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-[#333333] text-left leading-relaxed pb-5">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
       <section className="py-12 md:py-16 bg-[#F5F7FA]">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <div className="mb-12 flex justify-center">
               <Button
                 size="lg"
-                className="text-lg px-8 py-6 bg-[#0B3C5D] hover:bg-[#1E3A5F]"
+                className="text-lg px-8 py-6 w-full sm:w-auto bg-[#0B3C5D] hover:bg-[#1E3A5F]"
                 asChild
               >
                 <a
@@ -201,7 +267,7 @@ export default function SucesionesInmobiliarioPage() {
                   className="flex items-center gap-2"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  Consultar por WhatsApp
+                  Consulta por WhatsApp
                 </a>
               </Button>
             </div>
