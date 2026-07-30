@@ -16,23 +16,10 @@
 
 ## 🔧 Configuración Pendiente (IMPORTANTE)
 
-### 1. Actualizar Números de Contacto
+### 1. Número de contacto
 
-**Archivos a modificar:**
-- `/app/amparos-de-salud/page.tsx`
-- `/app/gracias/page.tsx`
-
-**Buscar y reemplazar:**
-```
-5492914000000
-```
-
-**Con el número real en formato internacional:**
-```
-5492914XXXXXX  (Ejemplo: 549291XXXXXXX para Bahía Blanca)
-```
-
-> **Formato**: `549` + código de área sin 0 + número sin 15
+Todos los enlaces de WhatsApp, llamadas y formularios están configurados con el
+celular de Agustín Gatti: `5492916482826`.
 
 ### 2. Configurar Formulario de Contacto
 

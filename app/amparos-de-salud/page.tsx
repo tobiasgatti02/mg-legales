@@ -89,7 +89,7 @@ export default function AmparosDeSaludPage() {
                 asChild
               >
                 <a 
-                  href="https://wa.me/542915041220?text=Hola%2C%20necesito%20consultar%20por%20un%20amparo%20de%20salud" 
+                  href="https://wa.me/5492916482826?text=Hola%2C%20necesito%20consultar%20por%20un%20amparo%20de%20salud"
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
@@ -105,7 +105,7 @@ export default function AmparosDeSaludPage() {
                 className="text-lg px-8 py-6 w-full sm:w-auto"
                 asChild
               >
-                <a href="tel:+542915041220" className="flex items-center gap-2">
+                <a href="tel:+5492916482826" className="flex items-center gap-2">
                   <Phone className="w-5 h-5" />
                   Llamar Ahora
                 </a>
@@ -160,7 +160,7 @@ export default function AmparosDeSaludPage() {
               <div className="p-6 bg-background/60 rounded-lg border-2">
                 <h3 className="font-sans text-xl font-bold text-foreground mb-2">Estudio Jurídico Mazzarini-Gatti</h3>
                 <p className="text-sm text-muted-foreground">Berutti 323, Bahia Blanca, Provincia de Buenos Aires</p>
-                <p className="text-sm text-muted-foreground">Tel: <a href="tel:+54 9 291 648-1220" className="text-primary">+54 9 291 648 1220</a></p>
+                <p className="text-sm text-muted-foreground">Tel: <a href="tel:+5492916482826" className="text-primary">+54 9 291 648-2826</a></p>
               </div>
 
               <div>
@@ -251,10 +251,9 @@ export default function AmparosDeSaludPage() {
               <CardContent className="p-8">
                 <WhatsAppForm
                   className="space-y-6"
-                  phoneNumber="5492915041220"
+                  phoneNumber="5492916482826"
                   phoneMap={{
                     gatti: "5492916482826",
-                    mazzarini: "5492915041220",
                   }}
                   intro="Hola, me interesa consultar sobre un Amparo de Salud"
                   fieldLabels={{
@@ -339,7 +338,6 @@ export default function AmparosDeSaludPage() {
                         Seleccionar abogado
                       </option>
                       <option value="gatti">Agustin Gatti</option>
-                      <option value="mazzarini">Agustin Mazzarini</option>
                     </select>
                   </div>
 
@@ -374,18 +372,18 @@ export default function AmparosDeSaludPage() {
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="flex-1 text-lg" asChild>
                 <a 
-                  href="https://wa.me/5492915041220?text=Hola%2C%20necesito%20consultar%20sobre%20un%20amparo%20de%20salud" 
+                  href="https://wa.me/5492916482826?text=Hola%2C%20necesito%20consultar%20sobre%20un%20amparo%20de%20salud"
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  WhatsApp - Agustín Mazzarini
+                  WhatsApp - Agustín Gatti
                 </a>
               </Button>
 
               <Button size="lg" variant="outline" className="flex-1 text-lg" asChild>
-                <a href="tel:+5492915041220" className="flex items-center gap-2">
+                <a href="tel:+5492916482826" className="flex items-center gap-2">
                   <Phone className="w-5 h-5" />
                   Llamar ahora
                 </a>

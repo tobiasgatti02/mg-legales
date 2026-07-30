@@ -62,7 +62,7 @@ El formulario usa Formspree para enviar emails. Para configurarlo:
 
 Actualizar los números de contacto en:
 - `/app/amparos-de-salud/page.tsx`
-- Buscar `5492914000000` y reemplazar con el número real (formato: código país + código área + número)
+- El número de contacto configurado es `5492916482826` (Agustín Gatti).
 
 ## 📁 Estructura del Proyecto
 

@@ -163,7 +163,7 @@ export default function SucesionesInmobiliarioPage() {
                   className="text-lg px-8 py-6 w-full sm:w-auto border-2 border-[#0B3C5D] text-[#0B3C5D] hover:bg-[#0B3C5D]/5"
                   asChild
                 >
-                  <a href="tel:+542916482826" className="flex items-center gap-2">
+                  <a href="tel:+5492916482826" className="flex items-center gap-2">
                     <Phone className="w-5 h-5" />
                     Llamar ahora
                   </a>
@@ -304,7 +304,6 @@ export default function SucesionesInmobiliarioPage() {
                   phoneNumber="5492916482826"
                   phoneMap={{
                     gatti: "5492916482826",
-                    mazzarini: "5492915041220",
                   }}
                   intro="Hola, me interesa consultar sobre Sucesiones y Derecho Inmobiliario"
                   fieldLabels={{
@@ -353,7 +352,6 @@ export default function SucesionesInmobiliarioPage() {
                         Seleccionar abogado
                       </option>
                       <option value="gatti">Agustin Gatti</option>
-                      <option value="mazzarini">Agustin Mazzarini</option>
                     </select>
                   </div>
 

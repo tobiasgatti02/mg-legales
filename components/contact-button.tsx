@@ -19,8 +19,8 @@ export function ContactButton({
   className = "",
   children 
 }: ContactButtonProps) {
-  const whatsappNumber = "+54 9 291 648-2826" // Actualizar con número real
-  const phoneNumber = "+54 9 291 648-2826" // Actualizar con número real
+  const whatsappNumber = "5492916482826"
+  const phoneNumber = "+5492916482826"
   
   const handleClick = () => {
     // Trackear conversión en Google Ads vía GTM

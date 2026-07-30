@@ -9,7 +9,7 @@ export function WhatsAppFloat() {
   
   // Configuración según la página actual
   const isAccidentesPage = pathname === "/accidentes-de-trabajo"
-  const phoneNumber = isAccidentesPage ?  "542915041220" : "542915041220"
+  const phoneNumber = "5492916482826"
   const message = encodeURIComponent(
     isAccidentesPage 
       ? "Hola, necesito consultar por un accidente de trabajo" 

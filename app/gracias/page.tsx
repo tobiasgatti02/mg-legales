@@ -46,7 +46,7 @@ export default function GraciasPage() {
                   asChild
                 >
                   <a 
-                    href="https://wa.me/5492914000000?text=Hola%2C%20necesito%20consultar%20por%20un%20amparo%20de%20salud" 
+                    href="https://wa.me/5492916482826?text=Hola%2C%20necesito%20consultar%20por%20un%20amparo%20de%20salud"
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="flex items-center gap-2"
@@ -61,7 +61,7 @@ export default function GraciasPage() {
                   variant="outline"
                   asChild
                 >
-                  <a href="tel:+54 9 291 648 1220" className="flex items-center gap-2">
+                  <a href="tel:+5492916482826" className="flex items-center gap-2">
                     <Phone className="w-5 h-5" />
                     Llamar Ahora
                   </a>
