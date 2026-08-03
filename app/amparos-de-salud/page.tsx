@@ -102,7 +102,7 @@ export default function AmparosDeSaludPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Button 
                 size="lg" 
-                className="text-lg px-8 py-6 w-full sm:w-auto"
+                className="text-xl px-10 py-8 min-h-16 w-full sm:min-w-72 sm:w-auto font-semibold"
                 asChild
               >
                 <a 
@@ -111,7 +111,7 @@ export default function AmparosDeSaludPage() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2"
                 >
-                  <MessageCircle className="w-5 h-5" />
+                  <MessageCircle className="w-6 h-6" />
                   Consulta por WhatsApp
                 </a>
               </Button>
@@ -119,11 +119,11 @@ export default function AmparosDeSaludPage() {
               <Button 
                 size="lg" 
                 variant="outline" 
-                className="text-lg px-8 py-6 w-full sm:w-auto"
+                className="text-xl px-10 py-8 min-h-16 w-full sm:min-w-72 sm:w-auto font-semibold"
                 asChild
               >
                 <a href="tel:+5492916482826" className="flex items-center gap-2">
-                  <Phone className="w-5 h-5" />
+                  <Phone className="w-6 h-6" />
                   Llamar Ahora
                 </a>
               </Button>

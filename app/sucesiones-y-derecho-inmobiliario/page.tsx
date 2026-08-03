@@ -140,19 +140,19 @@ export default function SucesionesInmobiliarioPage() {
                 ¿Tenés un problema con un inmueble, una herencia o una sucesión y no sabés por dónde empezar? Como abogados de derecho sucesorio, te ayudamos con una solución clara, rápida y legalmente segura. Atención en Bahía Blanca y toda la Provincia de Buenos Aires, con gestión legal presencial y online.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
                 <Button
                   size="lg"
-                  className="text-lg px-8 py-6 w-full sm:w-auto bg-[#0B3C5D] hover:bg-[#1E3A5F]"
+                  className="min-h-16 w-full px-10 py-5 text-xl font-semibold sm:w-auto sm:min-w-72 bg-[#0B3C5D] hover:bg-[#1E3A5F]"
                   asChild
                 >
                   <a
                     href="https://wa.me/5492916482826?text=Hola%2C%20quiero%20consultar%20por%20sucesiones%20y%20derecho%20inmobiliario"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2"
+                    className="flex items-center justify-center gap-3"
                   >
-                    <MessageCircle className="w-5 h-5" />
+                    <MessageCircle className="w-6 h-6" />
                     Consulta por WhatsApp
                   </a>
                 </Button>
@@ -160,11 +160,11 @@ export default function SucesionesInmobiliarioPage() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="text-lg px-8 py-6 w-full sm:w-auto border-2 border-[#0B3C5D] text-[#0B3C5D] hover:bg-[#0B3C5D]/5"
+                  className="min-h-16 w-full px-10 py-5 text-xl font-semibold sm:w-auto sm:min-w-60 border-2 border-[#0B3C5D] text-[#0B3C5D] hover:bg-[#0B3C5D]/5"
                   asChild
                 >
-                  <a href="tel:+5492916482826" className="flex items-center gap-2">
-                    <Phone className="w-5 h-5" />
+                  <a href="tel:+5492916482826" className="flex items-center justify-center gap-3">
+                    <Phone className="w-6 h-6" />
                     Llamar ahora
                   </a>
                 </Button>
