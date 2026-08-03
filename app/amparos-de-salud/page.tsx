@@ -11,11 +11,11 @@ import { Shield, Clock, Award, Phone, MessageCircle, CheckCircle } from "lucide-
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 
 export const metadata: Metadata = {
-  title: "Amparos de Salud — MG Abogados Bahía Blanca | Amparo por medicación y tratamientos",
-  description: "Abogados especializados en amparos de salud en Bahía Blanca. Defendemos tu derecho a recibir medicamentos, tratamientos y coberturas médicas. Consulta inmediata.",
+  title: "Abogado de Amparos de Salud en Bahía Blanca | MG Legales",
+  description: "Abogado de amparos de salud en Bahía Blanca. Reclamos a obras sociales y prepagas por medicamentos, tratamientos y otras coberturas médicas.",
   openGraph: {
-    title: "Amparos de Salud — MG Abogados Bahía Blanca",
-    description: "Abogados especializados en amparos de salud. Defendemos tu derecho a recibir medicamentos y tratamientos.",
+    title: "Abogado de Amparos de Salud en Bahía Blanca | MG Legales",
+    description: "Recursos de amparo y reclamos a obras sociales y prepagas para defender tu derecho a la salud.",
     type: "website",
     url: "https://www.mglegales.com/amparos-de-salud",
   },
@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     "abogados amparos bahia blanca",
     "amparo medicamentos",
     "obras sociales negadas",
+    "abogado derecho a la salud bahia blanca",
+    "reclamos obras sociales y prepagas bahia blanca",
   ],
   alternates: {
     canonical: "https://www.mglegales.com/amparos-de-salud",
@@ -69,16 +71,17 @@ export default function AmparosDeSaludPage() {
           <div className="max-w-4xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-6">
               <Shield className="w-5 h-5 text-primary" />
-              <span className="text-sm font-semibold text-primary">Especialistas en Amparos de Salud</span>
+              <span className="text-sm font-semibold text-primary">Abogado de Amparos de Salud en Bahía Blanca</span>
             </div>
             
             <h1 className="font-sans text-4xl md:text-6xl font-bold text-foreground mb-6 text-balance">
-              ¿Tu Obra Social o Prepaga te negó una prestación médica o tratamiento ?
+              Recurso de Amparo de Salud en Bahía Blanca
             </h1>
             
             <p className="text-xl md:text-2xl text-muted-foreground mb-8 text-pretty leading-relaxed">
-             <span className="text-foreground font-semibold"> Atención en Bahía Blanca y toda la Provincia de Buenos Aires. </span>
-                Gestión legal rápida, presencial y Online.
+              ¿Tu obra social o prepaga te negó una prestación médica o tratamiento? Defendemos tu derecho a la salud mediante reclamos y acciones de amparo.
+              <span className="block text-foreground font-semibold mt-2">Atención en Bahía Blanca y toda la Provincia de Buenos Aires.</span>
+              Gestión legal rápida, presencial y online.
             </p>
    
 
@@ -121,8 +124,11 @@ export default function AmparosDeSaludPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="font-sans text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">
-              Casos que Resolvemos
+              Reclamos a Obras Sociales y Prepagas
             </h2>
+            <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-8">
+              Intervenimos cuando una obra social o empresa de medicina prepaga vulnera el derecho a la salud al negar o demorar una cobertura indicada.
+            </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {casos.map((caso, index) => (
@@ -197,7 +203,7 @@ export default function AmparosDeSaludPage() {
             "telephone": "+54 9 291 648-2826",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "Av. Alem 123",
+              "streetAddress": "Berutti 323",
               "addressLocality": "Bahía Blanca",
               "addressRegion": "Buenos Aires",
               "postalCode": "8000",

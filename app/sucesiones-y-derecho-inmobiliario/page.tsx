@@ -11,13 +11,13 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { MessageCircle, Phone, CheckCircle, Home, Users, Scale, MapPin } from "lucide-react"
 import Image from "next/image"
 export const metadata: Metadata = {
-  title: "Sucesiones y Derecho Inmobiliario — MG Abogados Bahía Blanca",
+  title: "Abogado de Sucesiones y Herencias en Bahía Blanca | MG Legales",
   description:
-    "Abogado de Sucesiones y Derecho Inmobiliario en Bahía Blanca. Resolvé tu situación legal de forma rápida y segura con atención presencial y online.",
+    "Abogado de derecho sucesorio en Bahía Blanca. Asesoramiento en herencias, declaratoria de herederos, división de bienes e inscripción de inmuebles.",
   openGraph: {
-    title: "Sucesiones y Derecho Inmobiliario — MG Abogados Bahía Blanca",
+    title: "Abogado de Sucesiones y Herencias en Bahía Blanca | MG Legales",
     description:
-      "Asesoramiento en sucesiones, inmuebles, contratos, usucapión y conflictos de posesión en Bahía Blanca y toda la provincia.",
+      "Asesoramiento en derecho sucesorio, herencias e inmuebles en Bahía Blanca y toda la provincia de Buenos Aires.",
     type: "website",
     url: "https://www.mglegales.com/sucesiones-y-derecho-inmobiliario",
   },
@@ -131,13 +131,13 @@ export default function SucesionesInmobiliarioPage() {
 
             <div className="text-center">
               <h1 className="font-sans text-4xl md:text-6xl font-bold text-[#0B3C5D] mb-4 text-balance">
-                Abogado Sucesiones y Derecho Inmobiliario
+                Abogado de Sucesiones, Herencias y Derecho Inmobiliario en Bahía Blanca
               </h1>
               <p className="text-xl md:text-2xl font-semibold text-[#1A1A1A] mb-6">
                 Resolvé tu situación legal de forma rápida y segura
               </p>
               <p className="text-lg md:text-xl text-[#333333] leading-relaxed max-w-4xl mx-auto mb-10">
-                ¿Tenés un problema con un inmueble o una sucesión y no sabés por dónde empezar? En MG Abogados te ayudamos a encontrar una solución clara, rápida y legalmente segura. Atención en Bahía Blanca y toda la Provincia de Buenos Aires, con gestión legal presencial y online.
+                ¿Tenés un problema con un inmueble, una herencia o una sucesión y no sabés por dónde empezar? Como abogados de derecho sucesorio, te ayudamos con una solución clara, rápida y legalmente segura. Atención en Bahía Blanca y toda la Provincia de Buenos Aires, con gestión legal presencial y online.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
@@ -184,10 +184,10 @@ export default function SucesionesInmobiliarioPage() {
                 <CardContent className="p-8">
                   <div className="flex items-center gap-3 mb-6">
                     <Users className="w-7 h-7 text-[#0B3C5D]" />
-                    <h3 className="font-sans text-2xl font-bold text-[#0B3C5D]">Sucesiones</h3>
+                    <h3 className="font-sans text-2xl font-bold text-[#0B3C5D]">Sucesiones y herencias</h3>
                   </div>
                   <p className="text-[#333333] mb-5 leading-relaxed">
-                    Acompañamiento en cada etapa de la sucesión con claridad, profesionalismo y humanidad.
+                    Asesoramiento de un abogado de sucesiones en cada etapa de la herencia, con claridad, profesionalismo y humanidad.
                   </p>
                   <ul className="space-y-3">
                     {serviciosSucesiones.map((servicio) => (

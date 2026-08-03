@@ -2,11 +2,11 @@ import type { Metadata } from "next"
 import SucesionesInmobiliarioPage from "../sucesiones-y-derecho-inmobiliario/page"
 
 export const metadata: Metadata = {
-  title: "Abogados Bahia Blanca - Sucesiones",
+  title: "Abogado de Sucesiones y Herencias en Bahía Blanca | MG Legales",
   description:
-    "Abogados de sucesiones en Bahía Blanca. Declaratoria de herederos, inscripción de inmuebles, división de bienes y acuerdos entre herederos.",
+    "Abogado de derecho sucesorio en Bahía Blanca. Asesoramiento en herencias, declaratoria de herederos, división de bienes e inscripción de inmuebles.",
   alternates: {
-    canonical: "https://www.mglegales.com/sucesiones",
+    canonical: "https://www.mglegales.com/sucesiones-y-derecho-inmobiliario",
   },
 }
 
