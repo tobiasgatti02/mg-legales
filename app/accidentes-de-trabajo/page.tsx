@@ -8,7 +8,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { WhatsAppForm } from "@/components/whatsapp-form"
-import { Shield, Clock, AlertTriangle, Phone, MessageCircle, CheckCircle, HardHat, FileWarning, Activity, Stethoscope } from "lucide-react"
+import { Shield, Clock, AlertTriangle, Phone, MessageCircle, CheckCircle, HardHat, FileWarning, Activity, Stethoscope, Star } from "lucide-react"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 
 export const metadata: Metadata = {
@@ -232,6 +232,36 @@ export default function AccidentesDeTrabajoPage() {
 
 
 
+
+      {/* Opiniones */}
+      <section className="py-12 md:py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-sans text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">
+              Opiniones de nuestros clientes
+            </h2>
+
+            <Card className="border-2 border-orange-500/20 shadow-sm">
+              <CardContent className="p-6 md:p-8">
+                <div className="flex items-center gap-1 mb-4" aria-label="Calificación: 5 de 5 estrellas">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} className="h-5 w-5 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+
+                <blockquote className="text-base md:text-lg text-foreground leading-relaxed mb-5">
+                  “Excelentes profesionales, comprometidos con la gente, manejan buena comunicación y tienen mucha predisposición para trabajar y para resolver; son honestos sobre todo. En mi caso tuve un problema laboral y ellos hicieron posible el acuerdo para que mi exempleador cumpliera con el pago correspondiente. Mis respetos a estos profesionales. Muchas gracias.”
+                </blockquote>
+
+                <div>
+                  <p className="font-semibold text-foreground">Gabriela Rodriguez</p>
+                  <p className="text-sm text-muted-foreground">Reseña de Google</p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
 
       {/* FAQs */}
       <section className="py-12 md:py-20 bg-secondary/10">

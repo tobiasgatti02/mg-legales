@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { WhatsAppForm } from "@/components/whatsapp-form"
+import { TestimonialsCarousel } from "@/components/testimonials-carousel"
 import { Shield, Clock, Award, Phone, MessageCircle, CheckCircle } from "lucide-react"
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
 
@@ -57,6 +58,19 @@ const beneficios = [
     title: "Respuesta Inmediata",
     description: "Atención rápida y prioritaria",
   }
+]
+
+const opiniones = [
+  {
+    name: "Flor M.D",
+    date: "Reseña de Google",
+    text: "Excelente atención. Gracias por ayudarnos y asesorarnos en todo momento. No solo lograron que la obra social de mi hermano responda, sino que también se preocuparon por resolver cada complicación que surgió en el proceso. Muy agradecidos con el estudio.",
+  },
+  {
+    name: "Carina Solbes",
+    date: "Reseña de Google",
+    text: "Excelente la atención y el compromiso de Agustín. Me contacté con él y realizó un amparo contra PAMI, resultando favorable para nosotros.",
+  },
 ]
 
 export default function AmparosDeSaludPage() {
@@ -141,6 +155,19 @@ export default function AmparosDeSaludPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Opiniones */}
+      <section className="py-12 md:py-20 bg-secondary/10">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-sans text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">
+              Opiniones sobre nuestros Amparos de Salud
+            </h2>
+            <TestimonialsCarousel items={opiniones} />
           </div>
         </div>
       </section>
