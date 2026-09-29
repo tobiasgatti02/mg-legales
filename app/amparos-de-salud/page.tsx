@@ -1,5 +1,6 @@
 
 import { Metadata } from "next"
+import Image from "next/image"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -8,8 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { WhatsAppForm } from "@/components/whatsapp-form"
 import { TestimonialsCarousel } from "@/components/testimonials-carousel"
-import { Shield, Clock, Award, Phone, MessageCircle, CheckCircle } from "lucide-react"
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
+import { Shield, Phone, MessageCircle, CheckCircle } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Abogado de Amparos de Salud en Bahía Blanca | MG Legales",
@@ -47,19 +47,6 @@ const casos = [
   "Prótesis y dispositivos médicos",
 ]
 
-const beneficios = [
-  {
-    icon: Shield,
-    title: "Experiencia en Bahía Blanca",
-    description: "Experiencia defendiendo pacientes en Bahía Blanca y zona. Casos ganados contra IOMA, OSDE, Swiss Medical y más",
-  },
-  {
-    icon: Clock,
-    title: "Respuesta Inmediata",
-    description: "Atención rápida y prioritaria",
-  }
-]
-
 const opiniones = [
   {
     name: "Flor M.D",
@@ -75,11 +62,12 @@ const opiniones = [
 
 export default function AmparosDeSaludPage() {
   return (
-    <main className="min-h-screen">
+    <main className="practice-page min-h-screen">
       <Navbar />
       
       {/* Hero Section */}
-      <section className="pt-24 md:pt-32 pb-12 md:pb-20 bg-linear-to-br from-primary/5 via-background to-secondary/20">
+      <section className="relative pt-24 md:pt-32 pb-12 md:pb-20 bg-linear-to-br from-primary/5 via-background to-secondary/20">
+        <Image src="/salud.jpg" alt="Estetoscopio sobre documentación médica" fill priority sizes="(max-width: 800px) 100vw, 36vw" className="absolute object-cover" />
       
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
@@ -216,50 +204,6 @@ export default function AmparosDeSaludPage() {
         </div>
       </section>
 
-      {/* Schema JSON-LD para LocalBusiness + Reviews */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LegalService",
-            "name": "MG Abogados - Amparos de Salud",
-            "image": "https://www.mglegales.com/logo.png",
-            "@id": "https://www.mglegales.com/amparos-de-salud",
-            "url": "https://www.mglegales.com/amparos-de-salud",
-            "telephone": "+54 9 291 648-2826",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Berutti 323",
-              "addressLocality": "Bahía Blanca",
-              "addressRegion": "Buenos Aires",
-              "postalCode": "8000",
-              "addressCountry": "AR"
-            },
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "5",
-              "ratingCount": "128"
-            },
-            "review": [
-              {
-                "@type": "Review",
-                "author": "María G.",
-                "datePublished": "2025-09-12",
-                "reviewBody": "Me ayudaron a obtener un medicamento que mi obra social me negaba. Rápidos y profesionales.",
-                "reviewRating": {"@type": "Rating","ratingValue": "5"}
-              },
-              {
-                "@type": "Review",
-                "author": "Fernando R.",
-                "datePublished": "2025-07-02",
-                "reviewBody": "Presentaron una medida cautelar y en pocos días la cobertura fue otorgada. Excelente acompañamiento.",
-                "reviewRating": {"@type": "Rating","ratingValue": "5"}
-              }
-            ]
-          }),
-        }}
-      />
 
       {/* Casos que Resolvemos */}
      

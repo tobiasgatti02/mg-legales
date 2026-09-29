@@ -9,18 +9,23 @@ export function WhatsAppFloat() {
   
   // Configuración según la página actual
   const isAccidentesPage = pathname === "/accidentes-de-trabajo"
+  const isSucesionesPage = ["/sucesiones-y-derecho-inmobiliario", "/sucesiones", "/inmobiliario", "/derechos-posesorios", "/usucapion"].includes(pathname)
   const phoneNumber = "5492916482826"
   const message = encodeURIComponent(
     isAccidentesPage 
       ? "Hola, necesito consultar por un accidente de trabajo" 
-      : "Hola, necesito consultar por un amparo de salud"
+      : isSucesionesPage
+        ? "Hola, quiero consultar por sucesiones y derecho inmobiliario"
+        : pathname === "/" || pathname === "/otros-servicios"
+          ? "Hola, me gustaría obtener más información sobre sus servicios"
+          : "Hola, necesito consultar por un amparo de salud"
   )
   const url = `https://wa.me/${phoneNumber}?text=${message}`
 
   const handleClick = () => {
     try {
       trackConversion('whatsapp_click', { location: window.location.pathname })
-    } catch (e) {
+    } catch {
       // noop
     }
   }

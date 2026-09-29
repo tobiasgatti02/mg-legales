@@ -8,8 +8,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { WhatsAppForm } from "@/components/whatsapp-form"
-import { Shield, Clock, AlertTriangle, Phone, MessageCircle, CheckCircle, HardHat, FileWarning, Activity, Stethoscope, Star } from "lucide-react"
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
+import { Shield, Clock, AlertTriangle, Phone, MessageCircle, HardHat, FileWarning, Activity, Stethoscope, Star } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Abogados Bahia Blanca - Accidente de Trabajo ART",
@@ -117,7 +116,7 @@ const faqs = [
 
 export default function AccidentesDeTrabajoPage() {
   return (
-    <main className="min-h-screen">
+    <main className="practice-page min-h-screen">
       <Navbar />
       
       {/* Hero Section */}
@@ -165,14 +164,7 @@ export default function AccidentesDeTrabajoPage() {
                 </a>
               </Button>
               
-              <Button 
-                size="lg" 
-                variant="outline" 
-                className="text-xl px-10 py-7 w-full sm:w-auto bg-background border-2 border-orange-600 text-orange-600 hover:bg-orange-50 shadow-lg hover:shadow-xl transition-all"
-                asChild
-              >
-                
-              </Button>
+
             </div>
           </div>
         </div>
@@ -274,18 +266,18 @@ export default function AccidentesDeTrabajoPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
               {/* FAQs Accordion */}
               <div>
-                <Accordion type="single" collapsible className="w-full">
-                  {faqs.map((faq, index) => (
-                    <AccordionItem key={index} value={`item-${index}`}>
-                      <AccordionTrigger className="text-left text-lg">
+                <div className="faq-list">
+                  {faqs.map((faq) => (
+                    <details key={faq.pregunta} className="faq-item">
+                      <summary className="faq-question">
                         {faq.pregunta}
-                      </AccordionTrigger>
-                      <AccordionContent className="text-muted-foreground">
+                      </summary>
+                      <div className="faq-answer">
                         {faq.respuesta}
-                      </AccordionContent>
-                    </AccordionItem>
+                      </div>
+                    </details>
                   ))}
-                </Accordion>
+                </div>
               </div>
 
               {/* Image */}
@@ -295,7 +287,7 @@ export default function AccidentesDeTrabajoPage() {
                   alt="Abogados especializados en accidentes de trabajo"
                   width={600}
                   height={400}
-                  className="w-full h-[50rem] object-cover object-top rounded-lg"
+                  className="practice-team-photo w-full object-cover"
                 />
                 <div className="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-orange-500 rounded-lg -z-10" />
                 <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm rounded-lg p-4 max-w-xs">
@@ -513,34 +505,6 @@ export default function AccidentesDeTrabajoPage() {
         </div>
       </section>
 
-      {/* Schema JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LegalService",
-            "name": "MG Abogados - Accidentes de Trabajo",
-            "image": "https://www.mglegales.com/logo.png",
-            "@id": "https://www.mglegales.com/accidentes-de-trabajo",
-            "url": "https://www.mglegales.com/accidentes-de-trabajo",
-            "telephone": "+54 9 291 648-2826",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "Berutti 323",
-              "addressLocality": "Bahía Blanca",
-              "addressRegion": "Buenos Aires",
-              "postalCode": "8000",
-              "addressCountry": "AR"
-            },
-            "areaServed": {
-              "@type": "City",
-              "name": "Bahía Blanca"
-            },
-            "priceRange": "Consulta gratuita",
-          }),
-        }}
-      />
 
       <Footer />
     </main>

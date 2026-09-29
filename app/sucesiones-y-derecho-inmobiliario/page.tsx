@@ -7,7 +7,6 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { TestimonialsCarousel } from "@/components/testimonials-carousel"
 import { WhatsAppForm } from "@/components/whatsapp-form"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { MessageCircle, Phone, CheckCircle, Home, Users, Scale, MapPin } from "lucide-react"
 import Image from "next/image"
 export const metadata: Metadata = {
@@ -109,7 +108,7 @@ const opiniones = [
 
 export default function SucesionesInmobiliarioPage() {
   return (
-    <main className="min-h-screen bg-[#F5F7FA] text-[#1A1A1A]">
+    <main className="practice-page min-h-screen">
       <Navbar />
 
       <section className="relative min-h-[100svh] pt-24 md:pt-32 pb-14 md:pb-20 overflow-hidden flex items-center">
@@ -231,22 +230,18 @@ export default function SucesionesInmobiliarioPage() {
           </h2>
 
           <div className="max-w-3xl mx-auto">
-            <Accordion type="single" collapsible className="w-full space-y-4">
-              {preguntasFrecuentes.map((faq, index) => (
-                <AccordionItem
-                  key={faq.question}
-                  value={`item-${index}`}
-                  className="border border-[#0B3C5D]/15 rounded-lg px-6 transition-all duration-300 hover:border-[#0B3C5D] data-[state=open]:border-[#0B3C5D] data-[state=open]:shadow-md last:border-b"
-                >
-                  <AccordionTrigger className="text-left font-semibold text-[#1A1A1A] hover:text-[#0B3C5D] hover:no-underline py-5">
+            <div className="faq-list">
+              {preguntasFrecuentes.map((faq) => (
+                <details key={faq.question} className="faq-item">
+                  <summary className="faq-question">
                     {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-[#333333] text-left leading-relaxed pb-5">
+                  </summary>
+                  <div className="faq-answer">
                     {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
+                  </div>
+                </details>
               ))}
-            </Accordion>
+            </div>
           </div>
         </div>
       </section>

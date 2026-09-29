@@ -14,11 +14,12 @@ export const metadata: Metadata = {
     description: "Accidentes de Trabajo, Sucesiones, Derecho Laboral y Familia. Abogados en Bahía Blanca.",
     url: "https://www.mglegales.com/otros-servicios",
   },
+  alternates: { canonical: "https://www.mglegales.com/otros-servicios" },
 }
 
 export default function OtrosServiciosPage() {
   return (
-    <main className="min-h-screen">
+    <main className="practice-page min-h-screen">
       <Navbar />
 
       {/* Hero */}
@@ -47,7 +48,7 @@ export default function OtrosServiciosPage() {
                     <Briefcase className="w-8 h-8 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-sans text-xl font-bold text-foreground mb-3">⚖️ Accidentes de Trabajo (ART)</h3>
+                    <h3 className="font-sans text-xl font-bold text-foreground mb-3"> Accidentes de Trabajo (ART)</h3>
                     <p className="text-muted-foreground leading-relaxed mb-4">
                       Asesoramos y representamos a trabajadores que sufrieron accidentes laborales o enfermedades profesionales en Bahía Blanca.
                     </p>
@@ -78,7 +79,7 @@ export default function OtrosServiciosPage() {
                     <Users className="w-8 h-8 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-sans text-xl font-bold text-foreground mb-3">⚖️ Sucesiones</h3>
+                    <h3 className="font-sans text-xl font-bold text-foreground mb-3"> Sucesiones</h3>
                     <p className="text-muted-foreground leading-relaxed mb-4">
                       Acompañamos todo el proceso sucesorio para que la transmisión de bienes se realice sin complicaciones.
                     </p>
@@ -109,7 +110,7 @@ export default function OtrosServiciosPage() {
                     <Scale className="w-8 h-8 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-sans text-xl font-bold text-foreground mb-3">⚖️ Derecho Laboral</h3>
+                    <h3 className="font-sans text-xl font-bold text-foreground mb-3"> Derecho Laboral</h3>
                     <p className="text-muted-foreground leading-relaxed mb-4">
                       Defendemos los derechos de trabajadores frente a situaciones laborales injustas en Bahía Blanca.
                     </p>
@@ -140,7 +141,7 @@ export default function OtrosServiciosPage() {
                     <Heart className="w-8 h-8 text-primary" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-sans text-xl font-bold text-foreground mb-3">⚖️ Familia</h3>
+                    <h3 className="font-sans text-xl font-bold text-foreground mb-3"> Familia</h3>
                     <p className="text-muted-foreground leading-relaxed mb-4">
                       Brindamos asesoramiento humano y profesional en temas sensibles del derecho de familia.
                     </p>

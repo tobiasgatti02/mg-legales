@@ -1,10 +1,3 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
-import { HelpCircle } from "lucide-react"
 
 const faqs = [
   {
@@ -44,22 +37,18 @@ export function FAQSection() {
           </h2>
 
         <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {faqs.map((faq, index) => (
-              <AccordionItem
-                key={index}
-                value={`item-${index}`}
-                className="border border-border rounded-lg px-6 transition-all duration-300 hover:border-primary data-[state=open]:border-primary data-[state=open]:shadow-md last:border-b"
-              >
-                <AccordionTrigger className="text-left font-semibold text-foreground hover:text-primary hover:no-underline py-5">
+          <div className="faq-list">
+            {faqs.map((faq) => (
+              <details key={faq.question} className="faq-item">
+                <summary className="faq-question">
                   {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground leading-relaxed pb-5">
+                </summary>
+                <div className="faq-answer">
                   {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
+                </div>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </div>
       </div>
     </section>
