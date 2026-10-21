@@ -236,3 +236,4 @@ a { text-decoration: none; }
 .faq-answer ul,.faq-answer ol { padding-left: 1.4em; }
 .home-page #nosotros .faq-item,.home-page #preguntas .faq-item { border-color: #c5d1c6; }
 .practice-page .faq-item { border-color: var(--border); }
+.practice-page .practice-guide { grid-template-columns: 1fr; margin-top: 32px; }

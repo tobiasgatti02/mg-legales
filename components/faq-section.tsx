@@ -1,4 +1,4 @@
-
+import { AmparoGuideQuestions } from "@/components/amparo-guide-questions"
 const faqs = [
   {
     question: "¿Qué es un amparo de salud?",
@@ -27,7 +27,7 @@ const faqs = [
   },
 ]
 
-export function FAQSection() {
+export function FAQSection({ includeGuide = false }: { includeGuide?: boolean }) {
   return (
     <section id="preguntas" className="py-20 md:py-10 bg-background">
         <div className="max-w-3xl mx-auto text-center mb-16">
@@ -49,6 +49,7 @@ export function FAQSection() {
               </details>
             ))}
           </div>
+          {includeGuide && <AmparoGuideQuestions className="practice-guide" />}
         </div>
       </div>
     </section>

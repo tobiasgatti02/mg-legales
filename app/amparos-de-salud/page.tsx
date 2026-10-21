@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { WhatsAppForm } from "@/components/whatsapp-form"
 import { TestimonialsCarousel } from "@/components/testimonials-carousel"
+import { FAQSection } from "@/components/faq-section"
 import { Shield, Phone, MessageCircle, CheckCircle } from "lucide-react"
 
 export const metadata: Metadata = {
@@ -147,6 +148,8 @@ export default function AmparosDeSaludPage() {
         </div>
       </section>
 
+
+      <FAQSection includeGuide />
 
       {/* Opiniones */}
       <section className="py-12 md:py-20 bg-secondary/10">
