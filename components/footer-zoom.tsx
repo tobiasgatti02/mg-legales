@@ -27,30 +27,55 @@ export function FooterZoom({ eyebrow, after, base, children }: { eyebrow?: React
       rest = { x: b.left - s.left + b.width / 2, y: b.top - s.top + b.height / 2, w: b.width, h: b.height, W: s.width, H: s.height }
     }
 
-    function update() {
-      frame = 0
-      if (!track || !stage || !brand) return
+    // Scroll sets the target; what is shown eases toward it every frame, so a
+    // quick flick still plays as a visible movement instead of a jump.
+    let target = 0, shown = 0
+
+    function readTarget() {
+      if (!track || !stage) return 0
       const stageTop = parseFloat(getComputedStyle(stage).top) || 0
       // The last part of the travel is a hold, so the finished screen stays put.
-      const travel = (track.offsetHeight - stage.offsetHeight) * .8
+      const travel = (track.offsetHeight - stage.offsetHeight) * .86
       const top = track.getBoundingClientRect().top
-      const progress = travel > 0 ? Math.max(0, Math.min(1, (stageTop - top) / travel)) : 1
-      const eased = progress < .5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2
+      return travel > 0 ? Math.max(0, Math.min(1, (stageTop - top) / travel)) : 1
+    }
+
+    function render(progress: number) {
+      if (!track || !brand) return
+      // Phases over the scroll: the monogram writes itself in the corner first
+      // (5–60 %), the wordmark travels and grows from 20 to 80 %, and the
+      // contacts and footer settle in at the end.
+      const phase = (from: number, to: number) => Math.max(0, Math.min(1, (progress - from) / (to - from)))
+      const zoom = (1 - Math.cos(Math.PI * phase(.2, .8))) / 2
 
       const mobile = rest.W < 700
-      const small = Math.min(1, Math.max(.22, (mobile ? 140 : 240) / rest.w))
+      const small = Math.min(1, Math.max(.22, (mobile ? 150 : 260) / rest.w))
       const pad = mobile ? 20 : Math.max(28, rest.W * .045)
       const startX = pad + rest.w * small / 2
       const startY = rest.H - pad - rest.h * small / 2
-      const x = (startX - rest.x) * (1 - eased)
-      const y = (startY - rest.y) * (1 - eased)
-      brand.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(small + (1 - small) * eased).toFixed(4)})`
-      track.style.setProperty("--zoom-progress", eased.toFixed(4))
-      track.toggleAttribute("data-zoom-done", eased > .9)
+      const x = (startX - rest.x) * (1 - zoom)
+      const y = (startY - rest.y) * (1 - zoom)
+      brand.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(small + (1 - small) * zoom).toFixed(4)})`
+      track.style.setProperty("--zoom-progress", zoom.toFixed(4))
+      track.style.setProperty("--draw-progress", progress.toFixed(4))
+      track.style.setProperty("--settle-progress", phase(.74, .92).toFixed(4))
+      track.toggleAttribute("data-zoom-done", progress > .9)
     }
 
+    function update() {
+      frame = 0
+      target = readTarget()
+      shown += (target - shown) * .12
+      if (Math.abs(target - shown) < .0008) shown = target
+      render(shown)
+      if (shown !== target) frame = requestAnimationFrame(update)
+    }
+
+    // Jumps straight to the scroll position (first paint, resize, anchors).
+    function snap() { target = shown = readTarget(); render(shown) }
+
     const queue = () => { if (!frame) frame = requestAnimationFrame(update) }
-    const resize = () => { measure(); queue() }
+    const resize = () => { measure(); snap() }
 
     function configure() {
       cancelAnimationFrame(frame); frame = 0
@@ -63,7 +88,7 @@ export function FooterZoom({ eyebrow, after, base, children }: { eyebrow?: React
         return
       }
       track.setAttribute("data-zoom-active", "true")
-      measure(); update()
+      measure(); snap()
       window.addEventListener("scroll", queue, { passive: true })
       window.addEventListener("resize", resize, { passive: true })
     }

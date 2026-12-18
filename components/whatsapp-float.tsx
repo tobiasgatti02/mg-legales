@@ -34,7 +34,7 @@ export function WhatsAppFloat() {
   const url = `https://wa.me/${phoneNumber}?text=${message}`
 
   return (
-    <aside aria-label="Contacto rápido por WhatsApp" className={`floating-contact${closing ? " floating-contact--hidden" : ""}`} {...(closing ? { inert: "" } : {}) as Record<string, string>}>
+    <aside aria-label="Contacto rápido por WhatsApp" className={`floating-contact${closing ? " floating-contact--hidden" : ""}`} inert={closing}>
       <WhatsAppLink
         href={url}
         target="_blank"

@@ -292,8 +292,8 @@ html.lenis { scroll-behavior: auto; }
    zooms it (M first, then G), and then stays still. No hover replay here, so
    nothing restarts when the contacts and links fade in under the cursor. */
 @media (prefers-reduced-motion:no-preference) {
-  .footer-zoom-track[data-zoom-active] .footer-wordmark .brand-stroke { stroke-dasharray:1; stroke-dashoffset:clamp(0, calc(1 - var(--zoom-progress,1) * 2.2), 1); }
-  .footer-zoom-track[data-zoom-active] .footer-wordmark .brand-stroke--g { stroke-dashoffset:clamp(0, calc(1 - (var(--zoom-progress,1) - .28) * 2.2), 1); }
+  .footer-zoom-track[data-zoom-active] .footer-wordmark .brand-stroke { stroke-dasharray:1; stroke-dashoffset:clamp(0, calc(1 - (var(--draw-progress,1) - .05) * 3.3), 1); }
+  .footer-zoom-track[data-zoom-active] .footer-wordmark .brand-stroke--g { stroke-dashoffset:clamp(0, calc(1 - (var(--draw-progress,1) - .3) * 3.3), 1); }
 }
 .footer-contacts { display:grid; grid-template-columns:1fr 1.05fr 1fr; gap:24px; align-items:start; border-top:1px solid var(--border); padding-top:32px; margin-top:46px; font-size:14px; }
 .footer-contacts > div { display:grid; justify-items:center; gap:7px; min-width:0; }
@@ -322,15 +322,15 @@ html.lenis { scroll-behavior: auto; }
 .footer-zoom-base .site-footer__bottom { padding-block:16px; }
 .site-footer { border-top:0; }
 @media (prefers-reduced-motion:no-preference) {
-  .footer-zoom-track[data-zoom-active] { padding:0; height:calc(100svh - var(--header-h) + 110vh); }
+  .footer-zoom-track[data-zoom-active] { padding:0; height:calc(100svh - var(--header-h) + 260vh); }
   .footer-zoom-track[data-zoom-active] .footer-zoom-stage { position:sticky; top:var(--header-h); height:calc(100svh - var(--header-h)); display:flex; flex-direction:column; justify-content:center; gap:clamp(28px,6vh,64px); overflow:clip; }
-  .footer-zoom-track[data-zoom-active] .footer-zoom-eyebrow { opacity:clamp(0, calc((var(--zoom-progress,0) - .7) * 3.4), 1); }
-  .footer-zoom-track[data-zoom-active] :is(.footer-zoom-after, .footer-zoom-base) { opacity:clamp(0, calc((var(--zoom-progress,0) - .74) * 3.8), 1); translate:0 calc((1 - var(--zoom-progress,0)) * 24px); pointer-events:none; }
+  .footer-zoom-track[data-zoom-active] .footer-zoom-eyebrow { opacity:var(--settle-progress,0); }
+  .footer-zoom-track[data-zoom-active] :is(.footer-zoom-after, .footer-zoom-base) { opacity:clamp(0, calc(var(--settle-progress,0) * 1.4 - .4), 1); translate:0 calc((1 - var(--settle-progress,0)) * 24px); pointer-events:none; }
   .footer-zoom-track[data-zoom-done] :is(.footer-zoom-after, .footer-zoom-base) { pointer-events:auto; }
 }
 @media (max-width:700px) {
   .footer-zoom-track { padding-top:40px; }
-  .footer-zoom-track[data-zoom-active] { height:calc(100svh - var(--header-h) + 80vh); }
+  .footer-zoom-track[data-zoom-active] { height:calc(100svh - var(--header-h) + 190vh); }
   .footer-zoom-center { gap:14px; }
   .footer-zoom-after .footer-contacts { gap:12px; padding-top:16px; font-size:13.5px; }
   .footer-zoom-base .footer-links { gap:6px 16px; padding-block:12px; font-size:12px; }
