@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de marca MG Legales</title>
+<meta name="claude:search" content="Manual de marca de un estudio jurídico: monograma, paleta de papel y tinta, tipografía, ilustraciones punteadas, fotografía, voz, movimiento y reglas de uso. Incluye una propuesta de contenido para Instagram con series, formatos y una grilla de ejemplo. Es una guía de identidad o brand book en una sola página.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --paper:light-dark(#f5f3ee,#161513);--ink:light-dark(#1c1b19,#ece8e0);--graphite:light-dark(#5f5b54,#a49f95);
+ --line:light-dark(#dad6cc,#34322e);--stone:light-dark(#ece8e0,#201f1c);--slate:light-dark(#2b3440,#9fb0c2);--star:#d9a521;
+ --sans:"Helvetica Neue",Inter,"Segoe UI",Arial,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4vw,52px)}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.25;font-weight:400}
+p{margin:0}
+.wrap{width:min(100% - 40px,1240px);margin-inline:auto}
+section{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--line)}
+.kicker{font-size:13px;color:var(--graphite);margin-bottom:16px}
+.lede{font-size:clamp(17px,1.4vw,20px);color:var(--graphite);max-width:40em;margin-top:18px}
+.mark{width:64px;color:var(--ink)}
+.mark svg{width:100%;height:auto;display:block}
+.illus{mix-blend-mode:multiply}
+:root[data-theme=dark] .illus{filter:invert(1);mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .illus{filter:invert(1);mix-blend-mode:screen}}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:22px;align-items:center;overflow-x:auto;min-height:56px;scrollbar-width:none}
+nav.toc a{flex:none;font-size:13px;text-decoration:none;color:var(--graphite)}
+nav.toc a:hover{color:var(--ink)}
+nav.toc .mark{width:34px;flex:none;margin-right:8px}
+
+/* cover */
+.cover{border-top:0;padding-block:clamp(40px,6vw,88px)}
+.cover>.wrap:first-child{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:center}
+.cover h1{font-size:clamp(40px,5.4vw,76px);letter-spacing:-.05em}
+.cover h1 em{font-family:var(--serif);font-style:italic;letter-spacing:-.01em}
+.cover .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.cover .tags span{border:1px solid var(--line);padding:7px 12px;font-size:13px}
+.essence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;border-top:1px solid var(--ink)}
+.essence div{padding:22px 24px 0 0}
+.essence div+div{padding-left:24px;border-left:1px solid var(--line)}
+.essence b{display:block;font-weight:500;margin-bottom:6px}
+.essence p{color:var(--graphite);font-size:15px}
+
+/* two-column sections */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px);align-items:start}
+.split>header{position:sticky;top:88px}
+
+/* logo */
+.logo-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{aspect-ratio:4/3;display:grid;place-items:center;border:1px solid var(--line);position:relative}
+.tile small{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--graphite)}
+.tile.dark{background:#1c1b19;color:#f5f3ee;border-color:#1c1b19}
+.tile.dark small{color:#a49f95}
+.tile .mark{width:120px}
+.tile .lockup{display:flex;align-items:center;gap:16px}
+.tile .lockup .mark{width:76px}
+.tile .lockup span{border-left:1px solid currentColor;padding-left:16px;font-size:15px;line-height:1.25}
+.tile .lockup small{position:static;display:block;font-size:10px;letter-spacing:.14em;color:inherit;opacity:.7;margin-top:4px}
+.clear{outline:1px dashed var(--graphite);outline-offset:22px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.rules h3{margin-bottom:12px}
+.rules ul{margin:0;padding-left:18px;color:var(--graphite)}
+.rules li{margin-bottom:6px}
+
+/* colour */
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sw{border:1px solid var(--line)}
+.sw i{display:block;aspect-ratio:1/1}
+.sw div{padding:12px 14px 14px}
+.sw b{font-weight:500;display:block}
+.sw code{font-size:13px;color:var(--graphite)}
+.sw p{font-size:13px;color:var(--graphite);margin-top:6px}
+.ratio{display:flex;height:56px;margin-top:28px;border:1px solid var(--line)}
+.ratio span{display:flex;align-items:flex-end;padding:8px 10px;font-size:13px}
+.note{font-size:14px;color:var(--graphite);margin-top:14px}
+
+/* type */
+.specimen{border-top:1px solid var(--ink)}
+.specimen .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.specimen .row small{color:var(--graphite);font-size:13px}
+.s-h1{font-size:clamp(34px,4.4vw,64px);font-weight:300;letter-spacing:-.045em;line-height:1.04}
+.s-h2{font-size:clamp(28px,3vw,44px);font-weight:300;letter-spacing:-.035em;line-height:1.08}
+.s-num{font-family:var(--serif);font-size:56px;line-height:1;color:var(--graphite)}
+.s-it{font-family:var(--serif);font-style:italic;font-size:34px;letter-spacing:-.01em}
+
+/* illustration */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gallery figure{margin:0;border:1px solid var(--line);padding:22px;display:grid;grid-template-rows:170px auto;gap:14px}
+.gallery img{width:100%;height:100%;object-fit:contain}
+.gallery figcaption{font-size:14px}
+.gallery figcaption span{display:block;color:var(--graphite);font-size:13px}
+.gallery figure.wide{grid-column:1/-1;grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
+.gallery figure.wide img{height:170px}
+@media(max-width:620px){.gallery figure.wide{grid-template-columns:1fr;grid-template-rows:170px auto}}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--ink);padding-top:22px}
+.how b{display:block;font-weight:500;margin-bottom:6px}
+.how p{font-size:15px;color:var(--graphite)}
+
+/* photo */
+.photo{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo img{aspect-ratio:4/5;object-fit:cover}
+.dodont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dodont h3{font-size:17px;font-weight:500;padding-bottom:10px;border-bottom:1px solid var(--ink);margin-bottom:12px}
+.dodont ul{margin:0;padding-left:18px;color:var(--graphite)}
+.dodont li{margin-bottom:8px}
+
+/* voice */
+.pairs{border-top:1px solid var(--ink)}
+.pairs .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.pairs .no{color:var(--graphite);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--graphite) 60%,transparent)}
+.pairs .head{font-size:13px;color:var(--graphite);padding-block:12px}
+
+/* motion */
+.motion{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.demo{border:1px solid var(--line);padding:22px;display:grid;gap:14px;align-content:start}
+.demo .stage{height:120px;display:grid;place-items:center;background:var(--stone);overflow:hidden}
+.demo p{font-size:14px;color:var(--graphite)}
+.demo code{font-size:13px}
+.words span{display:inline-block;animation:w 3.2s var(--ease) infinite;font-size:26px;font-weight:300;letter-spacing:-.03em}
+.words span:nth-child(2){animation-delay:.09s}.words span:nth-child(3){animation-delay:.18s}
+@keyframes w{0%{opacity:0;transform:translateY(.4em);filter:blur(5px)}25%,85%{opacity:1;transform:none;filter:none}100%{opacity:0}}
+.btn{position:relative;overflow:hidden;border:1px solid var(--ink);padding:14px 22px;font-size:14px;isolation:isolate;animation:b 3.2s var(--ease) infinite}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;transform:scaleY(0);transform-origin:bottom;animation:bf 3.2s var(--ease) infinite}
+@keyframes bf{0%,20%{transform:scaleY(0)}45%,75%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes b{0%,25%{color:var(--ink)}45%,75%{color:var(--paper)}100%{color:var(--ink)}}
+.line{width:70%;height:1px;background:var(--ink);transform-origin:left;animation:l 3.2s var(--ease) infinite}
+@keyframes l{0%{transform:scaleX(0)}50%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.tokens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px;border-top:1px solid var(--ink);padding-top:20px}
+.tokens b{display:block;font-weight:500}
+.tokens span{font-size:14px;color:var(--graphite)}
+
+/* instagram */
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:560px}
+.post{aspect-ratio:4/5;background:#f5f3ee;color:#1c1b19;position:relative;overflow:hidden;padding:7%;display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(9px,1.25vw,13px);line-height:1.3}
+.post.ink{background:#1c1b19;color:#f5f3ee}
+.post.stone{background:#e6e1d6}
+.post .t{font-size:1.55em;font-weight:300;letter-spacing:-.03em;line-height:1.08}
+.post .n{font-family:var(--serif);font-size:3.4em;line-height:1}
+.post .k{font-size:.85em;opacity:.65}
+.post img{position:absolute;inset:auto -6% 4% auto;width:92%;opacity:.95}
+.post.ink img{filter:invert(1);mix-blend-mode:screen}
+.post .m{width:2.6em}
+.post.photo-p{padding:0}
+.post.photo-p img{position:static;width:100%;height:100%;object-fit:cover}
+.post .q{font-family:var(--serif);font-style:italic;font-size:1.45em;line-height:1.15}
+.post .stars{color:var(--star);letter-spacing:.1em}
+.ig{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.series{border-top:1px solid var(--ink)}
+.series article{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.series .s-n{font-family:var(--serif);font-size:30px;line-height:1;color:var(--graphite);grid-row:span 3}
+.series h3{font-size:19px}
+.series p{color:var(--graphite);font-size:15px}
+.series .fmt{font-size:13px;color:var(--ink);margin-top:4px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.cards3>div{border-top:1px solid var(--ink);padding-top:18px}
+.cards3 h3{margin-bottom:10px}
+.cards3 ul{margin:0;padding-left:18px;color:var(--graphite);font-size:15px}
+.cards3 li{margin-bottom:6px}
+.never{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--ink)}
+.never p{padding:16px 0;border-bottom:1px solid var(--line)}
+.never p b{font-weight:500}
+footer{border-top:1px solid var(--line);padding-block:40px;color:var(--graphite);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+@media(max-width:860px){
+ .cover>.wrap:first-child,.split,.photo,.ig{grid-template-columns:1fr}
+ .split>header{position:static}
+ .swatches,.how,.tokens{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gallery,.motion,.cards3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .essence,.rules,.dodont,.never,.gallery,.motion,.cards3,.logo-stage{grid-template-columns:1fr}
+ .essence div+div{padding-left:0;border-left:0}
+ .specimen .row,.pairs .row{grid-template-columns:1fr;gap:6px}
+}
+.write{width:92px;color:var(--ink)}.write svg{display:block;width:100%}
+.write .wm,.write .wg{stroke-dasharray:1;stroke-dashoffset:1;animation:wr 3.6s cubic-bezier(.37,.02,.25,1) infinite}
+.write .wg{animation-name:wr2}.write .wd{animation:wd 3.6s infinite}
+@keyframes wr{0%,6%{stroke-dashoffset:1}22%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wr2{0%,18%{stroke-dashoffset:1}38%,88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes wd{0%,40%{opacity:0}44%,88%{opacity:1}100%{opacity:0}}
+.zoom{font-size:12px;font-weight:300;letter-spacing:-.03em;align-self:end;justify-self:start;margin:0 0 12px 14px;transform-origin:left bottom;animation:zm 4s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes zm{0%,10%{transform:none}55%,85%{transform:translate(calc(50% + 40px),-40px) scale(2.3)}100%{transform:translate(calc(50% + 40px),-40px) scale(2.3);opacity:0}}
+.acc{display:grid;width:78%;font-size:12px;font-style:normal}.acc i{font-style:normal;padding:5px 0;border-bottom:1px solid var(--line);animation:ac 3.4s var(--ease) infinite}
+.acc i:first-child{color:var(--graphite);border-bottom-color:var(--ink);animation:none}
+.acc i:nth-child(3){animation-delay:.08s}.acc i:nth-child(4){animation-delay:.16s}
+@keyframes ac{0%,15%{opacity:0;transform:translateY(-6px)}35%,85%{opacity:1;transform:none}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mg" viewBox="0 0 77 45"><g fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="square" stroke-linejoin="round"><path d="M3 40V5L18.5 30 34 5V40"/><path d="M69 13C65 7 61 4 55 4 44 4 38 13 38 23 38 33 44 41 55 41 62 41 68 37 69 33V24H56"/></g><rect x="73" y="37" width="3.5" height="3.5" fill="currentColor"/></symbol></svg>
+
+<nav class="toc" aria-label="Secciones"><div class="wrap">
+ <span class="mark"><svg viewBox="0 0 77 45"><use href="#mg"/></svg></span>
+ <a href="#esencia">Esencia</a><a href="#logo">Monograma</a><a href="#color">Color</a><a href="#tipografia">Tipografía</a><a href="#ilustracion">Ilustración</a><a href="#fotografia">Fotografía</a><a href="#voz">Voz</a><a href="#movimiento">Movimiento</a><a href="#instagram">Instagram</a><a href="#nunca">Lo que no hacemos</a>
+</div></nav>
+
+<header class="cover" id="esencia"><div class="wrap">
+ <div>
+  <p class="kicker">Mazzarini &amp; Gatti · Estudio jurídico · Manual de marca 2026 · actualizado en diciembre</p>
+  <h1>Papel, tinta y <em>criterio</em>.</h1>
+  <p class="lede">La marca se apoya en lo que un estudio serio ya tiene: un escritorio, un expediente bien armado y dos socios que atienden en persona. Todo lo visual sale de ahí. Nada se agrega para decorar.</p>
+  <div class="tags"><span>Elegante</span><span>Correcta</span><span>Calma</span><span>Cercana</span></div>
+ </div>
+ <img class="illus" src="img/pluma.webp" alt="Pluma estilográfica sobre papel, en punteado de tinta" width="1508" height="880">
+</div>
+<div class="wrap"><div class="essence">
+ <div><b>Qué somos</b><p>Un estudio de dos socios en Bahía Blanca y Tornquist. Cada caso lo llevan ellos, sin intermediarios.</p></div>
+ <div><b>Cómo se siente</b><p>Como entrar a un despacho ordenado: luz pareja, silencio, alguien que escucha y explica claro.</p></div>
+ <div><b>Qué nos diferencia</b><p>Mostramos resoluciones reales y explicamos el proceso. La autoridad viene de la evidencia, no del tono.</p></div>
+</div></div></header>
+
+<section id="logo"><div class="wrap split">
+ <header><p class="kicker">Monograma</p><h2>MG con punto final</h2><p class="lede">Una M y una G de trazo único, como escritas con la misma pluma, y un punto que cierra la frase. El punto es parte del signo: no se quita.</p></header>
+ <div>
+  <div class="logo-stage">
+   <div class="tile"><span class="mark clear"><svg viewBox="0 0 77 45"><use href="#mg"/></svg></span><small>Monograma sobre papel · resguardo = alto de la G ÷ 2</small></div>
+   <div class="tile dark"><span class="mark"><svg viewBox="0 0 77 45"><use href="#mg"/></svg></span><small>Sobre tinta</small></div>
+   <div class="tile"><div class="lockup"><span class="mark"><svg viewBox="0 0 77 45"><use href="#mg"/></svg></span><span>Mazzarini &amp; Gatti<small>ESTUDIO JURÍDICO</small></span></div><small>Firma horizontal · web, papelería, firma de mail</small></div>
+   <div class="tile"><span style="font-size:clamp(36px,5vw,60px);font-weight:300;letter-spacing:-.06em">MG Legales.</span><small>Logotipo de cierre · solo en el pie del sitio y en piezas grandes</small></div>
+  </div>
+  <div class="rules">
+   <div><h3>Sí</h3><ul><li>Solo en tinta #1C1B19 o en papel #F5F3EE.</li><li>Mínimo 24 px de ancho en pantalla y 8 mm impreso.</li><li>En el favicon y el avatar de Instagram, el monograma solo, centrado y con aire.</li><li>Al pasar el cursor, el trazo se escribe: M primero, después G, después el punto. El mismo gesto abre el sitio la primera vez que alguien entra.</li></ul></div>
+   <div><h3>No</h3><ul><li>No en dorado, degradé, relieve ni sombra.</li><li>No dentro de un círculo ni de un escudo.</li><li>No con balanzas, martillos ni columnas al lado.</li><li>No estirado, rotado ni con otro peso de línea.</li></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="color"><div class="wrap split">
+ <header><p class="kicker">Color</p><h2>Una paleta que no levanta la voz</h2><p class="lede">Papel y tinta hacen casi todo el trabajo. Los demás colores son temperatura, no protagonistas.</p></header>
+ <div>
+  <div class="swatches">
+   <div class="sw"><i style="background:#f5f3ee"></i><div><b>Papel</b><code>#F5F3EE</code><p>Fondo de todo. Cálido, nunca blanco puro.</p></div></div>
+   <div class="sw"><i style="background:#1c1b19"></i><div><b>Tinta</b><code>#1C1B19</code><p>Texto, monograma, botones, líneas que ordenan.</p></div></div>
+   <div class="sw"><i style="background:#5f5b54"></i><div><b>Grafito</b><code>#5F5B54</code><p>Texto secundario, bajadas, referencias.</p></div></div>
+   <div class="sw"><i style="background:#dad6cc"></i><div><b>Línea</b><code>#DAD6CC</code><p>Separadores finos de 1 px.</p></div></div>
+   <div class="sw"><i style="background:#ece8e0"></i><div><b>Piedra</b><code>#ECE8E0</code><p>Superficies: formularios, fondos de tarjeta en redes.</p></div></div>
+   <div class="sw"><i style="background:#2b3440"></i><div><b>Pizarra</b><code>#2B3440</code><p>Acento institucional. Papelería, carpetas y algún fondo de historia.</p></div></div>
+   <div class="sw"><i style="background:#d9a521"></i><div><b>Estrella</b><code>#D9A521</code><p>Solo para las estrellas de las reseñas. En ningún otro lugar.</p></div></div>
+   <div class="sw"><i style="background:linear-gradient(135deg,#f5f3ee 50%,#1c1b19 50%)"></i><div><b>Contraste</b><code>15,9 : 1</code><p>Tinta sobre papel. Grafito sobre papel: 6,1 : 1.</p></div></div>
+  </div>
+  <div class="ratio" aria-label="Proporción de uso">
+   <span style="flex:70;background:#f5f3ee;color:#5f5b54">Papel 70</span>
+   <span style="flex:20;background:#1c1b19;color:#f5f3ee">Tinta 20</span>
+   <span style="flex:7;background:#ece8e0;color:#5f5b54">7</span>
+   <span style="flex:3;background:#2b3440"></span>
+  </div>
+  <p class="note">Proporción de uso aproximada en cualquier pieza. Si una composición necesita más color, el problema es la composición.</p>
+ </div>
+</div></section>
+
+<section id="tipografia"><div class="wrap split">
+ <header><p class="kicker">Tipografía</p><h2>Grotesca liviana y una serif que acompaña</h2><p class="lede">Helvetica Neue (o Inter) en peso 300 para títulos y 400 para lectura. Instrument Serif solo para números y una palabra en itálica cuando hace falta.</p></header>
+ <div class="specimen">
+  <div class="row"><small>Título · 300 · −4,5 %</small><span class="s-h1">Asesoramiento y defensa jurídica integral</span></div>
+  <div class="row"><small>Sección · 300 · −3,5 %</small><span class="s-h2">Cómo trabajamos</span></div>
+  <div class="row"><small>Lectura · 400 · 16–18 px</small><p>Escuchamos tu situación, revisamos la documentación disponible y te indicamos las alternativas legales concretas.</p></div>
+  <div class="row"><small>Números · Instrument Serif</small><span class="s-num">01 &nbsp;02 &nbsp;03</span></div>
+  <div class="row"><small>Itálica · una por pieza</small><span class="s-it">integral</span></div>
+  <div class="row"><small>Etiqueta · 11–13 px</small><span style="font-size:13px;color:var(--graphite)">Bahía Blanca · Tornquist · Provincia de Buenos Aires</span></div>
+ </div>
+</div></section>
+
+<section id="ilustracion"><div class="wrap">
+ <header style="max-width:760px;margin-bottom:40px"><p class="kicker">Ilustración</p><h2>Un objeto por área, dibujado en puntos de tinta</h2><p class="lede">Cada ilustración se modela en 3D, se ilumina y se convierte en miles de puntos. Por eso tiene volumen real y no se parece a un banco de imágenes ni a una ilustración generada.</p></header>
+ <div class="gallery">
+  <figure><img class="illus" src="img/pluma.webp" alt="Pluma sobre papel" loading="lazy"><figcaption>Pluma y papel<span>Inicio · el estudio</span></figcaption></figure>
+  <figure><img class="illus" src="img/estetoscopio.webp" alt="Estetoscopio sobre una receta" loading="lazy"><figcaption>Estetoscopio<span>Amparos de salud</span></figcaption></figure>
+  <figure><img class="illus" src="img/casco.webp" alt="Casco de obra" loading="lazy"><figcaption>Casco de obra<span>Accidentes de trabajo y despidos</span></figcaption></figure>
+  <figure><img class="illus" src="img/familia.webp" alt="Figuras de madera de una familia" loading="lazy"><figcaption>Figuras de madera<span>Derecho de familia</span></figcaption></figure>
+  <figure><img class="illus" src="img/casa.webp" alt="Casa y llave" loading="lazy"><figcaption>Casa y llave<span>Sucesiones y derecho inmobiliario</span></figcaption></figure>
+  <figure><img class="illus" src="img/martillo.webp" alt="Martillo de juez" loading="lazy"><figcaption>Martillo de juez<span>Otros servicios · único lugar donde aparece, como objeto real y en puntos</span></figcaption></figure>
+  <figure class="wide"><img class="illus" src="img/libros.webp" alt="Pila de libros" loading="lazy"><figcaption>Libros<span>Blog y guías. La misma técnica sirve para piezas nuevas: un objeto concreto del tema, nunca un símbolo abstracto.</span></figcaption></figure>
+ </div>
+ <div class="how">
+  <div><b>Luz</b><p>Siempre desde arriba a la izquierda. Sombra corta, apoyada.</p></div>
+  <div><b>Punto</b><p>Fino y denso. Si se ven los puntos separados a tamaño normal, está mal.</p></div>
+  <div><b>Fondo</b><p>Transparente. El objeto flota sobre el papel, sin recuadro.</p></div>
+  <div><b>Encuadre</b><p>El objeto entero, con aire alrededor. Nunca cortado por el borde.</p></div>
+ </div>
+</div></section>
+
+<section id="fotografia"><div class="wrap photo">
+ <img src="img/equipo.webp" alt="Retrato en color de los dos socios del estudio" loading="lazy" width="1281" height="1600">
+ <div>
+  <p class="kicker">Fotografía</p><h2>Personas reales, en color natural</h2>
+  <p class="lede" style="margin-bottom:36px">Las fotos son de los socios y del estudio, nunca de banco. Color natural y tonos cálidos que conviven con el papel, contraste suave, encuadre vertical 4:5 y el mismo recorte en todas. Nada de blanco y negro forzado ni efectos de tinta sobre las caras: la persona se ve como es.</p>
+  <div class="dodont">
+   <div><h3>Sí</h3><ul><li>Luz natural de ventana, de costado.</li><li>Gestos de trabajo: leer, anotar, conversar.</li><li>Detalles del despacho: biblioteca, expedientes, escritorio.</li><li>Las dos sedes reconocibles: Berutti 323 y 25 de Mayo 243.</li></ul></div>
+   <div><h3>No</h3><ul><li>Apretones de manos, martillos ni balanzas.</li><li>Filtros, viñetas, tonos sepia o blanco y negro quemado.</li><li>Efectos de tinta, puntos o dibujo sobre un rostro.</li><li>Fotos de clientes o de personas que no dieron permiso.</li><li>Retoque que cambie rasgos.</li></ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="voz"><div class="wrap split">
+ <header><p class="kicker">Voz</p><h2>Claros, directos y de vos</h2><p class="lede">Hablamos como un abogado que explica bien: frases cortas, voseo, palabras del cliente antes que del expediente. Si un término técnico hace falta, se explica en la misma frase.</p></header>
+ <div class="pairs">
+  <div class="row head"><span>Así sí</span><span>Así no</span></div>
+  <div class="row"><span>¿Tu obra social te negó una cobertura médica?</span><span class="no">Ante la denegatoria de prestaciones por parte del agente de salud…</span></div>
+  <div class="row"><span>Revisamos cuánto se adeuda y qué medidas podemos pedir.</span><span class="no">¡Te garantizamos que vas a cobrar todo!</span></div>
+  <div class="row"><span>Te respondemos a la brevedad.</span><span class="no">Respuesta inmediata 24/7.</span></div>
+  <div class="row"><span>Somos Agustín Mazzarini y Agustín Gatti.</span><span class="no">Un equipo de expertos líderes en el mercado.</span></div>
+  <div class="row"><span>Consultar por un caso similar</span><span class="no">¡Hacé clic acá y ganá tu juicio!</span></div>
+ </div>
+</div></section>
+
+<section id="movimiento"><div class="wrap">
+ <header style="max-width:760px;margin-bottom:40px"><p class="kicker">Movimiento</p><h2>Lento, corto y con propósito</h2><p class="lede">El movimiento imita la escritura: el monograma se escribe, el texto aparece palabra por palabra, las líneas se trazan y las imágenes se asientan como tinta. Nada rebota, nada gira.</p></header>
+ <div class="motion">
+  <div class="demo"><div class="stage"><span class="words"><span>Cómo</span> <span>trabajamos</span></span></div><b>Palabras que emergen</b><p>Cada palabra sube 0,42 em y sale de un leve desenfoque de 6 px, 45 ms después de la anterior.</p></div>
+  <div class="demo"><div class="stage"><span class="btn">Consultanos</span></div><b>Botón que se llena</b><p>La tinta sube desde el borde inferior en 550 ms. La flecha se inclina 3 px.</p></div>
+  <div class="demo"><div class="stage"><span class="line"></span></div><b>Línea que se traza</b><p>Los separadores se dibujan de izquierda a derecha al entrar en pantalla, en 1,6 s.</p></div>
+  <div class="demo"><div class="stage"><span class="write"><svg viewBox="0 0 77 45" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.65" stroke-linecap="square" stroke-linejoin="round"><path class="wm" pathLength="1" d="M3 40V5L18.5 30 34 5V40"/><path class="wg" pathLength="1" d="M69 13C65 7 61 4 55 4 44 4 38 13 38 23 38 33 44 41 55 41 62 41 68 37 69 33V24H56"/></g><rect class="wd" x="73" y="37" width="3.5" height="3.5" fill="currentColor"/></svg></span></div><b>Monograma que se escribe</b><p>Al entrar al sitio por primera vez: la M, después la G, después el punto. Se sostiene un instante y el papel se levanta. Una vez por visita.</p></div>
+  <div class="demo"><div class="stage"><span class="zoom">MG Legales.</span></div><b>Cierre que se acerca</b><p>Al llegar al final, «MG Legales» parte chico desde la esquina inferior izquierda y crece hacia el centro siguiendo el scroll. Recién al final aparecen los contactos.</p></div>
+  <div class="demo"><div class="stage"><span class="acc"><i>Área de consulta</i><i>01  Amparos de Salud</i><i>02  Sucesiones</i><i>03  Accidentes de Trabajo</i></span></div><b>Opciones que se despliegan</b><p>Los desplegables se abren en su lugar, como un acordeón, y las opciones aparecen una por una. Nunca el menú gris del sistema.</p></div>
+ </div>
+ <div class="tokens">
+  <div><b>Curva</b><span>cubic-bezier(.16, 1, .3, 1)</span></div>
+  <div><b>Texto</b><span>900 ms · escalonado 45 ms</span></div>
+  <div><b>Imágenes</b><span>1 s · de 0 a 1 de opacidad y de 101,5 % a 100 %</span></div>
+  <div><b>Entrada</b><span>Monograma 1,3 s · el papel se levanta en 0,6 s</span></div>
+  <div><b>Cierre</b><span>≈ 2,5 pantallas de scroll · inercia 0,12</span></div>
+  <div><b>Desplazamiento</b><span>Lenis · lerp 0,085 · sin efectos en movimiento reducido</span></div>
+ </div>
+</div></section>
+
+<section id="instagram"><div class="wrap">
+ <header style="max-width:780px;margin-bottom:44px"><p class="kicker">Instagram</p><h2>Un perfil que se lee como un expediente bien ordenado</h2><p class="lede">La idea es que el perfil se vea como la página: papel, tinta y una ilustración punteada por tema. El contenido enseña algo concreto o muestra un caso real. Cuatro series fijas permiten publicar sin improvisar.</p></header>
+ <div class="ig">
+  <div>
+   <div class="grid9" aria-label="Ejemplo de grilla de nueve publicaciones">
+    <div class="post"><span class="k">Resolución · Amparo de salud</span><span class="t">La Cámara confirma el amparo por falta de pago a profesionales</span><span class="k">Cámara Federal de Bahía Blanca</span></div>
+    <div class="post ink"><span class="n">1</span><span class="t">Retención de la licencia de conducir</span><span class="k">Cuota alimentaria · Caso real</span></div>
+    <div class="post stone"><img class="illus" src="img/estetoscopio.webp" alt=""><span class="t" style="max-width:80%">¿Tu obra social te negó una cobertura?</span><span></span></div>
+    <div class="post photo-p"><img src="img/equipo.webp" alt=""></div>
+    <div class="post"><span class="m"><svg viewBox="0 0 77 45"><use href="#mg"/></svg></span><span class="t">Cómo trabajamos</span><span class="k">01 Consulta · 02 Estrategia · 03 Representación</span></div>
+    <div class="post ink"><span class="stars">★★★★★</span><span class="q">“Excelente servicio y disposición para ayudar siempre.”</span><span class="k">Emanuel T. · Google</span></div>
+    <div class="post stone"><img class="illus" src="img/familia.webp" alt=""><span class="t" style="max-width:85%">Prohibición de salir del país</span><span></span></div>
+    <div class="post"><span class="k">Derecho en una frase</span><span class="t">El despido indirecto es cuando vos das por terminado el contrato por un incumplimiento grave del empleador.</span><span class="k">Laboral</span></div>
+    <div class="post ink"><img class="illus" src="img/casco.webp" alt=""><span class="t" style="max-width:80%">¿Te accidentaste en el trabajo?</span><span></span></div>
+   </div>
+   <p class="note">Grilla de ejemplo armada con textos de la web y una reseña real de Google. Alterna papel, tinta y piedra para que el perfil tenga ritmo sin colores nuevos.</p>
+  </div>
+  <div class="series">
+   <article><span class="s-n">1</span><h3>Resoluciones</h3><p>Un caso real por semana, contado en tres placas: qué pasó, qué pedimos, qué resolvió el juzgado. Con la referencia del expediente, sin datos del cliente.</p><span class="fmt">Carrusel de 4 placas · semanal</span></article>
+   <article><span class="s-n">2</span><h3>Derecho en una frase</h3><p>Un concepto que la gente escucha y no entiende (alta médica, tracto abreviado, cuota alimentaria) explicado en una oración y desarrollado en el texto.</p><span class="fmt">Placa única o carrusel corto · semanal</span></article>
+   <article><span class="s-n">3</span><h3>Desde el escritorio</h3><p>Los socios a cámara, 30 a 45 segundos, respondiendo una pregunta frecuente. Plano fijo, luz de ventana, subtítulos en tinta sobre papel.</p><span class="fmt">Reel · cada dos semanas</span></article>
+   <article><span class="s-n">4</span><h3>Opiniones</h3><p>Reseñas de Google tal como están escritas, con nombre e inicial y estrellas amarillas. Nunca editadas ni inventadas.</p><span class="fmt">Placa en tinta · mensual</span></article>
+  </div>
+ </div>
+ <div class="cards3">
+  <div><h3>Historias</h3><ul><li>Encuesta «¿Sabías que…?» con la respuesta al día siguiente.</li><li>Recordatorios de plazos generales (por ejemplo, para reclamar a la ART).</li><li>Destacadas: Amparos, Laboral, Familia, Sucesiones, Estudio.</li></ul></div>
+  <div><h3>Ideas de reels</h3><ul><li>«Tres papeles que tenés que guardar si tu obra social te niega algo».</li><li>Recorrido de 15 segundos por cada sede.</li><li>La ilustración de un área formándose punto por punto, con el título encima.</li></ul></div>
+  <div><h3>Reglas de publicación</h3><ul><li>Nada de resultados prometidos ni montos de casos.</li><li>Antes de publicar, revisar que la pieza cumpla las normas de publicidad del Colegio de Abogados.</li><li>Pie de texto corto, con voseo, y siempre un paso concreto: «Escribinos por WhatsApp».</li></ul></div>
+ </div>
+</div></section>
+
+<section id="nunca"><div class="wrap">
+ <header style="max-width:760px;margin-bottom:36px"><p class="kicker">Lo que no hacemos</p><h2>Lo que nos haría parecer a cualquier otro estudio</h2></header>
+ <div class="never">
+  <p><b>Balanzas, martillos dorados y columnas griegas.</b> Son el lugar común del rubro.</p>
+  <p><b>Fotos de banco con gente sonriendo.</b> Si no son los socios o el estudio, no va.</p>
+  <p><b>Azul marino con dorado.</b> La combinación que usan casi todos los estudios.</p>
+  <p><b>Frases como «líderes», «expertos» o «garantizado».</b> Muestran inseguridad.</p>
+  <p><b>Imágenes generadas con caras o manos.</b> Se notan y quitan confianza.</p>
+  <p><b>Animaciones que rebotan, giran o tardan.</b> El sitio tiene que sentirse sereno.</p>
+  <p><b>Testimonios redactados por el estudio.</b> Solo reseñas reales, citadas tal cual.</p>
+  <p><b>Más de un color de acento por pieza.</b> El papel y la tinta alcanzan.</p>
+ </div>
+</div></section>
+
+<footer><div class="wrap"><span class="mark" style="width:44px"><svg viewBox="0 0 77 45"><use href="#mg"/></svg></span><span>Manual de marca · Mazzarini &amp; Gatti · Berutti 323, Bahía Blanca · 25 de Mayo 243, Tornquist</span></div></footer>
+</body>
+</html>
