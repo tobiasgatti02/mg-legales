@@ -1,20 +1,22 @@
-import Image from "next/image"
-import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { WhatsAppLink } from "@/components/whatsapp-link"
+import { SplitText } from "@/components/split-text"
+import { Illustration, illustrations } from "@/components/illustration"
+import { waLink } from "@/lib/content"
 
 export function HeroSection() {
   return <section className="home-hero" aria-labelledby="home-heading">
-    <div className="home-hero__inner section-wrap">
-      <div className="home-hero__copy">
-        <p className="eyebrow"><span className="eyebrow__line" /> Defensa del derecho a la salud</p>
-        <h1 id="home-heading">Defensa del derecho a la Salud</h1>
-        <p className="home-hero__lead">Abogados especializados en Amparos de Salud en <b>Bahía Blanca y toda la Provincia de Buenos Aires</b>. Protegemos tus derechos ante obras sociales y prepagas con profesionalismo, dedicación y resultados comprobados.</p>
-        <Link className="primary-link" href="/amparos-de-salud"><span>Iniciá tu <b>Amparo de Salud</b></span><ArrowUpRight size={19} /></Link>
-        <span className="hero-location">BAHÍA BLANCA · TORNQUIST · PROVINCIA DE BUENOS AIRES</span>
+    <div className="hero-frame section-wrap">
+      <div className="hero-copy">
+        <p className="eyebrow hero-eyebrow">Bahía Blanca · Tornquist · Provincia de Buenos Aires</p>
+        <h1 id="home-heading" className="hero-title"><SplitText text="Asesoramiento y defensa jurídica integral con atención personalizada" /></h1>
+        <h2 className="hero-sub">En Mazzarini &amp; Gatti acompañamos a particulares, trabajadores y familias en la resolución efectiva de conflictos legales, combinando rigor técnico, celeridad y trato directo con nuestros socios.</h2>
+        <div className="cta-row hero-ctas">
+          <a className="primary-link" href="#areas"><span>Elegí tu área de consulta</span><ArrowDown size={17} /></a>
+          <WhatsAppLink className="ghost-link" href={waLink("Hola, quiero hacer una consulta al estudio")} target="_blank" rel="noopener noreferrer"><span>Escribinos por WhatsApp</span><ArrowUpRight size={17} /></WhatsAppLink>
+        </div>
       </div>
-      <div className="home-hero__visual">
-        <div className="home-hero__image"><Image src="/salud.jpg" alt="Estetoscopio sobre documentación médica" fill priority sizes="(max-width: 800px) 100vw, 42vw" /></div>
-      </div>
+      <Illustration art={illustrations.pluma} priority className="hero-illus" sizes="(max-width: 700px) 92vw, (max-width: 1440px) 48vw, 700px" />
     </div>
   </section>
 }

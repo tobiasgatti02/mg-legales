@@ -1,48 +1,51 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { MessageCircle } from "lucide-react"
-import { trackConversion } from "@/lib/gtm"
+import { WhatsAppLink } from "@/components/whatsapp-link"
 
 export function WhatsAppFloat() {
   const pathname = usePathname()
+  const [closing, setClosing] = useState(false)
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll("#contacto, .footer-contacts"))
+    if (!targets.length || !("IntersectionObserver" in window)) return
+    const visible = new Set<Element>()
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target))
+      setClosing(visible.size > 0)
+    }, {rootMargin:"0px 0px -15% 0px",threshold:0.05})
+    targets.forEach(target => observer.observe(target))
+    return () => observer.disconnect()
+  }, [pathname])
   
-  // Configuración según la página actual
-  const isAccidentesPage = pathname === "/accidentes-de-trabajo"
-  const isSucesionesPage = ["/sucesiones-y-derecho-inmobiliario", "/sucesiones", "/inmobiliario", "/derechos-posesorios", "/usucapion"].includes(pathname)
-  const phoneNumber = "5492916482826"
-  const message = encodeURIComponent(
-    isAccidentesPage 
-      ? "Hola, necesito consultar por un accidente de trabajo" 
-      : isSucesionesPage
-        ? "Hola, quiero consultar por sucesiones y derecho inmobiliario"
-        : pathname === "/" || pathname === "/otros-servicios"
-          ? "Hola, me gustaría obtener más información sobre sus servicios"
-          : "Hola, necesito consultar por un amparo de salud"
-  )
+  const isFamily = pathname === "/familia"
+  const phoneNumber = isFamily ? "5492915041220" : "5492916482826"
+  const messages: Record<string, string> = {
+    "/accidentes-de-trabajo": "Hola, me interesa hacer una consulta laboral",
+    "/amparos-de-salud": "Hola, necesito consultar por un amparo de salud",
+    "/familia": "Hola, quiero consultar por un tema de derecho de familia",
+    "/sucesiones-y-derecho-inmobiliario": "Hola, quiero consultar por sucesiones y derecho inmobiliario",
+    "/sucesiones": "Hola, quiero consultar por sucesiones y derecho inmobiliario",
+  }
+  const message = encodeURIComponent(messages[pathname] ?? "Hola, me gustaría obtener más información sobre sus servicios")
+  if (pathname.startsWith("/admin")) return null
   const url = `https://wa.me/${phoneNumber}?text=${message}`
 
-  const handleClick = () => {
-    try {
-      trackConversion('whatsapp_click', { location: window.location.pathname })
-    } catch {
-      // noop
-    }
-  }
-
   return (
-    <div className="fixed bottom-5 right-5 z-50">
-      <a
+    <div className={`floating-contact${closing ? " floating-contact--hidden" : ""}`} aria-hidden={closing}>
+      <WhatsAppLink
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={handleClick}
         aria-label="WhatsApp"
-        className="flex items-center gap-3 px-4 py-3 bg-green-600 text-white rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5"
+        tabIndex={closing ? -1 : undefined}
+        className="floating-contact__link"
       >
-        <MessageCircle className="w-5 h-5" />
-        <span className="hidden sm:inline-block font-medium">Escribínos</span>
-      </a>
+        <MessageCircle size={19} strokeWidth={1.6} />
+        <span>Escribinos</span>
+      </WhatsAppLink>
     </div>
   )
 }

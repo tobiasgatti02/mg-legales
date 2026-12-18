@@ -1,6 +1,16 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
+  async headers() {
+    // Anything that is not the production deployment stays out of search engines.
+    const preview = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production"
+    return [
+      ...(preview ? [{source:"/:path*",headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]}] : []),
+      {source:"/admin/:path*",headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"}]},
+      {source:"/api/:path*",headers:[{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Cache-Control",value:"private, no-store"}]},
+    ]
+  },
   async redirects() {
     return [
       { source: "/sucesiones", destination: "/sucesiones-y-derecho-inmobiliario", permanent: true },

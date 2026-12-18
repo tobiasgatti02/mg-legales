@@ -1,5 +1,18 @@
 import Link from "next/link"
+import { ContactSection } from "@/components/contact-section"
+import { practiceAreas } from "@/lib/content"
 
 export function Footer() {
-  return <footer className="site-footer"><div className="site-footer__top section-wrap"><div><Link className="footer-brand" href="/">Mazzarini & Gatti</Link><span>ESTUDIO JURÍDICO</span><p>Defendemos tu derecho a la salud con profesionalismo y dedicación.</p></div><div><h3>Enlaces Rápidos</h3><Link href="/amparos-de-salud">Amparos de Salud</Link><Link href="/sucesiones-y-derecho-inmobiliario">Sucesiones y Derecho Inmobiliario</Link><Link href="/accidentes-de-trabajo">Accidentes de Trabajo</Link><Link href="/otros-servicios">Otros Servicios</Link><Link href="/#contacto">Contacto</Link></div><div><h3>Contacto</h3><a href="tel:+5492916482826">+54 9 291 648-2826 (Agustín Gatti)</a><a href="mailto:estudiomglegales@gmail.com">estudiomglegales@gmail.com</a><p>Berutti 323, Bahia Blanca</p><p>25 de mayo 243, Tornquist</p></div></div><div className="site-footer__bottom section-wrap"><span>© {new Date().getFullYear()} Mazzarini & Gatti - Estudio Jurídico. Todos los derechos reservados.</span><span>Página web desarrollada por <a href="https://www.linkedin.com/in/tobias-gatti-610a83170/" target="_blank" rel="noopener noreferrer">Tobías Gatti</a></span></div></footer>
+  return <footer className="site-footer">
+    <ContactSection id="datos-del-estudio"/>
+    <nav className="footer-links section-wrap" aria-label="Mapa del sitio">
+      {practiceAreas.map(area => <Link key={area.href} href={area.href}>{area.label}</Link>)}
+      <Link href="/blog">Blog jurídico</Link>
+    </nav>
+    <div className="site-footer__bottom section-wrap">
+      <span>© {new Date().getFullYear()} Mazzarini &amp; Gatti · Estudio jurídico</span>
+      <span>Berutti 323, Bahía Blanca · 25 de Mayo 243, Tornquist</span>
+      <Link href="/admin">Administración</Link>
+    </div>
+  </footer>
 }

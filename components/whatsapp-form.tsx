@@ -1,6 +1,7 @@
 "use client"
 
 import { FormEvent, ReactNode } from "react"
+import { trackWhatsAppClick } from "@/lib/whatsapp-tracking"
 
 interface WhatsAppFormProps {
   children: ReactNode
@@ -38,6 +39,7 @@ export function WhatsAppForm({
 
     const destinationPhone = phoneMap?.[selectedPhoneKey] || phoneNumber
     const message = encodeURIComponent(`${intro}\n\n${lines.join("\n")}`)
+    trackWhatsAppClick("form")
     window.open(`https://wa.me/${destinationPhone}?text=${message}`, "_blank")
   }
 

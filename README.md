@@ -42,6 +42,17 @@ Para trackear conversiones de Google Ads:
 3. Configurar el Conversion ID y Conversion Label de Google Ads
 4. Agregar trigger: evento personalizado `form_submit` o `contact_form`
 
+#### Clics de WhatsApp
+
+El sitio emite un evento `whatsapp_click` al activar un enlace de WhatsApp o enviar un formulario válido que abre WhatsApp. El evento incluye `location` (ruta de la página) y `source` (`link` o `form`). Mide aperturas iniciadas desde el sitio. Los mensajes y los datos del formulario se usan solo para abrir WhatsApp.
+
+Para medir la acción en Google Ads, usá una de estas configuraciones.
+
+- **Etiqueta de Google instalada en el sitio.** Creá una acción de conversión web que se active con un clic. Copiá el valor que sigue a `AW-17752138433/` en `send_to`, agregalo en Vercel como `NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL` y volvé a desplegar.
+- **Google Tag Manager.** Configurá una etiqueta de seguimiento de conversiones de Google Ads con el ID y la etiqueta de la acción. Usá `whatsapp_click` como disparador de evento personalizado y dejá vacía `NEXT_PUBLIC_GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL`.
+
+Elegí **Todas** como método de recuento para contabilizar cada clic de WhatsApp atribuible a un anuncio. Con Tag Assistant, verificá que cada activación dispare una sola conversión. [Medir clics como conversiones](https://support.google.com/google-ads/answer/6331304?hl=es-419) · [Opciones de recuento](https://support.google.com/google-ads/answer/3438531?hl=es-419)
+
 ### 3. Formulario de Contacto
 
 El formulario usa Formspree para enviar emails. Para configurarlo:
@@ -160,3 +171,24 @@ El proyecto es compatible con cualquier hosting que soporte Next.js 14+:
 ## 📞 Soporte
 
 Para consultas técnicas o modificaciones, contactar al desarrollador.
+
+## Blog y administración
+
+`npm run dev -- --hostname 127.0.0.1` inicia la vista local. El blog público está en `/blog` y el editor en `/admin`. En desarrollo se incluyen tres notas de muestra para visualizar el diseño. Revisar sus contenidos antes de publicar. Las ediciones locales se guardan en `.blog-data/articles.json` (ignorado por Git).
+
+Para producción en Vercel:
+
+- Configurar `DATABASE_URL` con una conexión PostgreSQL (si se usa Neon, preferir la conexión agrupada para la aplicación).
+- Aplicar `db/blog.sql` a la base de datos seleccionada con la conexión directa para migraciones. El esquema se administra como parte del repositorio.
+- Configurar un `BLOG_ADMIN_TOKEN` secreto y suficientemente aleatorio. La administración y el MCP requieren ese token en producción.
+- El archivo JSON de desarrollo no se importa automáticamente. Los artículos definitivos deben publicarse desde el editor o MCP después de la revisión jurídica.
+
+Para un servidor único con disco persistente, `BLOG_DATA_FILE` permite utilizar un archivo JSON explícito. En una plataforma serverless usar PostgreSQL.
+
+MCP Streamable HTTP compatible con el protocolo 2025-11-25 en `/api/mcp`. Configurar la URL y el encabezado `Authorization: Bearer <BLOG_ADMIN_TOKEN>`. Las herramientas permiten listar, leer, crear/editar, publicar, retirar y eliminar artículos. Las imágenes pueden cargarse o incorporarse desde una URL HTTPS, con texto alternativo y epígrafe. Solo los artículos publicados figuran en las páginas públicas y en el sitemap.
+
+### SEO y GEO
+
+El rediseño mantiene las URL públicas y sus redirecciones permanentes, enlaza los servicios con sus artículos relacionados y expone contenido jurídico en HTML junto a fuentes oficiales. Cuenta con datos estructurados de organización, sitio, servicios, navegación y artículos, canonicals y metadatos por página. Los borradores, la administración y las API quedan fuera del índice.
+
+Antes de publicar, comprobar la configuración de Search Console y conservar una referencia de clics, impresiones y consultas por URL. Tras una publicación aprobada, comparar las métricas por página y revisar la cobertura, el sitemap y los resultados de búsqueda generativa.

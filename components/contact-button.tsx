@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
+import { WhatsAppLink } from "@/components/whatsapp-link"
 import { MessageCircle, Phone } from "lucide-react"
 import { trackConversion } from "@/lib/gtm"
 
@@ -41,16 +42,15 @@ export function ContactButton({
         className={className}
         asChild
       >
-        <a 
+        <WhatsAppLink
           href={whatsappUrl}
           target="_blank" 
           rel="noopener noreferrer"
-          onClick={handleClick}
           className="flex items-center gap-2"
         >
           <MessageCircle className="w-5 h-5" />
           {children || "WhatsApp"}
-        </a>
+        </WhatsAppLink>
       </Button>
     )
   }

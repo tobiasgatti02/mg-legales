@@ -1,9 +1,18 @@
-import { ArrowUpRight, MapPin } from "lucide-react"
+import Link from "next/link"
+import { WhatsAppLink } from "@/components/whatsapp-link"
+import { ArrowUpRight } from "lucide-react"
+import { FooterZoom } from "@/components/footer-zoom"
+import { BrandMark } from "@/components/brand-mark"
 
-export function ContactSection() {
-  return <section id="contacto" className="contact-panel section-wrap">
-    <div><p className="eyebrow">CONTACTO</p><h2>Contactanos</h2><p>Estamos aquí para ayudarte.</p></div>
-    <div className="contact-panel__main"><h3>Escribínos por WhatsApp</h3><p>Obtén una respuesta rápida a tu consulta. Estamos disponibles para ayudarte.</p><a className="primary-link" href="https://wa.me/5492916482826?text=Hola%2C%20me%20gustar%C3%ADa%20obtener%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener noreferrer">Iniciá tu <b>Amparo de Salud</b><ArrowUpRight size={19} /></a><a className="contact-panel__phone" href="tel:+5492916482826">+54 9 291 648-2826</a></div>
-    <div className="contact-panel__details"><div><span>Email</span><a href="mailto:estudiomglegales@gmail.com">estudiomglegales@gmail.com</a></div><div><span>Dirección</span><p><MapPin size={16} /> Berutti 323, Bahia Blanca</p><p><MapPin size={16} /> 25 de mayo 243, Tornquist</p></div></div>
+export function ContactSection({id="contacto"}: {id?: string}) {
+  const contacts = <div className="footer-contacts">
+        <div><WhatsAppLink className="footer-contact__action" href="https://wa.me/5492916482826" target="_blank" rel="noopener noreferrer">Escribinos por WhatsApp <ArrowUpRight size={17}/></WhatsAppLink><a href="tel:+5492916482826">+54 9 291 648-2826</a></div>
+        <div><a href="mailto:estudiomglegales@gmail.com">estudiomglegales@gmail.com</a></div>
+        <div><a href="https://www.google.com/maps?q=-38.7245635,-62.2670839" target="_blank" rel="noopener noreferrer">Berutti 323, Bahía Blanca <ArrowUpRight size={14}/></a><p>25 de Mayo 243, Tornquist</p></div>
+      </div>
+  return <section id={id} className="footer-contact section-wrap" aria-label="Contacto del estudio">
+    <FooterZoom eyebrow={<p className="eyebrow">Mazzarini &amp; Gatti · Estudio jurídico</p>} after={contacts}>
+      <Link className="footer-wordmark brand-draw" href="/" aria-label="MG Legales, inicio"><BrandMark dot={false}/><span>Legales.</span></Link>
+    </FooterZoom>
   </section>
 }

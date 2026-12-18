@@ -2,7 +2,8 @@ import Script from 'next/script'
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>
+    dataLayer?: Array<Record<string, unknown> | IArguments>
+    gtag?: (command: "event", eventName: string, parameters: Record<string, unknown>) => void
   }
 }
 
@@ -53,10 +54,8 @@ export function GoogleTagManagerNoScript() {
 
 // Helper para enviar eventos de conversión
 export const trackConversion = (eventName: string, eventData: Record<string, unknown> = {}) => {
-  if (typeof window !== 'undefined' && window.dataLayer) {
-    window.dataLayer.push({
-      event: eventName,
-      ...eventData,
-    })
-  }
+  if (typeof window === 'undefined') return
+
+  window.dataLayer ??= []
+  window.dataLayer.push({ event: eventName, ...eventData })
 }
