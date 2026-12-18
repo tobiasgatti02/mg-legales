@@ -3,10 +3,11 @@ import type { Metadata, Viewport } from "next"
 import "lenis/dist/lenis.css"
 import "./globals.css"
 import { SiteMotion } from "@/components/site-motion"
-import { siteUrl, websiteSchema, jsonLd } from "@/lib/seo"
+import { deploymentUrl, websiteSchema, jsonLd } from "@/lib/seo"
 import { Analytics } from "@vercel/analytics/next"
 import { SiteAnalytics } from "@/components/site-analytics"
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/lib/gtm"
+import { IntroLoader } from "@/components/intro-loader"
 import { GOOGLE_ADS_ID } from "@/lib/whatsapp-tracking"
 import dynamic from "next/dynamic"
 import Script from "next/script"
@@ -16,7 +17,7 @@ const WhatsAppFloat = dynamic(() => import("@/components/whatsapp-float").then(m
 export const viewport: Viewport = { themeColor: "#f5f3ee", colorScheme: "light" }
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(deploymentUrl),
   title: {
     default: "Estudio Jurídico en Bahía Blanca y Tornquist | Mazzarini & Gatti",
     template: "%s",
@@ -48,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es-AR" className={serif.variable}>
+    <html lang="es-AR" className={serif.variable} suppressHydrationWarning>
       <head>
         {tracking && <GoogleTagManager />}
         {tracking && <Script
@@ -69,6 +70,7 @@ export default function RootLayout({
         />}
       </head>
       <body className="antialiased">
+        <IntroLoader />
         {tracking && <GoogleTagManagerNoScript />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(websiteSchema) }} />
         {children}

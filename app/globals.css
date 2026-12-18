@@ -823,3 +823,33 @@ section.section-wrap { padding-block: clamp(64px, 9vw, 128px); border-top: 1px s
   .area-index__num { grid-row:1; }
   .area-index__cta { background-size:100% 1px; }
 }
+
+/* ───────── Intro loader ─────────
+   The monogram writes itself like the logo on hover (M, then G, then the dot),
+   holds a beat and the paper lifts. Hero entrances wait for it. */
+.intro { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:var(--background); pointer-events:none; animation:intro-out .6s cubic-bezier(.65,0,.35,1) 1.3s forwards; }
+.intro__mark { width:clamp(92px,11vw,140px); color:var(--foreground); animation:intro-mark-out .6s cubic-bezier(.65,0,.35,1) 1.3s forwards; }
+.intro .brand-stroke { stroke-dasharray:1; stroke-dashoffset:1; animation:write-brand .58s cubic-bezier(.37,.02,.25,1) .12s both; }
+.intro .brand-stroke--g { animation-delay:.46s; animation-duration:.65s; }
+.intro .brand-mark__dot { opacity:0; animation:brand-dot .18s 1s both; }
+@keyframes intro-out { to { opacity:0; visibility:hidden; } }
+@keyframes intro-mark-out { to { opacity:0; transform:translateY(-10px) scale(.96); } }
+html.intro-seen .intro { display:none; }
+@media (prefers-reduced-motion:reduce) { .intro { display:none; } }
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.intro-seen) .hero-title .w { animation-delay:calc(var(--i) * 55ms + 1.35s); }
+  html:not(.intro-seen) :is(.hero-eyebrow,.breadcrumb) { animation-delay:1.3s; }
+  html:not(.intro-seen) :is(.hero-sub,.service-hero .lead) { animation-delay:1.75s; }
+  html:not(.intro-seen) :is(.hero-ctas,.service-hero .cta-row) { animation-delay:1.9s; }
+  html:not(.intro-seen) :is(.hero-illus img,.service-illus img) { animation-delay:1.35s; }
+}
+
+/* Route loader: the same strokes, looping, while a page is on its way. */
+.route-loading { min-height:70vh; display:grid; place-items:center; }
+.route-loading__mark { width:64px; color:var(--foreground); }
+.route-loading .brand-stroke { stroke-dasharray:1; animation:route-write 1.7s cubic-bezier(.37,.02,.25,1) infinite; }
+.route-loading .brand-stroke--g { animation-delay:.25s; }
+.route-loading .brand-mark__dot { animation:route-dot 1.7s infinite; }
+@keyframes route-write { 0% { stroke-dashoffset:1; opacity:1; } 55%,80% { stroke-dashoffset:0; opacity:1; } 100% { stroke-dashoffset:0; opacity:0; } }
+@keyframes route-dot { 0%,50% { opacity:0; } 60%,80% { opacity:1; } 100% { opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .route-loading .brand-stroke,.route-loading .brand-mark__dot { animation:none; stroke-dashoffset:0; } }
