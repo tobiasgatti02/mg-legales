@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { WhatsAppForm } from "@/components/whatsapp-form"
 import { contact } from "@/lib/content"
+import { AreaSelect } from "@/components/area-select"
 
 const areaOptions = ["Amparos de Salud", "Sucesiones", "Accidentes de Trabajo", "Familia", "Otro"]
 
@@ -17,7 +18,7 @@ export function ConsultForm({ intro, phone = contact.whatsapp, area, extraField 
     <label>Nombre<input name="nombre" required autoComplete="name" /></label>
     <label>Teléfono / WhatsApp<input name="telefono" type="tel" required autoComplete="tel" inputMode="tel" /></label>
     {area ? <input type="hidden" name="area" value={area} /> :
-      <label className="form-wide">Área de consulta<select name="area" defaultValue="" required><option value="" disabled>Elegí un área</option>{areaOptions.map(option => <option key={option}>{option}</option>)}</select></label>}
+      <AreaSelect name="area" label="Área de consulta" options={areaOptions} />}
     {extraField && <label className="form-wide">{extraField.label}<input name={extraField.name} required={extraField.required} /></label>}
     <label className="form-wide">Breve descripción<textarea name="descripcion" rows={4} required /></label>
     <p className="form-wide editorial-note">Al enviar se abre WhatsApp con tu mensaje listo. Los datos no se guardan en este sitio.</p>

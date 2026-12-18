@@ -26,7 +26,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata> {
   const title = article.seoTitle || `${article.title} | MG Legales`
   const description = article.seoDescription || article.excerpt
   const images = imageUrls(article)
-  return {title,description,alternates:{canonical:url},openGraph:{type:"article",title,description,url,siteName:"MG Legales",locale:"es_AR",publishedTime:article.publishedAt,modifiedTime:article.updatedAt,authors:[article.author],images:images.length?images:[siteUrl+"/opengraph-image"]},twitter:{card:"summary_large_image",title,description,images:images.length?images:[siteUrl+"/opengraph-image"]}}
+  return {title,description,alternates:{canonical:url},openGraph:{type:"article",title,description,url:`/blog/${article.slug}`,siteName:"MG Legales",locale:"es_AR",publishedTime:article.publishedAt,modifiedTime:article.updatedAt,authors:[article.author],images:images.length?images:[siteUrl+"/opengraph-image"]},twitter:{card:"summary_large_image",title,description,images:images.length?images:[siteUrl+"/opengraph-image"]}}
 }
 function dateLabel(date:string) {
   return new Intl.DateTimeFormat("es-AR",{dateStyle:"long",timeZone:"America/Argentina/Buenos_Aires"}).format(new Date(date))

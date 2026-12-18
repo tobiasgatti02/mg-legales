@@ -3,8 +3,10 @@ export const siteUrl = "https://www.mglegales.com"
  *  (test.mglegales.com) serves its own share images and URLs, so a link to it
  *  previews with the new image instead of pointing at production. SITE_URL
  *  overrides it; otherwise previews use their Vercel branch URL. */
+const previewDomains: Record<string, string> = { "rebranding-2026": "https://test.mglegales.com" }
+const branch = process.env.VERCEL_GIT_COMMIT_REF ?? ""
 export const deploymentUrl = process.env.SITE_URL
-  || (process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : siteUrl)
+  || (process.env.VERCEL_ENV === "preview" ? previewDomains[branch] ?? (process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : siteUrl) : siteUrl)
 export const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "MG Legales, Mazzarini & Gatti. Estudio jurídico en Bahía Blanca y Tornquist." }
 export const firmId = siteUrl + "/#estudio"
 export const firmName = "Mazzarini & Gatti — Estudio Jurídico"
