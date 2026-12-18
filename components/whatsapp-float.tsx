@@ -34,18 +34,18 @@ export function WhatsAppFloat() {
   const url = `https://wa.me/${phoneNumber}?text=${message}`
 
   return (
-    <div className={`floating-contact${closing ? " floating-contact--hidden" : ""}`} aria-hidden={closing}>
+    <aside aria-label="Contacto rápido por WhatsApp" className={`floating-contact${closing ? " floating-contact--hidden" : ""}`} {...(closing ? { inert: "" } : {}) as Record<string, string>}>
       <WhatsAppLink
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="WhatsApp"
+        aria-label="Escribinos por WhatsApp"
         tabIndex={closing ? -1 : undefined}
         className="floating-contact__link"
       >
         <MessageCircle size={19} strokeWidth={1.6} />
         <span>Escribinos</span>
       </WhatsAppLink>
-    </div>
+    </aside>
   )
 }

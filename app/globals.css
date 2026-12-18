@@ -178,7 +178,9 @@ h3 { font-size: clamp(24px,2.6vw,34px); }
 .secondary-button:hover { border-color: var(--foreground); }
 .admin-login { max-width: 420px; margin: 100px auto; padding: 20px; }
 .admin-login h1 { font-size: 42px; margin: 32px 0 18px; }
-.admin-login form { display: grid; gap: 12px; margin-block: 20px; }
+.admin-login form { display: grid; gap: 14px; margin-block: 20px; }
+.admin-login label { display: grid; gap: 6px; font-size: 13px; color: var(--muted-foreground); }
+.admin-login [role="status"]:not(:empty) { color: var(--foreground); font-size: 14px; }
 @media (max-width: 700px) {
   .blog-heading { display: grid; gap: 24px; }
   .blog-row { grid-template-columns: 1fr 24px; gap: 8px 14px; }
@@ -279,9 +281,20 @@ html.lenis { scroll-behavior: auto; }
 .footer-contact { padding-block:clamp(56px,8vw,125px) 55px; text-align:center; overflow:clip; }
 .footer-brand-zoom { transform-origin:center center; }
 .footer-brand-zoom > .eyebrow { color:var(--muted-foreground); margin:0 0 24px; }
-.footer-wordmark { display:inline-flex; align-items:center; gap:.15em; font-size:clamp(66px,15.7vw,220px); font-weight:300; line-height:.95; letter-spacing:-.075em; white-space:nowrap; }
-.footer-wordmark .brand-mark { width:1.21em; height:.81em; flex:none; }
+/* The monogram is drawn at the cap height of "Legales.", sits on its baseline
+   and uses the same stroke weight, so both read as one word. The bottom padding
+   keeps the descender of the g clear of the line below. */
+.footer-wordmark { display:inline-block; font-size:clamp(66px,15.7vw,220px); font-weight:300; line-height:1; letter-spacing:-.075em; white-space:nowrap; padding-bottom:.14em; }
+.footer-wordmark .brand-mark { display:inline-block; width:1.39em; height:.868em; vertical-align:-.077em; margin-right:.2em; overflow:visible; }
+.footer-wordmark .brand-mark g { stroke-width:4.1; }
 .footer-wordmark:hover { text-decoration:none !important; }
+/* In the closing the monogram writes itself once, driven by the scroll that
+   zooms it (M first, then G), and then stays still. No hover replay here, so
+   nothing restarts when the contacts and links fade in under the cursor. */
+@media (prefers-reduced-motion:no-preference) {
+  .footer-zoom-track[data-zoom-active] .footer-wordmark .brand-stroke { stroke-dasharray:1; stroke-dashoffset:clamp(0, calc(1 - var(--zoom-progress,1) * 2.2), 1); }
+  .footer-zoom-track[data-zoom-active] .footer-wordmark .brand-stroke--g { stroke-dashoffset:clamp(0, calc(1 - (var(--zoom-progress,1) - .28) * 2.2), 1); }
+}
 .footer-contacts { display:grid; grid-template-columns:1fr 1.05fr 1fr; gap:24px; align-items:start; border-top:1px solid var(--border); padding-top:32px; margin-top:46px; font-size:14px; }
 .footer-contacts > div { display:grid; justify-items:center; gap:7px; min-width:0; }
 .footer-contacts a { display:inline-flex; align-items:center; gap:6px; overflow-wrap:anywhere; }
@@ -552,7 +565,7 @@ section.section-wrap { padding-block: clamp(64px, 9vw, 128px); border-top: 1px s
 
 /* ───────── Motion ───────── */
 @keyframes word-in { from { opacity: 0; transform: translateY(.42em); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
-@keyframes develop { from { opacity: 0; filter: blur(10px) contrast(.6); transform: scale(1.025); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes develop { from { opacity: 0; transform: scale(1.015); } to { opacity: 1; transform: none; } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .w { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
@@ -560,7 +573,7 @@ section.section-wrap { padding-block: clamp(64px, 9vw, 128px); border-top: 1px s
   .hero-eyebrow,.breadcrumb { animation: fade-up .8s var(--ease) both; }
   .hero-sub,.service-hero .lead { animation: fade-up 1s var(--ease) .55s both; }
   .hero-ctas,.service-hero .cta-row { animation: fade-up 1s var(--ease) .7s both; }
-  .hero-illus img,.service-illus img { animation: develop 1.8s var(--ease-soft) .2s both; }
+  .hero-illus img,.service-illus img { animation: develop 1s var(--ease-soft) .05s both; }
   .service-hero__copy > .entrance-copy { animation-name: fade-up; }
 
   /* Headings: words surface one after another when they enter the viewport. */
@@ -571,8 +584,8 @@ section.section-wrap { padding-block: clamp(64px, 9vw, 128px); border-top: 1px s
   /* Lists stagger with their --d index; everything else drifts up. */
   [data-scroll-reveal] { transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
   [data-scroll-reveal="pending"] { opacity: 0; transform: translateY(22px); }
-  [data-illus][data-scroll-reveal] { transition: opacity 1.6s var(--ease-soft), filter 1.6s var(--ease-soft), transform 1.6s var(--ease-soft); }
-  [data-illus][data-scroll-reveal="pending"] { opacity: 0; filter: blur(10px); transform: scale(1.02); }
+  [data-illus][data-scroll-reveal] { transition: opacity 1s var(--ease-soft), transform 1s var(--ease-soft); }
+  [data-illus][data-scroll-reveal="pending"] { opacity: 0; transform: scale(1.015); }
   .team-portrait[data-scroll-reveal] { transition: clip-path 1.5s var(--ease), opacity .6s; }
   .team-portrait[data-scroll-reveal="pending"] { clip-path: inset(100% 0 0 0); transform: none; opacity: 1; }
   .team-portrait[data-scroll-reveal="visible"] { clip-path: inset(0 0 0 0); }
@@ -772,3 +785,41 @@ section.section-wrap { padding-block: clamp(64px, 9vw, 128px); border-top: 1px s
 }
 .editor-actions .admin-notice:empty { display:none; }
 .admin-card, .admin-card > *, .admin-clients > *, .admin-columns > *, .admin-section > * { min-width:0; }
+
+/* Áreas: an editorial index. Pinned art on the left, one row per area on the
+   right, everything on a single left edge so titles, texts and links align. */
+.area-index { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(32px,5vw,80px); border-top:1px solid var(--foreground); }
+.area-index__stage { position:sticky; top:calc(var(--header-h) + 32px); align-self:start; height:min(70vh,560px); display:grid; grid-template-rows:1fr auto; padding-top:32px; }
+.area-index__art { position:relative; }
+.area-index__art img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:left center; opacity:0; transform:translateY(14px) scale(.97); transition:opacity .7s var(--ease-soft), transform 1s var(--ease); }
+.area-index__art img[data-active] { opacity:1; transform:none; }
+.area-index__count { margin:0; font-family:var(--font-serif), Georgia, serif; font-size:clamp(40px,5vw,72px); line-height:1; color:var(--muted-foreground); letter-spacing:-.02em; }
+.area-index__count span { display:inline-block; color:var(--foreground); animation:fade-up .6s var(--ease) both; }
+.area-index__list { list-style:none; margin:0; padding:0; counter-reset:none; }
+.area-index__list li { border-bottom:1px solid var(--border); }
+.area-index__row { display:grid; grid-template-columns:44px minmax(0,1fr); gap:0 20px; padding:clamp(26px,3.4vw,40px) 0; color:inherit; text-decoration:none !important; }
+.area-index__num { font-family:var(--font-serif), Georgia, serif; font-size:18px; line-height:1.9; color:var(--muted-foreground); }
+.area-index__body { display:grid; gap:12px; justify-items:start; }
+.area-index__title { font-size:clamp(28px,3.2vw,46px); font-weight:300; line-height:1.06; letter-spacing:-.035em; text-wrap:balance; }
+.area-index__text { max-width:560px; font-size:16px; line-height:1.6; color:var(--muted-foreground); }
+.area-index__cta { display:inline-flex; align-items:center; gap:8px; margin-top:6px; font-size:14px; font-weight:500; background:linear-gradient(currentColor,currentColor) 0 100% / 0 1px no-repeat; padding-bottom:3px; transition:background-size .6s var(--ease); }
+.area-index__cta svg { transition:transform .5s var(--ease); }
+.area-index__thumb { display:none; }
+@media (hover:hover) and (min-width:901px) {
+  /* Inactive rows step back in color, not opacity, so every text keeps AA contrast. */
+  .area-index__title { transition:transform .6s var(--ease), color .5s var(--ease); }
+  .area-index__list:has(li[data-active]) li:not([data-active]) .area-index__title { color:var(--muted-foreground); }
+  .area-index__list li[data-active] .area-index__cta { background-size:100% 1px; }
+  .area-index__list li[data-active] .area-index__cta svg { transform:translate(3px,-3px); }
+  .area-index__list li[data-active] .area-index__title { transform:translateX(6px); }
+}
+@media (max-width:900px) {
+  .area-index { grid-template-columns:1fr; gap:0; }
+  .area-index__stage { display:none; }
+  .area-index__row { grid-template-columns:32px minmax(0,1fr); }
+  .area-index__thumb { display:block; grid-column:2; grid-row:1; margin-bottom:14px; width:min(62%,260px); }
+  .area-index__thumb img { width:100%; height:auto; }
+  .area-index__body { grid-column:2; }
+  .area-index__num { grid-row:1; }
+  .area-index__cta { background-size:100% 1px; }
+}

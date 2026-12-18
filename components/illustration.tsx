@@ -13,7 +13,8 @@ export const illustrations = {
 } satisfies Record<string, IllustrationSource>
 
 export function Illustration({ art, priority = false, className = "", sizes = "(max-width: 700px) 92vw, 46vw" }: { art: IllustrationSource; priority?: boolean; className?: string; sizes?: string }) {
-  return <figure className={`illus ${className}`} data-illus>
-    <Image src={art.src} alt={art.alt} width={art.width} height={art.height} sizes={sizes} priority={priority} quality={88} />
+  // Above-the-fold art appears as soon as it loads (CSS only), not after hydration.
+  return <figure className={`illus ${className}`} data-illus={priority ? undefined : ""}>
+    <Image src={art.src} alt={art.alt} width={art.width} height={art.height} sizes={sizes} priority={priority} quality={80} />
   </figure>
 }

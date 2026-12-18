@@ -13,7 +13,7 @@ export function ContactSection({id="contacto", base}: {id?: string; base?: React
       </div>
   return <section id={id} className="footer-contact section-wrap" aria-label="Contacto del estudio">
     <FooterZoom eyebrow={<p className="eyebrow">Mazzarini &amp; Gatti · Estudio jurídico</p>} after={contacts} base={base}>
-      <Link className="footer-wordmark brand-draw" href="/" aria-label="MG Legales, inicio"><BrandMark dot={false}/><span>Legales.</span></Link>
+      <Link className="footer-wordmark" href="/" aria-label="MG Legales, inicio"><BrandMark dot={false}/><span>Legales.</span></Link>
     </FooterZoom>
   </section>
 }

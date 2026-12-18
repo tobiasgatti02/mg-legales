@@ -20,7 +20,9 @@ const number = new Intl.NumberFormat("es-AR")
 const shortDate = (day: string) => new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(day + "T12:00:00Z"))
 
 export function BlogAdmin() {
-  const [token, setToken] = useState("")
+  const [user, setUser] = useState("")
+  const [password, setPassword] = useState("")
+  const [signedIn, setSignedIn] = useState(false)
   const [locked, setLocked] = useState(false)
   const [loading, setLoading] = useState(true)
   const [notice, setNotice] = useState("")
@@ -30,33 +32,44 @@ export function BlogAdmin() {
   const [days, setDays] = useState(30)
   const [editing, setEditing] = useState<{ article: ArticleInput; originalSlug: string } | null>(null)
 
-  const request = useCallback(async (path: string, method = "GET", body?: unknown, credential = token) => {
-    const response = await fetch(path, { method, headers: { "Content-Type": "application/json", ...(credential ? { Authorization: `Bearer ${credential}` } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) })
+  const request = useCallback(async (path: string, method = "GET", body?: unknown) => {
+    const response = await fetch(path, { method, credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...(body ? { body: JSON.stringify(body) } : {}) })
     if (response.status === 413) throw new Error("El artículo es demasiado grande. Reducí el peso de las imágenes o usá un enlace de imagen.")
     const result = await response.json().catch(() => ({}))
     if (response.status === 401) setLocked(true)
     if (!response.ok) throw new Error(result.error || "No se pudo completar la operación.")
     return result
-  }, [token])
+  }, [])
 
-  async function enter(credential: string) {
+  async function load() {
     try {
-      const result = await request("/api/blog", "GET", undefined, credential)
+      const result = await request("/api/blog")
       setArticles(result.articles); setLocked(false); setNotice("")
-      sessionStorage.setItem("mg-blog-token", credential)
     } catch (error) { setNotice((error as Error).message) }
     finally { setLoading(false) }
   }
-  useEffect(() => { const saved = sessionStorage.getItem("mg-blog-token") || ""; setToken(saved); void enter(saved) }, [])
+  useEffect(() => {
+    fetch("/api/admin/session", { cache: "no-store" }).then(response => response.json())
+      .then(session => { setSignedIn(session.authenticated); if (session.authenticated) void load(); else { setLocked(true); setLoading(false) } })
+      .catch(() => { setLocked(true); setLoading(false) })
+  }, [])
+
+  async function signIn() {
+    setNotice("")
+    const response = await fetch("/api/admin/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user, password }) })
+    const result = await response.json().catch(() => ({}))
+    if (!response.ok) { setNotice(result.error || "No se pudo ingresar."); return }
+    setPassword(""); setSignedIn(true); setLoading(true); await load()
+  }
 
   useEffect(() => {
     if (locked || loading) return
     request(`/api/stats?days=${days}`).then(setStats).catch(() => setStats(undefined))
   }, [days, locked, loading, request])
 
-  function logout() {
-    sessionStorage.removeItem("mg-blog-token")
-    setToken(""); setArticles([]); setEditing(null); setLocked(true); setNotice("")
+  async function logout() {
+    await fetch("/api/admin/session", { method: "DELETE" }).catch(() => undefined)
+    setSignedIn(false); setArticles([]); setStats(undefined); setEditing(null); setLocked(true); setNotice("")
   }
   async function refresh() { const data = await request("/api/blog"); setArticles(data.articles) }
   const views = useMemo(() => new Map(stats?.blog.map(item => [item.slug, item.views])), [stats])
@@ -65,9 +78,10 @@ export function BlogAdmin() {
   if (locked) return <main className="admin-login">
     <Link href="/" className="brand__mark brand-draw" aria-label="MG Legales, inicio"><BrandMark /></Link>
     <h1>Acceso al estudio.</h1>
-    <p>Ingresá la clave de administración.</p>
-    <form onSubmit={event => { event.preventDefault(); void enter(token) }}>
-      <input type="password" value={token} onChange={event => setToken(event.target.value)} required aria-label="Clave de administración" autoFocus />
+    <p>Ingresá con tu usuario y contraseña.</p>
+    <form className="admin-login__form" onSubmit={event => { event.preventDefault(); void signIn() }}>
+      <label>Usuario<input name="username" autoComplete="username" value={user} onChange={event => setUser(event.target.value)} required autoFocus /></label>
+      <label>Contraseña<input type="password" name="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required /></label>
       <button className="primary-link">Ingresar <ArrowUpRight size={18} /></button>
     </form>
     <p role="status">{notice}</p>
@@ -80,7 +94,7 @@ export function BlogAdmin() {
         {([["resumen", "Resumen"], ["articulos", "Artículos"], ["conectar", "Conectar IA"]] as const).map(([key, label]) =>
           <button key={key} aria-current={tab === key ? "page" : undefined} onClick={() => { setTab(key); setEditing(null) }}>{label}</button>)}
       </nav>
-      <div className="admin-top__end"><Link href="/" className="text-link">Ver sitio <ArrowUpRight size={14} /></Link>{token && <button className="admin-quiet" onClick={logout}>Salir</button>}</div>
+      <div className="admin-top__end"><Link href="/" className="text-link">Ver sitio <ArrowUpRight size={14} /></Link>{signedIn && <button className="admin-quiet" onClick={() => void logout()}>Salir</button>}</div>
     </header>
 
     <div className="admin-body">
