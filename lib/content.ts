@@ -8,9 +8,10 @@ export const contact = {
   familyPhoneLabel: "291 504-1220",
   familyPhoneHref: "tel:+5492915041220",
   email: "estudiomglegales@gmail.com",
-  maps: "https://www.google.com/maps?q=-38.7245635,-62.2670839",
+  // Google Business Profile: «Estudio Jurídico Mazzarini-Gatti y asociados».
+  maps: "https://www.google.com/maps/place/Estudio+Jur%C3%ADdico+Mazzarini-Gatti+y+asociados/@-38.7245635,-62.2670839,17z/data=!4m6!3m5!1s0x95edbddcdf1eb265:0x5c101d1aff154daa!8m2!3d-38.7245635!4d-62.2670839!16s%2Fg%2F11zklwjsgc",
   mapsTornquist: "https://www.google.com/maps/search/?api=1&query=25+de+Mayo+243,+Tornquist,+Buenos+Aires",
-  googleReviews: "https://www.google.com/maps/place/?q=place_id:0x0:0x5c101d1aff154daa",
+  googleReviews: "https://www.google.com/maps/place/Estudio+Jur%C3%ADdico+Mazzarini-Gatti+y+asociados/@-38.7245635,-62.2670839,17z/data=!4m6!3m5!1s0x95edbddcdf1eb265:0x5c101d1aff154daa!8m2!3d-38.7245635!4d-62.2670839!16s%2Fg%2F11zklwjsgc",
 }
 
 export const waLink = (text: string, phone = contact.whatsapp) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`

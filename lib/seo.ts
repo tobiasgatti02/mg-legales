@@ -8,7 +8,7 @@ export const deploymentUrl = process.env.SITE_URL
 export const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "MG Legales, Mazzarini & Gatti. Estudio jurídico en Bahía Blanca y Tornquist." }
 export const firmId = siteUrl + "/#estudio"
 export const firmName = "Mazzarini & Gatti — Estudio Jurídico"
-export const mapsCid = "https://maps.google.com/?cid=6633834252902682026"
+export const mapsCid = "https://www.google.com/maps?cid=6633834252902682026"
 
 const practice = [
   { path: "/amparos-de-salud", name: "Amparos de salud", knows: ["Amparo de salud", "Ley 16.986", "Obras sociales", "Medicina prepaga", "Ley 24.901 de discapacidad", "Medidas cautelares"] },
