@@ -26,20 +26,39 @@ export function database() {
 }
 const fileAllowed = () => process.env.NODE_ENV === "development" || Boolean(process.env.BLOG_DATA_FILE)
 
+// The articles table creates itself on first use, so a new database needs no
+// manual migration (db/blog.sql documents the same schema).
+let schema: Promise<unknown> | undefined
+async function blogDatabase(): Promise<Pool | undefined> {
+  const sql = database()
+  if (!sql) return undefined
+  schema ??= sql.query(`CREATE TABLE IF NOT EXISTS mg_blog_articles (
+      slug text PRIMARY KEY,
+      document jsonb NOT NULL,
+      CHECK (document->>'slug' = slug),
+      CHECK (document->>'status' IN ('draft', 'published'))
+    );
+    CREATE INDEX IF NOT EXISTS mg_blog_published_idx
+      ON mg_blog_articles ((document->>'publishedAt') DESC)
+      WHERE document->>'status' = 'published';`).catch(error => { schema = undefined; throw error })
+  await schema
+  return sql
+}
+
 function localArticles(): Article[] {
   if (!fileAllowed()) return []
   return existsSync(path()) ? JSON.parse(readFileSync(path(), "utf8")) : process.env.NODE_ENV === "development" ? sampleArticles : []
 }
 
 export async function listArticles(): Promise<Article[]> {
-  const sql = database()
+  const sql = await blogDatabase()
   if (!sql) return localArticles()
   const {rows} = await sql.query("SELECT document FROM mg_blog_articles ORDER BY document->>'updatedAt' DESC")
   return rows.map(row => row.document as Article)
 }
 
 export async function publishedArticles(service?: string): Promise<ArticleSummary[]> {
-  const sql = database()
+  const sql = await blogDatabase()
   if (sql) {
     const {rows} = service
       ? await sql.query("SELECT document - 'blocks' AS document FROM mg_blog_articles WHERE document->>'status' = 'published' AND document->>'relatedService' = $1 ORDER BY document->>'publishedAt' DESC", [service])
@@ -57,7 +76,7 @@ export async function publishedArticles(service?: string): Promise<ArticleSummar
 }
 
 export async function getArticle(slug: string): Promise<Article | undefined> {
-  const sql = database()
+  const sql = await blogDatabase()
   if (!sql) return localArticles().find(article => article.slug === slug)
   const {rows} = await sql.query("SELECT document FROM mg_blog_articles WHERE slug = $1", [slug])
   return rows[0]?.document as Article | undefined
@@ -83,7 +102,7 @@ function invalidateArticle(article: Pick<Article, "slug" | "relatedService">, pr
 export async function saveArticle(input: unknown, originalSlug?: string): Promise<Article> {
   const article = articleInput.parse(input)
   if (originalSlug && originalSlug !== article.slug) throw new Error("La URL de un artículo existente es permanente.")
-  const sql = database()
+  const sql = await blogDatabase()
   const articles = sql ? [] : localArticles()
   const previous = originalSlug
     ? sql ? await getArticle(originalSlug) : articles.find(item => item.slug === originalSlug)
@@ -113,7 +132,7 @@ export async function saveArticle(input: unknown, originalSlug?: string): Promis
 }
 
 export async function deleteArticle(slug: string) {
-  const sql = database()
+  const sql = await blogDatabase()
   if (sql) {
     const {rows} = await sql.query("DELETE FROM mg_blog_articles WHERE slug = $1 RETURNING document", [slug])
     if (!rows.length) throw new Error("El artículo no existe.")
