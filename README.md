@@ -180,7 +180,7 @@ Para producción en Vercel:
 
 - Configurar `DATABASE_URL` con una conexión PostgreSQL (si se usa Neon, preferir la conexión agrupada para la aplicación).
 - Aplicar `db/blog.sql` a la base de datos seleccionada con la conexión directa para migraciones. El esquema se administra como parte del repositorio.
-- Configurar `ADMIN_USER` y `ADMIN_PASSWORD`: son el usuario y la contraseña para entrar a `/admin`. La sesión dura 12 horas en una cookie firmada (HttpOnly, Secure, SameSite=Strict); tras 5 intentos fallidos desde la misma dirección, el ingreso se bloquea 15 minutos. Sin estas variables, el admin no permite entrar.
+- Configurar `ADMIN_USER` y `ADMIN_PASSWORD`: son el usuario y la contraseña para entrar a `/admin`. La sesión va en una cookie firmada (HttpOnly, Secure, SameSite=Strict): con «Recordarme» dura 30 días y el usuario queda guardado en ese navegador; sin la casilla, se cierra al cerrar el navegador (y a más tardar en 12 horas); tras 5 intentos fallidos desde la misma dirección, el ingreso se bloquea 15 minutos. Sin estas variables, el admin no permite entrar.
 - Configurar un `BLOG_ADMIN_TOKEN` secreto y suficientemente aleatorio. Lo usan el MCP y los scripts (`Authorization: Bearer`), y también firma las sesiones. Cambiarlo, o cambiar la contraseña, cierra todas las sesiones.
 - El archivo JSON de desarrollo no se importa automáticamente. Los artículos definitivos deben publicarse desde el editor o MCP después de la revisión jurídica.
 

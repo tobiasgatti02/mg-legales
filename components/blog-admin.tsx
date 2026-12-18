@@ -19,9 +19,12 @@ function newBlock(type: Block["type"]): Block {
 const number = new Intl.NumberFormat("es-AR")
 const shortDate = (day: string) => new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(day + "T12:00:00Z"))
 
+const rememberKey = "mg-admin-user"
+
 export function BlogAdmin() {
   const [user, setUser] = useState("")
   const [password, setPassword] = useState("")
+  const [remember, setRemember] = useState(true)
   const [signedIn, setSignedIn] = useState(false)
   const [locked, setLocked] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -48,6 +51,15 @@ export function BlogAdmin() {
     } catch (error) { setNotice((error as Error).message) }
     finally { setLoading(false) }
   }
+  // "Recordarme" keeps the user name on this device; the password is left to
+  // the browser's password manager, which the form's autocomplete invites.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(rememberKey)
+      if (saved) setUser(saved)
+      else if (localStorage.getItem(rememberKey + ":off")) setRemember(false)
+    } catch { /* storage unavailable */ }
+  }, [])
   useEffect(() => {
     fetch("/api/admin/session", { cache: "no-store" }).then(response => response.json())
       .then(session => { setSignedIn(session.authenticated); if (session.authenticated) void load(); else { setLocked(true); setLoading(false) } })
@@ -56,9 +68,13 @@ export function BlogAdmin() {
 
   async function signIn() {
     setNotice("")
-    const response = await fetch("/api/admin/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user, password }) })
+    const response = await fetch("/api/admin/session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user, password, remember }) })
     const result = await response.json().catch(() => ({}))
     if (!response.ok) { setNotice(result.error || "No se pudo ingresar."); return }
+    try {
+      if (remember) { localStorage.setItem(rememberKey, user.trim()); localStorage.removeItem(rememberKey + ":off") }
+      else { localStorage.removeItem(rememberKey); localStorage.setItem(rememberKey + ":off", "1") }
+    } catch { /* storage unavailable */ }
     setPassword(""); setSignedIn(true); setLoading(true); await load()
   }
 
@@ -80,8 +96,9 @@ export function BlogAdmin() {
     <h1>Acceso al estudio.</h1>
     <p>Ingresá con tu usuario y contraseña.</p>
     <form className="admin-login__form" onSubmit={event => { event.preventDefault(); void signIn() }}>
-      <label>Usuario<input name="username" autoComplete="username" value={user} onChange={event => setUser(event.target.value)} required autoFocus /></label>
-      <label>Contraseña<input type="password" name="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required /></label>
+      <label>Usuario<input name="username" autoComplete="username" value={user} onChange={event => setUser(event.target.value)} required autoFocus={!user} /></label>
+      <label>Contraseña<input type="password" name="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required autoFocus={Boolean(user)} /></label>
+      <label className="admin-login__remember"><input type="checkbox" name="remember" checked={remember} onChange={event => setRemember(event.target.checked)} /><span>Recordarme en este dispositivo<small>Guarda tu usuario y mantiene la sesión abierta 30 días.</small></span></label>
       <button className="primary-link">Ingresar <ArrowUpRight size={18} /></button>
     </form>
     <p role="status">{notice}</p>

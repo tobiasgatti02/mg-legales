@@ -2,6 +2,8 @@ import { createHmac, timingSafeEqual } from "node:crypto"
 
 export const SESSION_COOKIE = "mg_admin"
 const SESSION_HOURS = 12
+/** "Recordarme": the session survives closing the browser, for 30 days. */
+const REMEMBER_HOURS = 24 * 30
 
 /** True when the request has no Origin or comes from the host it was sent to. */
 export function sameOrigin(request: Request) {
@@ -40,11 +42,14 @@ export function checkLogin(user: string, password: string) {
   return userOk && passwordOk
 }
 
-export function createSession() {
+/** A remembered session is a persistent cookie valid for 30 days. Otherwise the
+ *  cookie lasts until the browser closes, and the signature expires in 12 hours. */
+export function createSession(remember = false) {
   const secret = sessionSecret()
   if (!secret) return null
-  const payload = `${process.env.ADMIN_USER}.${Date.now() + SESSION_HOURS * 3_600_000}`
-  return { value: `${Buffer.from(payload).toString("base64url")}.${sign(payload, secret)}`, maxAge: SESSION_HOURS * 3600 }
+  const hours = remember ? REMEMBER_HOURS : SESSION_HOURS
+  const payload = `${process.env.ADMIN_USER}.${Date.now() + hours * 3_600_000}`
+  return { value: `${Buffer.from(payload).toString("base64url")}.${sign(payload, secret)}`, maxAge: remember ? hours * 3600 : undefined }
 }
 
 function readCookie(request: Request, name: string) {
@@ -78,7 +83,8 @@ export function blogAuthorized(request: Request) {
   return provided.length > 0 && equal(expected, provided)
 }
 
-export function sessionCookie(value: string, maxAge: number) {
+export function sessionCookie(value: string, maxAge?: number) {
   const secure = process.env.NODE_ENV === "production" ? "; Secure" : ""
-  return `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`
+  const lifetime = maxAge === undefined ? "" : `; Max-Age=${maxAge}`
+  return `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict${lifetime}${secure}`
 }

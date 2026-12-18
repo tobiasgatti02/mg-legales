@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   if (record && record.count >= 5 && record.until > Date.now())
     return NextResponse.json({ error: "Demasiados intentos. Probá de nuevo en unos minutos." }, { status: 429, headers })
 
-  const body = await request.json().catch(() => ({})) as { user?: unknown; password?: unknown }
+  const body = await request.json().catch(() => ({})) as { user?: unknown; password?: unknown; remember?: unknown }
   const user = typeof body.user === "string" ? body.user.trim().slice(0, 120) : ""
   const password = typeof body.password === "string" ? body.password.slice(0, 200) : ""
 
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Usuario o contraseña incorrectos." }, { status: 401, headers })
   }
   failures.delete(key)
-  const session = createSession()
+  const session = createSession(body.remember === true)
   if (!session) return NextResponse.json({ error: "No se pudo iniciar la sesión." }, { status: 500, headers })
   return NextResponse.json({ authenticated: true }, { headers: { ...headers, "Set-Cookie": sessionCookie(session.value, session.maxAge) } })
 }

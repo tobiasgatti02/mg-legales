@@ -879,3 +879,12 @@ html.intro-seen .intro { display:none; }
 .area-select li svg { align-self:center; }
 .area-select ul:focus-visible li[data-active] { box-shadow:inset 2px 0 0 var(--foreground); }
 @media (prefers-reduced-motion:reduce) { .area-select__panel,.area-select li,.area-select__trigger svg { transition:none; } }
+
+.admin-login .admin-login__remember { display:flex; align-items:flex-start; gap:12px; margin-top:4px; color:var(--foreground); font-size:14px; cursor:pointer; }
+.admin-login .admin-login__remember input { appearance:none; flex:none; width:18px; height:18px; margin:1px 0 0; padding:0; border:1px solid var(--foreground); background:transparent; display:grid; place-content:center; cursor:pointer; transition:background-color .25s var(--ease); }
+.admin-login .admin-login__remember input::after { content:""; width:9px; height:5px; border:solid var(--background); border-width:0 0 1.5px 1.5px; transform:translateY(-1px) rotate(-45deg) scale(0); transition:transform .25s var(--ease); }
+.admin-login .admin-login__remember input:checked { background:var(--foreground); }
+.admin-login .admin-login__remember input:checked::after { transform:translateY(-1px) rotate(-45deg) scale(1); }
+.admin-login .admin-login__remember input:focus-visible { outline:2px solid var(--foreground); outline-offset:2px; }
+.admin-login__remember span { display:grid; gap:2px; }
+.admin-login__remember small { font-size:12px; color:var(--muted-foreground); }
