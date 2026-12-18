@@ -1,10 +1,11 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "lenis/dist/lenis.css"
 import "./globals.css"
 import { SiteMotion } from "@/components/site-motion"
 import { siteUrl, websiteSchema, jsonLd } from "@/lib/seo"
 import { Analytics } from "@vercel/analytics/next"
+import { SiteAnalytics } from "@/components/site-analytics"
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/lib/gtm"
 import { GOOGLE_ADS_ID } from "@/lib/whatsapp-tracking"
 import dynamic from "next/dynamic"
@@ -12,13 +13,15 @@ import Script from "next/script"
 import { Instrument_Serif } from "next/font/google"
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" })
 const WhatsAppFloat = dynamic(() => import("@/components/whatsapp-float").then(m => m.WhatsAppFloat), { ssr: true })
+export const viewport: Viewport = { themeColor: "#f5f3ee", colorScheme: "light" }
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "Estudio Jurídico en Bahía Blanca y Tornquist | Mazzarini & Gatti",
     template: "%s",
   },
-  description: "Abogados en Bahía Blanca y Tornquist. Amparos de salud, accidentes de trabajo y despidos, derecho de familia, sucesiones y derecho inmobiliario. Atención directa con los socios.",
+  description: "Estudio jurídico en Bahía Blanca y Tornquist. Amparos de salud, accidentes de trabajo, despidos, familia, sucesiones y derecho inmobiliario.",
   applicationName: "MG Legales",
   authors: [{ name: "Mazzarini & Gatti — Estudio Jurídico" }],
   formatDetection: { telephone: true, email: true, address: true },
@@ -72,6 +75,7 @@ export default function RootLayout({
         <SiteMotion />
         <WhatsAppFloat />
         <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   )

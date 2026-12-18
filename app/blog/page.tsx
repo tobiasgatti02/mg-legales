@@ -5,13 +5,13 @@ import { BlogIndex } from "@/components/blog-index"
 import { SplitText } from "@/components/split-text"
 import { Illustration, illustrations } from "@/components/illustration"
 import { publishedArticles } from "@/lib/blog-store"
-import { breadcrumbs, jsonLd, siteUrl } from "@/lib/seo"
+import { breadcrumbs, jsonLd, siteUrl, ogImage } from "@/lib/seo"
 export const revalidate = 3600
 export const metadata: Metadata = {
   title:"Blog jurídico de MG Legales | Abogados en Bahía Blanca",
-  description:"Guías de MG Legales sobre amparos de salud, reclamos ART, sucesiones y derecho inmobiliario en Argentina.",
+  description:"Guías de MG Legales sobre amparos de salud, reclamos a la ART, familia, sucesiones y derecho inmobiliario en Argentina.",
   alternates:{canonical:siteUrl+"/blog"},
-  openGraph:{title:"Blog jurídico | MG Legales",url:siteUrl+"/blog",description:"Guías jurídicas del estudio Mazzarini & Gatti.",type:"website",locale:"es_AR",siteName:"MG Legales"},
+  openGraph:{ images: [ogImage],title:"Blog jurídico | MG Legales",url:siteUrl+"/blog",description:"Guías jurídicas del estudio Mazzarini & Gatti.",type:"website",locale:"es_AR",siteName:"MG Legales"},
 }
 export default async function Blog() {
   const articles = await publishedArticles()

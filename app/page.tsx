@@ -7,13 +7,13 @@ import { Testimonials } from "@/components/testimonials"
 import { ContactPanel } from "@/components/contact-panel"
 import { Footer } from "@/components/footer"
 import { homeReviews } from "@/lib/content"
-import { siteUrl } from "@/lib/seo"
+import { siteUrl, ogImage } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: "Estudio Jurídico en Bahía Blanca y Tornquist | Mazzarini & Gatti",
-  description: "Abogados en Bahía Blanca y Tornquist. Amparos de salud, sucesiones y derecho inmobiliario, accidentes de trabajo y despidos, y derecho de familia. Atención directa con los socios.",
+  description: "Estudio jurídico en Bahía Blanca y Tornquist. Amparos de salud, accidentes de trabajo, despidos, familia, sucesiones y derecho inmobiliario.",
   alternates: { canonical: siteUrl + "/" },
-  openGraph: { title: "Estudio Jurídico en Bahía Blanca y Tornquist | Mazzarini & Gatti", url: siteUrl + "/" },
+  openGraph: { images: [ogImage], title: "Estudio Jurídico en Bahía Blanca y Tornquist | Mazzarini & Gatti", url: siteUrl + "/" },
 }
 
 export default function Home() {

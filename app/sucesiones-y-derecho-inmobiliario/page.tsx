@@ -2,13 +2,14 @@ import type { Metadata } from "next"
 import { PracticePage } from "@/components/practice-page"
 import { illustrations } from "@/components/illustration"
 import { estateReviews } from "@/lib/content"
+import { ogImage } from "@/lib/seo"
 
 export const revalidate = 3600
 export const metadata: Metadata = {
   title: "Abogado de Sucesiones y Herencias en Bahía Blanca | MG Legales",
   description:
     "Abogado de derecho sucesorio en Bahía Blanca. Asesoramiento en herencias, declaratoria de herederos, división de bienes e inscripción de inmuebles.",
-  openGraph: {
+  openGraph: { images: [ogImage],
     title: "Abogado de Sucesiones y Herencias en Bahía Blanca | MG Legales",
     description:
       "Asesoramiento en derecho sucesorio, herencias e inmuebles en Bahía Blanca y toda la provincia de Buenos Aires.",

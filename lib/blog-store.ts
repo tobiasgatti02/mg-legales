@@ -16,7 +16,7 @@ const sampleArticles: Article[] = [
 
 type ArticleSummary = Omit<Article, "blocks">
 let pool: Pool | undefined
-function database() {
+export function database() {
   if (!process.env.DATABASE_URL) return undefined
   if (!pool) {
     pool = new Pool({connectionString:process.env.DATABASE_URL,max:4,idleTimeoutMillis:10_000,connectionTimeoutMillis:5_000})

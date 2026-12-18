@@ -5,7 +5,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { DryPen } from "@/components/dry-pen"
 
-export const metadata: Metadata = { title: "Página no encontrada", robots: { index: false, follow: true } }
+export const metadata: Metadata = { title: "Página no encontrada | MG Legales", robots: { index: false, follow: true } }
 
 export default function NotFound() {
   return <><Navbar /><main id="contenido" className="section-wrap not-found">

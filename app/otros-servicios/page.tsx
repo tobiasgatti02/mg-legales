@@ -1,13 +1,14 @@
 import type { Metadata } from "next"
 import { PracticePage } from "@/components/practice-page"
 import { illustrations } from "@/components/illustration"
+import { ogImage } from "@/lib/seo"
 
 export const revalidate = 3600
 export const metadata: Metadata = {
-  title: "Otros Servicios Legales — MG Abogados Bahía Blanca",
+  title: "Otros servicios legales en Bahía Blanca | MG Legales",
   description: "Accidentes de trabajo, despidos, sucesiones y familia: asesoramiento legal integral en MG Legales, Bahía Blanca y Tornquist.",
-  openGraph: {
-    title: "Otros Servicios Legales — MG Abogados",
+  openGraph: { images: [ogImage],
+    title: "Otros servicios legales | MG Legales",
     description: "Accidentes de Trabajo, Sucesiones, Derecho Laboral y Familia. Abogados en Bahía Blanca.",
     url: "https://www.mglegales.com/otros-servicios",
   },

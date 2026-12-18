@@ -5,15 +5,15 @@ import { PracticePage, CtaLink, SectionHead } from "@/components/practice-page"
 import { WhatsAppLink } from "@/components/whatsapp-link"
 import { illustrations } from "@/components/illustration"
 import { contact, familyReviews, waLink } from "@/lib/content"
-import { siteUrl } from "@/lib/seo"
+import { siteUrl, ogImage } from "@/lib/seo"
 
 export const revalidate = 3600
 export const metadata: Metadata = {
-  title: "Derecho de Familia | MG Legales",
+  title: "Abogados de Familia en Bahía Blanca y Tornquist | MG Legales",
   description: "Abogados de familia en Bahía Blanca, Tornquist y la zona. Cuota alimentaria, cuidado y comunicación con tus hijos, divorcios, separaciones y violencia familiar.",
   keywords: ["abogado de familia bahia blanca", "cuota alimentaria bahia blanca", "abogado familia tornquist", "regimen de comunicacion", "divorcio bahia blanca", "violencia familiar abogado"],
   alternates: { canonical: siteUrl + "/familia" },
-  openGraph: { title: "Derecho de Familia | MG Legales", description: "Abogados de Familia en Bahía Blanca, Tornquist y la zona.", url: siteUrl + "/familia", type: "website" },
+  openGraph: { images: [ogImage], title: "Abogados de Familia en Bahía Blanca y Tornquist | MG Legales", description: "Abogados de Familia en Bahía Blanca, Tornquist y la zona.", url: siteUrl + "/familia", type: "website" },
 }
 
 const phone = contact.familyWhatsapp

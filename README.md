@@ -185,7 +185,18 @@ Para producción en Vercel:
 
 Para un servidor único con disco persistente, `BLOG_DATA_FILE` permite utilizar un archivo JSON explícito. En una plataforma serverless usar PostgreSQL.
 
-MCP Streamable HTTP compatible con el protocolo 2025-11-25 en `/api/mcp`. Configurar la URL y el encabezado `Authorization: Bearer <BLOG_ADMIN_TOKEN>`. Las herramientas permiten listar, leer, crear/editar, publicar, retirar y eliminar artículos. Las imágenes pueden cargarse o incorporarse desde una URL HTTPS, con texto alternativo y epígrafe. Solo los artículos publicados figuran en las páginas públicas y en el sitemap.
+### Métricas
+
+El sitio registra sus propias métricas, sin cookies ni datos personales: páginas vistas y clics reales en WhatsApp, teléfono, correo y «cómo llegar», además de los formularios enviados. Un identificador aleatorio en `sessionStorage` permite contar visitas, no personas. Los eventos se guardan en la tabla `mg_events`, que se crea sola en la base de `DATABASE_URL`. Producción, previews y desarrollo quedan separados por `VERCEL_ENV`. El resumen está en la pestaña **Resumen** de `/admin` y en `GET /api/stats?days=30`.
+
+### MCP (ChatGPT, Claude, Gemini)
+
+Servidor MCP Streamable HTTP con dos accesos:
+
+- `/api/mcp` con el encabezado `Authorization: Bearer <BLOG_ADMIN_TOKEN>`.
+- `/api/mcp/<clave>` para clientes que solo aceptan una URL (ChatGPT, claude.ai). La clave se deriva de `BLOG_ADMIN_TOKEN`; la URL completa y los pasos para cada asistente están en la pestaña **Conectar IA** de `/admin`. Al cambiar `BLOG_ADMIN_TOKEN` todas las URL de conector dejan de funcionar.
+
+Herramientas: `list_articles`, `get_article`, `create_article` y `update_article` (contenido en Markdown o en bloques), `publish_article`, `unpublish_article`, `delete_article` y `get_stats`. Solo los artículos publicados figuran en las páginas públicas y en el sitemap.
 
 ### SEO y GEO
 

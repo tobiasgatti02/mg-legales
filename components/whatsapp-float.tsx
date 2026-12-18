@@ -9,7 +9,7 @@ export function WhatsAppFloat() {
   const pathname = usePathname()
   const [closing, setClosing] = useState(false)
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll("#contacto, .footer-contacts"))
+    const targets = Array.from(document.querySelectorAll("#contacto, .footer-contacts, main .cta-row"))
     if (!targets.length || !("IntersectionObserver" in window)) return
     const visible = new Set<Element>()
     const observer = new IntersectionObserver(entries => {

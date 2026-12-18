@@ -2,12 +2,13 @@ import type { Metadata } from "next"
 import { PracticePage } from "@/components/practice-page"
 import { illustrations } from "@/components/illustration"
 import { laborReviews, waLink } from "@/lib/content"
+import { ogImage } from "@/lib/seo"
 
 export const revalidate = 3600
 export const metadata: Metadata = {
-  title: "Abogados de Despidos, Accidentes de Trabajo y ART en Bahía Blanca | MG Legales",
-  description: "Abogados laborales en Bahía Blanca y la zona. Despidos, trabajo no registrado, diferencias salariales, accidentes de trabajo y enfermedades profesionales ante Comisiones Médicas y la Justicia.",
-  openGraph: {
+  title: "Abogados de Accidentes de Trabajo, ART y Despidos | MG Legales",
+  description: "Abogados laborales en Bahía Blanca. Accidentes de trabajo, reclamos a la ART, despidos, trabajo no registrado y diferencias salariales.",
+  openGraph: { images: [ogImage],
     title: "Despidos, Accidentes de Trabajo y Enfermedades Profesionales | MG Legales",
     description: "Defendemos tus derechos como trabajador en Bahía Blanca y toda la zona: despidos, trabajo no registrado y reclamos a la ART.",
     type: "website",

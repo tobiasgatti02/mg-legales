@@ -4,12 +4,13 @@ import { FAQSection } from "@/components/faq-section"
 import { Resolutions } from "@/components/resolutions"
 import { illustrations } from "@/components/illustration"
 import { healthReviews } from "@/lib/content"
+import { ogImage } from "@/lib/seo"
 
 export const revalidate = 3600
 export const metadata: Metadata = {
   title: "Abogado de Amparos de Salud en Bahía Blanca | MG Legales",
   description: "Abogado de amparos de salud en Bahía Blanca. Reclamos a obras sociales y prepagas por medicamentos, tratamientos y otras coberturas médicas.",
-  openGraph: {
+  openGraph: { images: [ogImage],
     title: "Abogado de Amparos de Salud en Bahía Blanca | MG Legales",
     description: "Recursos de amparo y reclamos a obras sociales y prepagas para defender tu derecho a la salud.",
     type: "website",

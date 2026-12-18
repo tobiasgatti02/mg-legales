@@ -1,4 +1,5 @@
 export const siteUrl = "https://www.mglegales.com"
+export const ogImage = { url: "/opengraph-image", width: 1200, height: 630, alt: "MG Legales, Mazzarini & Gatti. Estudio jurídico en Bahía Blanca y Tornquist." }
 export const firmId = siteUrl + "/#estudio"
 export const firmName = "Mazzarini & Gatti — Estudio Jurídico"
 export const mapsCid = "https://maps.google.com/?cid=6633834252902682026"
