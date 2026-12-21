@@ -23,6 +23,7 @@ export default function Page() {
     groups={[
       { title: "Accidentes de trabajo y despidos", href: "/accidentes-de-trabajo", items: ["Rechazos de ART y determinación de incapacidad", "Despidos y diferencias salariales", "Trabajo no registrado"] },
       { title: "Sucesiones", href: "/sucesiones-y-derecho-inmobiliario", items: ["Declaratoria de herederos", "Administración de la herencia", "Acuerdos familiares y partición de bienes"] },
+      { title: "Alcoholemias y defensa de tránsito", href: "/alcoholemias", items: ["Multas por alcoholemia", "Retención de licencia", "Descargos ante Juzgados de Faltas"] },
       { title: "Familia", href: "/familia", items: ["Cuotas alimentarias y régimen de comunicación", "Divorcios y responsabilidad parental", "Violencia familiar y homologaciones"] },
     ]} />
 }

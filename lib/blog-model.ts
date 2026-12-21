@@ -15,7 +15,7 @@ export const articleInput = z.object({
   category: z.string().trim().min(1).max(100),
   seoTitle: z.string().max(200),
   seoDescription: z.string().max(500),
-  relatedService: z.enum(["", "/amparos-de-salud", "/accidentes-de-trabajo", "/sucesiones-y-derecho-inmobiliario", "/familia", "/otros-servicios"]),
+  relatedService: z.enum(["", "/amparos-de-salud", "/accidentes-de-trabajo", "/sucesiones-y-derecho-inmobiliario", "/familia", "/alcoholemias", "/otros-servicios"]),
   status: z.enum(["draft", "published"]),
   blocks: z.array(blockSchema).max(100),
 }).superRefine((article, ctx) => {
@@ -28,6 +28,7 @@ export const serviceNames: Record<string,string> = {
   "/amparos-de-salud": "Amparos de salud",
   "/accidentes-de-trabajo": "Accidentes de trabajo",
   "/sucesiones-y-derecho-inmobiliario": "Sucesiones y derecho inmobiliario",
+  "/alcoholemias": "Alcoholemias y defensa de tránsito",
   "/familia": "Derecho de familia",
   "/otros-servicios": "Otros servicios",
 }

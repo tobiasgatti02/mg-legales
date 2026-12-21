@@ -84,7 +84,7 @@ const preguntasFrecuentes = [
 export default function Page() {
   return <PracticePage path="/sucesiones-y-derecho-inmobiliario" area="Sucesiones e inmuebles" serviceName="Sucesiones y Derecho Inmobiliario" art={illustrations.sucesiones}
     title="Sucesiones y derecho inmobiliario"
-    description="Abogados de sucesiones en Bahía Blanca y Tornquist. Asesoramiento en herencias, declaratoria de herederos, división de bienes, usucapión y conflictos inmobiliarios en la Provincia de Buenos Aires."
+    description={"Abogados de sucesiones y derecho inmobiliario en Bahía Blanca, Tornquist y la zona. Asesoramiento integral en sucesiones, planificación patrimonial, herencias, división de bienes.\n\nAsimismo, asesoramos e intervenimos de inicio a fin en negociaciones, reclamos judiciales y extrajudiciales de carácter inmobiliario."}
     intro="Hola, me interesa consultar sobre Sucesiones y Derecho Inmobiliario" formArea="Sucesiones"
     groupsTitle="Cómo podemos ayudarte"
     groups={[{ title: "Sucesiones y herencias", items: serviciosSucesiones }, { title: "Derecho inmobiliario", items: serviciosInmobiliarios }]}

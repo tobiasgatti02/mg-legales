@@ -59,5 +59,6 @@ export const practiceAreas = [
   { href: "/sucesiones-y-derecho-inmobiliario", label: "Sucesiones y derecho inmobiliario" },
   { href: "/accidentes-de-trabajo", label: "Accidentes de trabajo y despidos" },
   { href: "/familia", label: "Derecho de familia" },
+  { href: "/alcoholemias", label: "Alcoholemias y defensa de tránsito" },
   { href: "/otros-servicios", label: "Otros servicios" },
 ]

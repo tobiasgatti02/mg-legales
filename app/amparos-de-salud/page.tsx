@@ -3,7 +3,7 @@ import { PracticePage } from "@/components/practice-page"
 import { FAQSection } from "@/components/faq-section"
 import { Resolutions } from "@/components/resolutions"
 import { illustrations } from "@/components/illustration"
-import { healthReviews } from "@/lib/content"
+import { healthReviews, waLink } from "@/lib/content"
 import { ogImage } from "@/lib/seo"
 
 export const revalidate = 3600
@@ -43,13 +43,18 @@ const casos = [
   "Estudios diagnósticos denegados",
   "Terapias y rehabilitación",
   "Prótesis y dispositivos médicos",
+  "Aumento ilegal de prepagas",
+  "Prestaciones para adultos mayores y discapacidad",
+  "Prestaciones fuera del PMO",
+  "Tratamientos de fertilización",
 ]
 
 export default function Page() {
   return <PracticePage path="/amparos-de-salud" area="Amparos de salud" serviceName="Amparos de Salud" art={illustrations.salud}
     title="Amparos de salud"
-    description="¿Tu obra social o prepaga te negó una cobertura médica? Somos abogados de amparos de salud en Bahía Blanca y toda la Provincia de Buenos Aires. Atención presencial y online."
+    description="¿Tu obra social o prepaga te negó una cobertura médica? Realizamos Amparos de Salud en Bahía Blanca y toda la Provincia de Buenos Aires. Contamos con matrícula provincial y federal. Atención presencial y online 100% personalizada."
     intro="Hola, me interesa consultar sobre un Amparo de Salud"
+    primary={{ label: "Consulta urgente por WhatsApp", href: waLink("Hola, necesito una consulta urgente por un Amparo de Salud"), whatsapp: true }}
     groups={[{ title: "Reclamos a obras sociales y prepagas", items: casos }]}
     faq={<FAQSection includeGuide />} testimonials={healthReviews}
     extraField={{ name: "obraSocial", label: "Obra social / prepaga", required: true }}>

@@ -16,6 +16,11 @@ export const legalSources: Record<string,LegalSource[]> = {
     {title:"Código Civil y Comercial de la Nación",url:"https://www.argentina.gob.ar/normativa/nacional/ley-26994-235975/actualizacion"},
     {title:"Ley 17.801 · Registro de la propiedad inmueble, artículo 16",url:"https://www.argentina.gob.ar/normativa/nacional/ley-17801-53050/actualizacion"},
   ],
+  "/alcoholemias":[
+    {title:"Ley provincial 13.927 · Tránsito",url:"https://normas.gba.gob.ar/documentos/0YqDnfd0.html"},
+    {title:"Ley nacional 24.449 · Tránsito",url:"https://www.argentina.gob.ar/normativa/nacional/ley-24449-818/actualizacion"},
+    {title:"InfraccionesBA · Juzgados administrativos",url:"https://infraccionesba.gba.gob.ar/ubicacion-juzgado"},
+  ],
   "/familia":[
     {title:"Código Civil y Comercial de la Nación · Libro Segundo, relaciones de familia",url:"https://www.argentina.gob.ar/normativa/nacional/ley-26994-235975/actualizacion"},
   ],

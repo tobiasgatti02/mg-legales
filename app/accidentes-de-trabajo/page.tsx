@@ -67,7 +67,13 @@ export default function Page() {
       { label: "Despidos y Conflictos Laborales", href: "#despidos", detail: "Despido sin causa, despido con causa cuestionada, despido indirecto, trabajo en negro / mal registrado, intimaciones y liquidaciones" },
     ]}
     groups={[
-      { id: "art", title: "Accidentes de Trabajo y Enfermedades Profesionales (ART)", items: ["Divergencia en el alta médica", "Determinación de incapacidad laboral", "Reingreso al tratamiento", "Enfermedades profesionales", "Rechazos de ART e indemnizaciones"] },
+      { id: "art", title: "Accidentes de Trabajo y Enfermedades Profesionales (ART)", items: [
+        { title: "Divergencia en el alta", text: "Cuando la ART te da el alta pero vos no estás en condiciones de volver a trabajar." },
+        { title: "Determinación de la incapacidad", text: "Reclamos por porcentaje de incapacidad mal otorgado o negado." },
+        { title: "Reingreso al tratamiento", text: "Cuando necesitás continuar con el tratamiento y la ART te lo niega." },
+        { title: "Enfermedades profesionales", text: "Patologías causadas por tu actividad laboral no reconocidas." },
+        { title: "Rechazos de ART e indemnizaciones", text: "Revisamos los rechazos de cobertura y los reclamos indemnizatorios que correspondan a tu caso." },
+      ] },
       { id: "despidos", title: "Despidos y Derecho Laboral General", items: [
         { title: "Despidos sin causa o con causa invocada", text: "Revisión de la liquidación final, antigüedad real, rubros indemnizatorios y defensa cuando te imputan una causa que no existió o no es suficiente." },
         { title: "Despido indirecto y falta de pago", text: "Cuando el empleador incumple gravemente (salarios atrasados, falta de dadores de trabajo, cambios abusivos en las condiciones laborales) y corresponde intimar y considerarse despedido." },

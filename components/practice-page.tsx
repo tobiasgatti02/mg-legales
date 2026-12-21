@@ -43,6 +43,11 @@ type Props = {
   phoneHref?: string
   phoneNote?: string
   contactTitle?: string
+  heroLabel?: ReactNode
+  heroSubtitle?: string
+  heroTrust?: string
+  closing?: { title: string; cta: Cta }
+  serviceLocations?: string[]
 }
 
 export function CtaLink({ cta, variant }: { cta: Cta; variant: "primary" | "ghost" }) {
@@ -71,7 +76,7 @@ export async function PracticePage(props: Props) {
   const secondary = props.secondary ?? { label: "Llamar al estudio", href: props.phoneHref ?? contact.phoneHref }
   const sources = legalSources[path] ?? []
   const articles = (await publishedArticles(path)).slice(0, 3)
-  const graph = [serviceSchema({ path, name: serviceName, description }), breadcrumbs([{ name: "Inicio", path: "/" }, { name: area, path }]), ...(faqs?.length ? [faqSchema(faqs)] : [])]
+  const graph = [serviceSchema({ path, name: serviceName, description, locations: props.serviceLocations }), breadcrumbs([{ name: "Inicio", path: "/" }, { name: area, path }]), ...(faqs?.length ? [faqSchema(faqs)] : [])]
 
   return <>
     <Navbar />
@@ -80,9 +85,12 @@ export async function PracticePage(props: Props) {
       <section className="section-wrap service-hero" aria-labelledby="page-title">
         <div className="service-hero__copy">
           <nav className="breadcrumb" aria-label="Ruta de navegación"><Link href="/">Inicio</Link><span aria-hidden="true">/</span><span>{area}</span></nav>
+          {props.heroLabel && <p className="eyebrow traffic-label">{props.heroLabel}</p>}
           <h1 id="page-title" className="hero-title"><SplitText text={title} /></h1>
-          <p className="lead entrance-copy">{description}</p>
+          {props.heroSubtitle && <p className="traffic-subtitle entrance-copy">{props.heroSubtitle}</p>}
+          <div className="service-description entrance-copy">{description.split("\n\n").map(paragraph => <p className="lead" key={paragraph}>{paragraph}</p>)}</div>
           <div className="cta-row entrance-copy"><CtaLink cta={primary} variant="primary" /><CtaLink cta={secondary} variant="ghost" /></div>
+          {props.heroTrust && <p className="traffic-trust">{props.heroTrust}</p>}
         </div>
         <Illustration art={art} priority className="service-illus" sizes="(max-width: 700px) 92vw, 44vw" />
       </section>
@@ -115,7 +123,7 @@ export async function PracticePage(props: Props) {
       {testimonials && <Testimonials items={testimonials} />}
       {sources.length > 0 && <div className="section-wrap legal-sources"><details><summary>Fuentes y normativa aplicable</summary><ul>{sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></li>)}</ul></details><p className="editorial-note">Información general del estudio Mazzarini &amp; Gatti. Cada consulta requiere una evaluación particular.</p></div>}
       {articles.length > 0 && <section className="section-wrap split-section related-articles"><SectionHead eyebrow="Blog jurídico" title="Guías relacionadas" /><BlogIndex articles={articles} /></section>}
-      <ContactPanel title={props.contactTitle ?? "Consultá tu caso"} subtitle="Contanos brevemente tu caso y te respondemos a la brevedad." intro={intro} area={formArea ?? serviceName} extraField={extraField} phone={phone} phoneLabel={props.phoneLabel} phoneHref={props.phoneHref} phoneNote={props.phoneNote} />
+      {props.closing ? <section id="contacto" className="section-wrap traffic-closing"><h2>{props.closing.title}</h2><CtaLink cta={props.closing.cta} variant="primary" /></section> : <ContactPanel title={props.contactTitle ?? "Consultá tu caso"} subtitle="Contanos brevemente tu caso y te respondemos a la brevedad." intro={intro} area={formArea ?? serviceName} extraField={extraField} phone={phone} phoneLabel={props.phoneLabel} phoneHref={props.phoneHref} phoneNote={props.phoneNote} />}
     </main>
     <Footer />
   </>

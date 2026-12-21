@@ -25,6 +25,7 @@ export function WhatsAppFloat() {
   const messages: Record<string, string> = {
     "/accidentes-de-trabajo": "Hola, me interesa hacer una consulta laboral",
     "/amparos-de-salud": "Hola, necesito consultar por un amparo de salud",
+    "/alcoholemias": "Hola, necesito asesoramiento por una multa de alcoholemia o retención de licencia",
     "/familia": "Hola, quiero consultar por un tema de derecho de familia",
     "/sucesiones-y-derecho-inmobiliario": "Hola, quiero consultar por sucesiones y derecho inmobiliario",
     "/sucesiones": "Hola, quiero consultar por sucesiones y derecho inmobiliario",

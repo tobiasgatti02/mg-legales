@@ -14,6 +14,8 @@ const areas = [
     description: "Defensa del trabajador tanto en los casos de accidentes de trabajo y enfermedades profesionales, como así también para casos de despido." },
   { title: "Derecho de Familia", href: "/familia", art: illustrations.familia, cta: "Ver más sobre Familia",
     description: "Acompañamiento legal claro y reservado en divorcios, cuota alimentaria, régimen de comunicación, responsabilidad parental y acuerdos familiares." },
+  { title: "Alcoholemias y Defensa de Tránsito", href: "/alcoholemias", art: illustrations.alcoholemia, cta: "Ver más sobre Alcoholemias",
+    description: "Defensa ante multas de alcoholemia, retención de licencia e inhabilitación en Bahía Blanca, Tornquist, Punta Alta, Villarino y la zona." },
 ]
 
 export function ServicesSection() {

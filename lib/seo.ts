@@ -16,6 +16,7 @@ const practice = [
   { path: "/amparos-de-salud", name: "Amparos de salud", knows: ["Amparo de salud", "Ley 16.986", "Obras sociales", "Medicina prepaga", "Ley 24.901 de discapacidad", "Medidas cautelares"] },
   { path: "/sucesiones-y-derecho-inmobiliario", name: "Sucesiones y derecho inmobiliario", knows: ["Declaratoria de herederos", "Partición de bienes", "Tracto abreviado", "Usucapión", "Inscripción de inmuebles"] },
   { path: "/accidentes-de-trabajo", name: "Accidentes de trabajo, enfermedades profesionales y despidos", knows: ["Ley 24.557 de riesgos del trabajo", "Comisiones Médicas", "Despidos", "Trabajo no registrado", "Diferencias salariales"] },
+  { path: "/alcoholemias", name: "Alcoholemias y defensa de tránsito", knows: ["Multas de alcoholemia", "Retención de licencia", "Descargos", "Inhabilitación", "Ley 13.927"] },
   { path: "/familia", name: "Derecho de familia", knows: ["Cuota alimentaria", "Cuidado personal y régimen de comunicación", "Divorcio", "Violencia familiar", "Adopción", "Filiación"] },
 ]
 
@@ -40,7 +41,7 @@ export const websiteSchema = {
     { "@type": "WebSite", "@id": siteUrl + "/#sitio", url: siteUrl + "/", name: "MG Legales", alternateName: ["Mazzarini & Gatti", "Estudio Jurídico Mazzarini-Gatti"], inLanguage: "es-AR", publisher: { "@id": firmId } },
     {
       "@type": ["LegalService", "LocalBusiness"], "@id": firmId, name: firmName, alternateName: ["MG Legales", "Estudio Jurídico Mazzarini-Gatti y asociados"], url: siteUrl + "/",
-      description: "Estudio jurídico en Bahía Blanca y Tornquist. Amparos de salud, sucesiones y derecho inmobiliario, accidentes de trabajo y despidos, y derecho de familia, con atención directa de los socios.",
+      description: "Estudio jurídico en Bahía Blanca y Tornquist. Amparos de salud, sucesiones y derecho inmobiliario, accidentes de trabajo y despidos, derecho de familia y defensa de tránsito, con atención directa de los socios.",
       logo: siteUrl + "/icon.svg", image: siteUrl + "/opengraph-image",
       telephone: "+54 9 291 648-2826", email: "estudiomglegales@gmail.com",
       address: { "@type": "PostalAddress", ...offices[0] },
@@ -58,8 +59,9 @@ export const websiteSchema = {
   ],
 }
 
-export function serviceSchema({ path, name, description }: { path: string; name: string; description: string }) {
-  return { "@context": "https://schema.org", "@type": "Service", "@id": siteUrl + path + "#servicio", name, serviceType: name, description, url: siteUrl + path, inLanguage: "es-AR", provider: { "@id": firmId }, areaServed, audience: { "@type": "Audience", geographicArea: { "@type": "AdministrativeArea", name: "Provincia de Buenos Aires" } } }
+export function serviceSchema({ path, name, description, locations }: { path: string; name: string; description: string; locations?: string[] }) {
+  const serviceArea = locations ? locations.map(name => ({ "@type": "Place", name })) : areaServed
+  return { "@context": "https://schema.org", "@type": "Service", "@id": siteUrl + path + "#servicio", name, serviceType: name, description, url: siteUrl + path, inLanguage: "es-AR", provider: { "@id": firmId }, areaServed: serviceArea, audience: { "@type": "Audience", geographicArea: { "@type": "AdministrativeArea", name: "Provincia de Buenos Aires" } } }
 }
 
 export function faqSchema(items: { question: string; answer: string }[]) {
