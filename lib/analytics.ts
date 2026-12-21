@@ -4,6 +4,7 @@ import { dirname, join } from "node:path"
 import { randomUUID } from "node:crypto"
 import { database } from "./blog-store"
 import { listArticles } from "./blog-store"
+import { serviceNames } from "./blog-model"
 
 /** First-party measurement: page views and real contact clicks.
  *  No cookies, no IP address, no personal data. A random id kept in the
@@ -71,42 +72,60 @@ export async function recordEvent(event: Omit<TrackedEvent, "at" | "env">) {
   renameSync(temp, file)
 }
 
-type Row = { day: string; type: EventType; path: string; source: string; count: number }
+type Row = { day: string; hour: number; type: EventType; path: string; source: string; medium: string; campaign: string; landing: string; count: number }
+const intentTypes: EventType[] = ["whatsapp_click", "phone_click", "email_click", "form_submit"]
 const zone = "America/Argentina/Buenos_Aires"
 const startOfDay = (day: string) => new Date(`${day}T00:00:00-03:00`).toISOString()
 const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso))
 
-async function rows(days: number): Promise<{ rows: Row[]; visits: Map<string, number> }> {
-  const since = startOfDay(dayOf(new Date(Date.now() - (days - 1) * 86_400_000).toISOString()))
+export function periodDates(days: number, offset = 0) {
+  const end = dayOf(new Date(Date.now() - offset * 86_400_000).toISOString())
+  const start = dayOf(new Date(Date.now() - (days - 1 + offset) * 86_400_000).toISOString())
+  return { start, end }
+}
+async function rows(days: number, offset: number): Promise<{ rows: Row[]; visits: Map<string, number>; intentVisits: number }> {
+  const { start, end } = periodDates(days, offset)
+  const since = startOfDay(start)
+  const until = new Date(Date.parse(startOfDay(end)) + 86_400_000).toISOString()
   const sql = ensureTable()
   if (sql) {
     await ready
     const [grouped, sessions] = await Promise.all([
-      sql.query(`SELECT to_char(at AT TIME ZONE '${zone}', 'YYYY-MM-DD') AS day, type, path, source, count(*)::int AS count
-        FROM mg_events WHERE env = $1 AND at >= $2 GROUP BY 1, 2, 3, 4`, [production, since]),
-      sql.query(`SELECT to_char(at AT TIME ZONE '${zone}', 'YYYY-MM-DD') AS day, count(DISTINCT sid)::int AS visits
-        FROM mg_events WHERE env = $1 AND at >= $2 AND sid <> '' GROUP BY 1`, [production, since]),
+      sql.query(`SELECT to_char(at AT TIME ZONE '${zone}', 'YYYY-MM-DD') AS day, extract(hour FROM at AT TIME ZONE '${zone}')::int AS hour, type, path, source, medium, campaign, landing, count(*)::int AS count
+        FROM mg_events WHERE env = $1 AND at >= $2 AND at < $3 GROUP BY 1, 2, 3, 4, 5, 6, 7, 8`, [production, since, until]),
+      sql.query(`SELECT to_char(at AT TIME ZONE '${zone}', 'YYYY-MM-DD') AS day, count(DISTINCT sid)::int AS visits, count(DISTINCT sid) FILTER (WHERE type = ANY($4::text[]))::int AS intent_visits
+        FROM mg_events WHERE env = $1 AND at >= $2 AND at < $3 AND sid <> '' GROUP BY 1`, [production, since, until, intentTypes]),
     ])
-    return { rows: grouped.rows as Row[], visits: new Map(sessions.rows.map(row => [row.day as string, row.visits as number])) }
+    return { rows: grouped.rows as Row[], visits: new Map(sessions.rows.map(row => [row.day as string, row.visits as number])), intentVisits: sessions.rows.reduce((sum, row) => sum + Number(row.intent_visits), 0) }
   }
-  const counts = new Map<string, Row>(), sids = new Map<string, Set<string>>()
+  const counts = new Map<string, Row>(), sids = new Map<string, Set<string>>(), intentSids = new Map<string, Set<string>>()
   for (const event of localEvents()) {
-    if (event.env !== production || event.at < since) continue
-    const day = dayOf(event.at), source = event.source || "", key = JSON.stringify([day, event.type, event.path, source])
-    const row = counts.get(key) ?? { day, type: event.type, path: event.path, source, count: 0 }
+    if (event.env !== production || event.at < since || event.at >= until) continue
+    const day = dayOf(event.at), source = event.source || "", medium = event.medium || "", campaign = event.campaign || "", landing = event.landing || ""
+    const hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hourCycle: "h23" }).format(new Date(event.at)))
+    const key = JSON.stringify([day, hour, event.type, event.path, source, medium, campaign, landing])
+    const row = counts.get(key) ?? { day, hour, type: event.type, path: event.path, source, medium, campaign, landing, count: 0 }
     row.count++; counts.set(key, row)
-    if (event.sid) { const set = sids.get(day) ?? new Set(); set.add(event.sid); sids.set(day, set) }
+    if (event.sid) {
+      const set = sids.get(day) ?? new Set(); set.add(event.sid); sids.set(day, set)
+      if (intentTypes.includes(event.type)) { const intents = intentSids.get(day) ?? new Set(); intents.add(event.sid); intentSids.set(day, intents) }
+    }
   }
-  return { rows: [...counts.values()], visits: new Map([...sids].map(([day, set]) => [day, set.size])) }
+  return { rows: [...counts.values()], visits: new Map([...sids].map(([day, set]) => [day, set.size])), intentVisits: [...intentSids.values()].reduce((sum, set) => sum + set.size, 0) }
 }
 
-export async function getStats(days = 30) {
+export async function getStats(days = 30, offset = 0) {
   days = Math.max(1, Math.min(365, Math.round(days) || 30))
-  const [{ rows: data, visits }, articles] = await Promise.all([rows(days), listArticles().catch(() => [])])
+  const [{ rows: data, visits, intentVisits }, articles] = await Promise.all([rows(days, offset), listArticles().catch(() => [])])
 
+  const articleAreas = new Map(articles.map(article => [`/blog/${article.slug}`, article.relatedService]))
   const totals = Object.fromEntries(eventTypes.map(type => [type, 0])) as Record<EventType, number>
   const pages = new Map<string, { views: number; contacts: number }>()
   const sources = new Map<string, { views: number; contacts: number }>()
+  const landingPages = new Map<string, { views: number; contacts: number }>()
+  const campaigns = new Map<string, { source: string; medium: string; campaign: string; views: number; contacts: number }>()
+  const areas = new Map<string, { views: number; contacts: number }>(Object.keys(serviceNames).map(path => [path, { views: 0, contacts: 0 }]))
+  const heatmap = Array.from({ length: 7 }, () => Array<number>(24).fill(0))
   const daily = new Map<string, { views: number; contacts: number }>()
   for (const row of data) {
     totals[row.type] += row.count
@@ -115,6 +134,21 @@ export async function getStats(days = 30) {
     const day = daily.get(row.day) ?? { views: 0, contacts: 0 }
     if (contact) { page.contacts += row.count; day.contacts += row.count } else { page.views += row.count; day.views += row.count }
     const source = row.source || "Sin datos de origen"
+    const areaPath = row.path === "/sucesiones" ? "/sucesiones-y-derecho-inmobiliario" : articleAreas.get(row.path) || row.path
+    const area = areas.get(areaPath)
+    if (area) { if (contact) area.contacts += row.count; else area.views += row.count }
+    if (contact) heatmap[(new Date(row.day + "T12:00:00Z").getUTCDay() + 6) % 7][row.hour] += row.count
+    if (row.landing) {
+      const landing = landingPages.get(row.landing) ?? { views: 0, contacts: 0 }
+      if (contact) landing.contacts += row.count; else landing.views += row.count
+      landingPages.set(row.landing, landing)
+    }
+    if (row.campaign || row.medium) {
+      const key = JSON.stringify([source, row.medium, row.campaign])
+      const campaign = campaigns.get(key) ?? { source, medium: row.medium, campaign: row.campaign, views: 0, contacts: 0 }
+      if (contact) campaign.contacts += row.count; else campaign.views += row.count
+      campaigns.set(key, campaign)
+    }
     const origin = sources.get(source) ?? { views: 0, contacts: 0 }
     if (contact) origin.contacts += row.count
     else origin.views += row.count
@@ -123,7 +157,7 @@ export async function getStats(days = 30) {
   }
 
   const series = Array.from({ length: days }, (_, index) => {
-    const day = dayOf(new Date(Date.now() - (days - 1 - index) * 86_400_000).toISOString())
+    const day = dayOf(new Date(Date.now() - (days - 1 - index + offset) * 86_400_000).toISOString())
     return { day, views: daily.get(day)?.views ?? 0, contacts: daily.get(day)?.contacts ?? 0, visits: visits.get(day) ?? 0 }
   })
   const titles = new Map(articles.map(article => [`/blog/${article.slug}`, article.title]))
@@ -132,6 +166,13 @@ export async function getStats(days = 30) {
 
   return {
     days,
+    period: periodDates(days, offset),
+    intentVisits,
+    heatmap,
+    areas: [...areas].map(([path, counts]) => ({ path, label: serviceNames[path], ...counts })).sort((a, b) => b.contacts - a.contacts || b.views - a.views),
+    landings: [...landingPages].map(([path, counts]) => ({ path, title: titles.get(path) || serviceNames[path] || (path === "/" ? "Inicio" : path), ...counts })).sort((a, b) => b.contacts - a.contacts || b.views - a.views),
+    campaigns: [...campaigns.values()].sort((a, b) => b.contacts - a.contacts || b.views - a.views),
+    pages: pageList.map(page => ({ ...page, title: titles.get(page.path) || serviceNames[page.path] || (page.path === "/" ? "Inicio" : page.path) })),
     environment: production,
     summary: {
       visits: series.reduce((sum, day) => sum + day.visits, 0),

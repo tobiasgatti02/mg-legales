@@ -8,6 +8,8 @@ import { BrandLoader } from "./brand-loader"
 import { BlogBody } from "./blog-article"
 import { type Article, type ArticleInput, type Block, serviceNames, slugify } from "@/lib/blog-model"
 import type { DayDetails, Stats } from "@/lib/analytics"
+import type { DashboardStats } from "@/lib/admin-insights"
+import { AdminInsights, Change, ExecutiveReport } from "./admin-insights"
 
 type Tab = "resumen" | "articulos" | "conectar"
 const empty = (): ArticleInput => ({ slug: "", title: "", excerpt: "", author: "MG Legales", category: "", seoTitle: "", seoDescription: "", relatedService: "", status: "draft", blocks: [] })
@@ -32,7 +34,7 @@ export function BlogAdmin() {
   const [notice, setNotice] = useState("")
   const [tab, setTab] = useState<Tab>("resumen")
   const [articles, setArticles] = useState<Article[]>([])
-  const [stats, setStats] = useState<Stats>()
+  const [stats, setStats] = useState<DashboardStats>()
   const [statsError, setStatsError] = useState(false)
   const [statsReady, setStatsReady] = useState(false)
   const [days, setDays] = useState(30)
@@ -104,6 +106,7 @@ export function BlogAdmin() {
     setSignedIn(false); setArticles([]); setStats(undefined); setStatsReady(false); setEditing(null); setLocked(true); setNotice("")
   }
   async function refresh() { const data = await request("/api/blog"); setArticles(data.articles) }
+  async function refreshStats() { const data = await request(`/api/stats?days=${days}`); setStats(data) }
   const views = useMemo(() => new Map(stats?.blog.map(item => [item.slug, item.views])), [stats])
 
   if (loading || (signedIn && !locked && !statsReady)) return <main><BrandLoader label="Cargando administración" /></main>
@@ -131,7 +134,7 @@ export function BlogAdmin() {
     </header>
 
     <div className="admin-body">
-      {tab === "resumen" && <Overview stats={stats} statsError={statsError} days={days} setDays={setDays} openArticles={() => setTab("articulos")} />}
+      {tab === "resumen" && <Overview stats={stats} statsError={statsError} days={days} setDays={setDays} openArticles={() => setTab("articulos")} onSaved={refreshStats} />}
       {tab === "articulos" && (editing
         ? <Editor key={editing.originalSlug || "new"} initial={editing.article} originalSlug={editing.originalSlug} request={request}
             onClose={() => setEditing(null)} onSaved={refresh} />
@@ -143,11 +146,13 @@ export function BlogAdmin() {
 
 /* ---------- Resumen ---------- */
 
-function Overview({ stats, statsError, days, setDays, openArticles }: { stats?: Stats; statsError: boolean; days: number; setDays: (days: number) => void; openArticles: () => void }) {
+function Overview({ stats, statsError, days, setDays, openArticles, onSaved }: { stats?: DashboardStats; statsError: boolean; days: number; setDays: (days: number) => void; openArticles: () => void; onSaved: () => Promise<void> }) {
   const [hover, setHover] = useState<number | null>(null)
   const [selected, setSelected] = useState<string>()
+  const [metric, setMetric] = useState<"visits" | "contacts">("visits")
+  const [reportVersion, setReportVersion] = useState(0)
   if (!stats) return <section className="admin-section">{statsError ? <p className="admin-muted" role="status">No se pudieron cargar las estadísticas de producción. Recargá la página para reintentar.</p> : <BrandLoader compact label="Cargando estadísticas" />}</section>
-  const max = Math.max(1, ...stats.series.map(day => day.visits))
+  const max = Math.max(1, ...stats.series.map(day => day[metric]))
   const selectedDay = stats.series.find(day => day.day === selected)
   const active = hover !== null ? stats.series[hover] : selectedDay
   const contacts = stats.contactsByType.filter(item => item.count > 0)
@@ -160,18 +165,20 @@ function Overview({ stats, statsError, days, setDays, openArticles }: { stats?: 
     </div>
 
     <div className="admin-kpis">
-      <Kpi label="Visitas" value={stats.summary.visits} />
-      <Kpi label="Interacciones" value={stats.summary.contacts} hint="WhatsApp, llamadas, correos, mapa y formularios" />
-      <Kpi label="Páginas vistas" value={stats.summary.pageViews} />
-      <Kpi label="Tasa de interacción" value={`${stats.summary.conversionRate.toLocaleString("es-AR")} %`} hint="Interacciones por cada 100 páginas vistas" />
+      <Kpi label="Visitas" value={stats.summary.visits} previous={stats.previous.visits} />
+      <Kpi label="Interacciones" value={stats.summary.contacts} previous={stats.previous.contacts} hint="WhatsApp, llamadas, correos, mapa y formularios" />
+      <Kpi label="Páginas vistas" value={stats.summary.pageViews} previous={stats.previous.pageViews} />
+      <Kpi label="Tasa de interacción" value={`${stats.summary.conversionRate.toLocaleString("es-AR")} %`} hint="Interacciones por cada 100 páginas vistas" previous={stats.previous.conversionRate} numeric={stats.summary.conversionRate} points />
     </div>
 
+    <ExecutiveReport key={`${stats.days}-${reportVersion}`} days={stats.days} />
     <div className="admin-card">
-      <div className="admin-card__head"><h2>Visitas por día</h2><p className="admin-muted" aria-live="polite">{active ? `${shortDate(active.day)} · ${number.format(active.visits)} visitas · ${number.format(active.contacts)} interacciones` : "Seleccioná un día para ver todas sus interacciones"}</p></div>
+      <div className="admin-card__head"><h2>Evolución diaria</h2><div className="admin-range" role="group" aria-label="Indicador del gráfico"><button aria-pressed={metric === "visits"} onClick={() => setMetric("visits")}>Visitas</button><button aria-pressed={metric === "contacts"} onClick={() => setMetric("contacts")}>Interacciones</button></div></div>
+      <div className="admin-card__head"><p className="admin-muted" aria-live="polite">{active ? `${shortDate(active.day)} · ${number.format(active.visits)} visitas · ${number.format(active.contacts)} interacciones` : "Seleccioná un día para ver todas sus interacciones"}</p></div>
       <div className="admin-chart-scroll">
         <div className="admin-chart-inner" style={{ ["--days" as string]: stats.series.length }}>
           <div className="admin-chart" onMouseLeave={() => setHover(null)}>
-            {stats.series.map((day, index) => <button key={day.day} className="admin-chart__bar" style={{ ["--h" as string]: `${day.visits / max * 100}%` }}
+            {stats.series.map((day, index) => <button key={day.day} className="admin-chart__bar" style={{ ["--h" as string]: `${day[metric] / max * 100}%` }}
               aria-label={`${shortDate(day.day)}: ${day.visits} visitas, ${day.contacts} interacciones`} data-active={hover === index || selected === day.day || undefined} aria-pressed={selected === day.day} onClick={() => setSelected(day.day)}
               onMouseEnter={() => setHover(index)} onFocus={() => setHover(index)} onBlur={() => setHover(null)}><span /></button>)}
           </div>
@@ -193,10 +200,7 @@ function Overview({ stats, statsError, days, setDays, openArticles }: { stats?: 
       </div>
     </div>
 
-    <div className="admin-card">
-      <h2>Origen del tráfico</h2>
-      {stats.sources.length ? <Rows items={stats.sources.map(source => ({ key: source.source, label: source.source, value: source.views, note: `${number.format(source.contacts)} interacciones` }))} /> : <p className="admin-muted">Sin datos en este período.</p>}
-    </div>
+    <AdminInsights stats={stats} onSaved={async () => { await onSaved(); setReportVersion(version => version + 1) }} />
     <div className="admin-card">
       <div className="admin-card__head"><h2>Artículos más leídos</h2><button className="text-link" onClick={openArticles}>Ver artículos</button></div>
       {stats.blog.length ? <Rows items={stats.blog.map(item => ({ key: item.slug, label: item.title, value: item.views, note: item.contacts ? `${item.contacts} interacciones` : undefined }))} /> : <p className="admin-muted">Todavía no hay lecturas del blog en este período.</p>}
@@ -239,8 +243,8 @@ function DailyDetails({ day, close }: { day: Stats["series"][number]; close: () 
 const pageNames: Record<string, string> = { "/": "Inicio", "/blog": "Blog", "/gracias": "Gracias", ...serviceNames }
 const pageName = (path: string) => pageNames[path] ?? path
 
-function Kpi({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
-  return <div className="admin-kpi"><span>{label}</span><strong>{typeof value === "number" ? number.format(value) : value}</strong>{hint && <small>{hint}</small>}</div>
+function Kpi({ label, value, hint, previous, numeric, points }: { label: string; value: number | string; hint?: string; previous?: number; numeric?: number; points?: boolean }) {
+  return <div className="admin-kpi"><span>{label}</span><strong>{typeof value === "number" ? number.format(value) : value}</strong>{previous !== undefined && <Change value={numeric ?? Number(value)} previous={previous} points={points} />}{hint && <small>{hint}</small>}</div>
 }
 function Rows({ items }: { items: { key: string; label: string; value: number; note?: string }[] }) {
   const max = Math.max(1, ...items.map(item => item.value))

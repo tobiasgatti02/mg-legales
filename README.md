@@ -204,3 +204,11 @@ Herramientas: `list_articles`, `get_article`, `create_article` y `update_article
 El rediseño mantiene las URL públicas y sus redirecciones permanentes, enlaza los servicios con sus artículos relacionados y expone contenido jurídico en HTML junto a fuentes oficiales. Cuenta con datos estructurados de organización, sitio, servicios, navegación y artículos, canonicals y metadatos por página. Los borradores, la administración y las API quedan fuera del índice.
 
 Antes de publicar, comprobar la configuración de Search Console y conservar una referencia de clics, impresiones y consultas por URL. Tras una publicación aprobada, comparar las métricas por página y revisar la cobertura, el sitemap y los resultados de búsqueda generativa.
+
+### Panel de rendimiento
+
+El resumen compara el período elegido con el anterior y muestra las áreas jurídicas, campañas UTM, páginas de entrada, conversiones por página (interacciones por cada 100 vistas), evolución de cuatro meses y horarios de mayor actividad. El seguimiento comercial registra por fecha consultas efectivas y clientes nuevos originados en el sitio, así como inversión y conversiones publicitarias manuales en ARS. Los campos sin datos quedan vacíos.
+
+El resumen ejecutivo utiliza Vercel AI Gateway con la identidad OIDC del proyecto o `AI_GATEWAY_API_KEY`. Se genera sobre métricas agregadas y se guarda durante 24 horas. Si la IA no está disponible, el panel muestra un informe calculado identificado como tal. Se puede elegir el modelo con `MG_INSIGHTS_AI_MODEL`.
+
+Para activar la consulta de Google Ads, configurar en Vercel las variables de servidor `GOOGLE_ADS_CUSTOMER_ID`, `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_ADS_CLIENT_ID`, `GOOGLE_ADS_CLIENT_SECRET`, `GOOGLE_ADS_REFRESH_TOKEN` y `GOOGLE_ADS_PRODUCTION_CAMPAIGN_IDS` (IDs de las campañas del dominio de producción separados por coma). `GOOGLE_ADS_LOGIN_CUSTOMER_ID` es opcional para cuentas administradoras. La consulta es de solo lectura. Mientras falte la conexión, se pueden ingresar cifras publicitarias manuales desde el seguimiento comercial.
