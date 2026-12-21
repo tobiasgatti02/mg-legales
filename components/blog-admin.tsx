@@ -34,6 +34,7 @@ export function BlogAdmin() {
   const [articles, setArticles] = useState<Article[]>([])
   const [stats, setStats] = useState<Stats>()
   const [statsError, setStatsError] = useState(false)
+  const [statsReady, setStatsReady] = useState(false)
   const [days, setDays] = useState(30)
   const [editing, setEditing] = useState<{ article: ArticleInput; originalSlug: string } | null>(null)
 
@@ -49,7 +50,7 @@ export function BlogAdmin() {
   async function load() {
     try {
       const result = await request("/api/blog")
-      setArticles(result.articles); setLocked(false); setNotice("")
+      setArticles(result.articles); setNotice("")
     } catch (error) { setNotice((error as Error).message) }
     finally { setLoading(false) }
   }
@@ -63,9 +64,16 @@ export function BlogAdmin() {
     } catch { /* storage unavailable */ }
   }, [])
   useEffect(() => {
-    fetch("/api/admin/session", { cache: "no-store" }).then(response => response.json())
-      .then(session => { setSignedIn(session.authenticated); if (session.authenticated) void load(); else { setLocked(true); setLoading(false) } })
-      .catch(() => { setLocked(true); setLoading(false) })
+    const controller = new AbortController()
+    fetch("/api/admin/session", { cache: "no-store", signal: controller.signal }).then(response => response.json())
+      .then(session => {
+        if (controller.signal.aborted) return
+        setSignedIn(Boolean(session.authenticated))
+        if (session.authenticated) void load()
+        else { setLocked(true); setLoading(false) }
+      })
+      .catch(() => { if (!controller.signal.aborted) { setLocked(true); setLoading(false) } })
+    return () => controller.abort()
   }, [])
 
   async function signIn() {
@@ -77,25 +85,28 @@ export function BlogAdmin() {
       if (remember) { localStorage.setItem(rememberKey, user.trim()); localStorage.removeItem(rememberKey + ":off") }
       else { localStorage.removeItem(rememberKey); localStorage.setItem(rememberKey + ":off", "1") }
     } catch { /* storage unavailable */ }
-    setPassword(""); setSignedIn(true); setLoading(true); await load()
+    setPassword(""); setStatsReady(false); setLocked(false); setSignedIn(true); setLoading(true); await load()
   }
 
   useEffect(() => {
-    if (locked || loading) return
+    if (locked || !signedIn) return
     let cancelled = false
     setStats(undefined); setStatsError(false)
-    request(`/api/stats?days=${days}`).then(data => { if (!cancelled) setStats(data) }).catch(() => { if (!cancelled) setStatsError(true) })
+    request(`/api/stats?days=${days}`)
+      .then(data => { if (!cancelled) setStats(data) })
+      .catch(() => { if (!cancelled) setStatsError(true) })
+      .finally(() => { if (!cancelled) setStatsReady(true) })
     return () => { cancelled = true }
-  }, [days, locked, loading, request])
+  }, [days, locked, signedIn, request])
 
   async function logout() {
     await fetch("/api/admin/session", { method: "DELETE" }).catch(() => undefined)
-    setSignedIn(false); setArticles([]); setStats(undefined); setEditing(null); setLocked(true); setNotice("")
+    setSignedIn(false); setArticles([]); setStats(undefined); setStatsReady(false); setEditing(null); setLocked(true); setNotice("")
   }
   async function refresh() { const data = await request("/api/blog"); setArticles(data.articles) }
   const views = useMemo(() => new Map(stats?.blog.map(item => [item.slug, item.views])), [stats])
 
-  if (loading) return <main><BrandLoader label="Cargando administración" /></main>
+  if (loading || (signedIn && !locked && !statsReady)) return <main><BrandLoader label="Cargando administración" /></main>
   if (locked) return <main className="admin-login">
     <Link href="/" className="brand__mark brand-draw" aria-label="MG Legales, inicio"><BrandMark /></Link>
     <h1>Acceso al estudio.</h1>
@@ -157,12 +168,16 @@ function Overview({ stats, statsError, days, setDays, openArticles }: { stats?: 
 
     <div className="admin-card">
       <div className="admin-card__head"><h2>Visitas por día</h2><p className="admin-muted" aria-live="polite">{active ? `${shortDate(active.day)} · ${number.format(active.visits)} visitas · ${number.format(active.contacts)} interacciones` : "Seleccioná un día para ver todas sus interacciones"}</p></div>
-      <div className="admin-chart" onMouseLeave={() => setHover(null)}>
-        {stats.series.map((day, index) => <button key={day.day} className="admin-chart__bar" style={{ ["--h" as string]: `${day.visits / max * 100}%` }}
-          aria-label={`${shortDate(day.day)}: ${day.visits} visitas, ${day.contacts} interacciones`} data-active={hover === index || selected === day.day || undefined} aria-pressed={selected === day.day} onClick={() => setSelected(day.day)}
-          onMouseEnter={() => setHover(index)} onFocus={() => setHover(index)} onBlur={() => setHover(null)}><span /></button>)}
+      <div className="admin-chart-scroll">
+        <div className="admin-chart-inner" style={{ ["--days" as string]: stats.series.length }}>
+          <div className="admin-chart" onMouseLeave={() => setHover(null)}>
+            {stats.series.map((day, index) => <button key={day.day} className="admin-chart__bar" style={{ ["--h" as string]: `${day.visits / max * 100}%` }}
+              aria-label={`${shortDate(day.day)}: ${day.visits} visitas, ${day.contacts} interacciones`} data-active={hover === index || selected === day.day || undefined} aria-pressed={selected === day.day} onClick={() => setSelected(day.day)}
+              onMouseEnter={() => setHover(index)} onFocus={() => setHover(index)} onBlur={() => setHover(null)}><span /></button>)}
+          </div>
+          <div className="admin-chart__axis"><span>{shortDate(stats.series[0].day)}</span><span>{number.format(max)} máx.</span><span>{shortDate(stats.series.at(-1)!.day)}</span></div>
+        </div>
       </div>
-      <div className="admin-chart__axis"><span>{shortDate(stats.series[0].day)}</span><span>{number.format(max)} máx.</span><span>{shortDate(stats.series.at(-1)!.day)}</span></div>
     </div>
 
     {selectedDay && <DailyDetails key={selectedDay.day} day={selectedDay} close={() => setSelected(undefined)} />}
