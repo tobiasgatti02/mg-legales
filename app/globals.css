@@ -938,16 +938,6 @@ html.intro-seen .intro { display:none; }
 .admin-day-details button:disabled { opacity:.4; cursor:default; }
 
 /* Client reporting */
-.insight-executive { display:grid; gap:18px; background:#27372e; color:#f5f3ee; padding:clamp(22px,3.5vw,38px); border-radius:4px; }
-.insight-executive__top { display:flex; align-items:center; gap:13px; }
-.insight-executive__icon { display:grid; place-items:center; width:44px; height:44px; border:1px solid #829487; border-radius:50%; flex:none; color:#d1dec8; }
-.insight-executive__top h2 { margin:0; font-size:23px; font-weight:500; letter-spacing:-.025em; }
-.insight-executive__top p,.insight-report__status { margin:4px 0 0; color:#cad4c8; font-size:12px; }
-.insight-badge { margin-left:auto; border:1px solid #829487; border-radius:25px; color:#dce8d5; padding:5px 12px; font-size:12px; }
-.insight-report { display:grid; gap:12px; font-size:15px; line-height:1.65; max-width:900px; }
-.insight-report p { margin:0; }
-.insight-retry { color:inherit; text-decoration:underline; text-underline-offset:3px; margin-left:5px; }
-.insight-executive .route-loading__mark { color:#e7eadf; }
 .insight-change { display:inline-flex; gap:4px; align-items:center; font-size:11px!important; font-weight:500; }
 .insight-change.is-up { color:#356343; }
 .insight-change.is-down { color:#9a5244; }
@@ -1014,7 +1004,7 @@ html.intro-seen .intro { display:none; }
 .insight-month__bar { height:12px; background:#e9e6de; border-radius:3px; overflow:hidden; }
 .insight-month__bar i { display:block; height:100%; background:#526c55; }
 .insight-month__bar.is-contacts i { background:#af915a; }
-@media(max-width:760px) { .insight-columns { grid-template-columns:1fr; } .insight-executive__top h2 { font-size:20px; } .insight-month { grid-template-columns:62px 1fr 1fr; gap:6px; } .insight-ads-kpis { grid-template-columns:1fr 1fr; } }
+@media(max-width:760px) { .insight-columns { grid-template-columns:1fr; } .insight-month { grid-template-columns:62px 1fr 1fr; gap:6px; } .insight-ads-kpis { grid-template-columns:1fr 1fr; } }
 
 .admin-range button { white-space:nowrap; }
 @media(min-width:761px) { .admin-range button { min-width:74px; } }

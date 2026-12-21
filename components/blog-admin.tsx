@@ -9,7 +9,7 @@ import { BlogBody } from "./blog-article"
 import { type Article, type ArticleInput, type Block, serviceNames, slugify } from "@/lib/blog-model"
 import type { DayDetails, Stats } from "@/lib/analytics"
 import type { DashboardStats } from "@/lib/admin-insights"
-import { AdminInsights, Change, ExecutiveReport } from "./admin-insights"
+import { AdminInsights, Change } from "./admin-insights"
 
 type Tab = "resumen" | "articulos" | "conectar"
 const empty = (): ArticleInput => ({ slug: "", title: "", excerpt: "", author: "MG Legales", category: "", seoTitle: "", seoDescription: "", relatedService: "", status: "draft", blocks: [] })
@@ -150,7 +150,6 @@ function Overview({ stats, statsError, days, setDays, openArticles, onSaved }: {
   const [hover, setHover] = useState<number | null>(null)
   const [selected, setSelected] = useState<string>()
   const [metric, setMetric] = useState<"visits" | "contacts">("visits")
-  const [reportVersion, setReportVersion] = useState(0)
   if (!stats) return <section className="admin-section">{statsError ? <p className="admin-muted" role="status">No se pudieron cargar las estadísticas de producción. Recargá la página para reintentar.</p> : <BrandLoader compact label="Cargando estadísticas" />}</section>
   const max = Math.max(1, ...stats.series.map(day => day[metric]))
   const selectedDay = stats.series.find(day => day.day === selected)
@@ -171,7 +170,6 @@ function Overview({ stats, statsError, days, setDays, openArticles, onSaved }: {
       <Kpi label="Tasa de interacción" value={`${stats.summary.conversionRate.toLocaleString("es-AR")} %`} hint="Interacciones por cada 100 páginas vistas" previous={stats.previous.conversionRate} numeric={stats.summary.conversionRate} points />
     </div>
 
-    <ExecutiveReport key={`${stats.days}-${reportVersion}`} days={stats.days} />
     <div className="admin-card">
       <div className="admin-card__head"><h2>Evolución diaria</h2><div className="admin-range" role="group" aria-label="Indicador del gráfico"><button aria-pressed={metric === "visits"} onClick={() => setMetric("visits")}>Visitas</button><button aria-pressed={metric === "contacts"} onClick={() => setMetric("contacts")}>Interacciones</button></div></div>
       <div className="admin-card__head"><p className="admin-muted" aria-live="polite">{active ? `${shortDate(active.day)} · ${number.format(active.visits)} visitas · ${number.format(active.contacts)} interacciones` : "Seleccioná un día para ver todas sus interacciones"}</p></div>
@@ -200,7 +198,7 @@ function Overview({ stats, statsError, days, setDays, openArticles, onSaved }: {
       </div>
     </div>
 
-    <AdminInsights stats={stats} onSaved={async () => { await onSaved(); setReportVersion(version => version + 1) }} />
+    <AdminInsights stats={stats} onSaved={onSaved} />
     <div className="admin-card">
       <div className="admin-card__head"><h2>Artículos más leídos</h2><button className="text-link" onClick={openArticles}>Ver artículos</button></div>
       {stats.blog.length ? <Rows items={stats.blog.map(item => ({ key: item.slug, label: item.title, value: item.views, note: item.contacts ? `${item.contacts} interacciones` : undefined }))} /> : <p className="admin-muted">Todavía no hay lecturas del blog en este período.</p>}

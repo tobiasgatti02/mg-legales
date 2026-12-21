@@ -1,9 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Activity, ArrowDownRight, ArrowUpRight, CalendarDays, ChartNoAxesCombined, CircleDollarSign, Lightbulb, Sparkles, Target, Users } from "lucide-react"
+import { Activity, ArrowDownRight, ArrowUpRight, CalendarDays, ChartNoAxesCombined, CircleDollarSign, Lightbulb, Target, Users } from "lucide-react"
 import type { DashboardStats, Outcome } from "@/lib/admin-insights"
-import { BrandLoader } from "./brand-loader"
 
 const nf = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 1 })
 const format = (value: number | null) => value === null ? "—" : nf.format(value)
@@ -16,25 +15,6 @@ export function Change({ value, previous, points = false }: { value: number; pre
   const delta = points ? value - previous : (value - previous) / previous * 100
   const Icon = delta >= 0 ? ArrowUpRight : ArrowDownRight
   return <small className={`insight-change ${delta > 0 ? "is-up" : delta < 0 ? "is-down" : ""}`}><Icon size={13} /> {delta > 0 ? "+" : ""}{format(delta)}{points ? " pp" : "%"} vs período anterior</small>
-}
-
-type Report = { report: string; ai: boolean; reason?: string; at?: string }
-export function ExecutiveReport({ days }: { days: number }) {
-  const [report, setReport] = useState<Report>()
-  const [error, setError] = useState(false)
-  const [attempt, setAttempt] = useState(0)
-  useEffect(() => {
-    const controller = new AbortController()
-    setError(false); setReport(undefined)
-    fetch(`/api/stats/insights?days=${days}`, { method: "POST", signal: controller.signal, cache: "no-store" })
-      .then(response => { if (!response.ok) throw new Error(); return response.json() }).then(setReport)
-      .catch(() => { if (!controller.signal.aborted) setError(true) })
-    return () => controller.abort()
-  }, [days, attempt])
-  return <section className="insight-executive" aria-label="Resumen ejecutivo">
-    <div className="insight-executive__top"><div className="insight-executive__icon"><Sparkles size={21} /></div><div><h2>Resumen ejecutivo</h2><p>{report?.ai ? "Análisis generado con IA · actualización diaria" : "Análisis de rendimiento del período"}</p></div>{report && <span className="insight-badge">{report.ai ? "IA" : "Datos"}</span>}</div>
-    {error ? <p role="alert">No se pudo generar el informe. <button className="insight-retry" onClick={() => setAttempt(attempt + 1)}>Reintentar</button></p> : report ? <><div className="insight-report">{report.report.split(/\n+/).filter(Boolean).map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>{!report.ai && <p className="insight-report__status">{report.reason}. Resumen calculado con las métricas disponibles. {report.reason !== "Sin actividad suficiente" && <button className="insight-retry" onClick={() => setAttempt(attempt + 1)}>Reintentar IA</button>}</p>}</> : <BrandLoader compact label="Generando resumen ejecutivo" />}
-  </section>
 }
 
 function PerformanceTable({ rows, title, subtitle }: { rows: { key: string; name: string; note?: string; views: number; contacts: number }[]; title: string; subtitle?: string }) {
