@@ -39,7 +39,7 @@ export function WhatsAppForm({
 
     const destinationPhone = phoneMap?.[selectedPhoneKey] || phoneNumber
     const message = encodeURIComponent(`${intro}\n\n${lines.join("\n")}`)
-    trackWhatsAppClick("form")
+    trackWhatsAppClick("form", `Formulario de WhatsApp · +${destinationPhone}`)
     window.open(`https://wa.me/${destinationPhone}?text=${message}`, "_blank")
   }
 

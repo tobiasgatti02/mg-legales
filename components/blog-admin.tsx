@@ -4,9 +4,10 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowUpRight, Plus, X, ArrowUp, ArrowDown, ArrowLeft, Copy, Check, Eye, EyeOff } from "lucide-react"
 import { BrandMark } from "./brand-mark"
+import { BrandLoader } from "./brand-loader"
 import { BlogBody } from "./blog-article"
 import { type Article, type ArticleInput, type Block, serviceNames, slugify } from "@/lib/blog-model"
-import type { Stats } from "@/lib/analytics"
+import type { DayDetails, Stats } from "@/lib/analytics"
 
 type Tab = "resumen" | "articulos" | "conectar"
 const empty = (): ArticleInput => ({ slug: "", title: "", excerpt: "", author: "MG Legales", category: "", seoTitle: "", seoDescription: "", relatedService: "", status: "draft", blocks: [] })
@@ -32,6 +33,7 @@ export function BlogAdmin() {
   const [tab, setTab] = useState<Tab>("resumen")
   const [articles, setArticles] = useState<Article[]>([])
   const [stats, setStats] = useState<Stats>()
+  const [statsError, setStatsError] = useState(false)
   const [days, setDays] = useState(30)
   const [editing, setEditing] = useState<{ article: ArticleInput; originalSlug: string } | null>(null)
 
@@ -80,7 +82,10 @@ export function BlogAdmin() {
 
   useEffect(() => {
     if (locked || loading) return
-    request(`/api/stats?days=${days}`).then(setStats).catch(() => setStats(undefined))
+    let cancelled = false
+    setStats(undefined); setStatsError(false)
+    request(`/api/stats?days=${days}`).then(data => { if (!cancelled) setStats(data) }).catch(() => { if (!cancelled) setStatsError(true) })
+    return () => { cancelled = true }
   }, [days, locked, loading, request])
 
   async function logout() {
@@ -90,7 +95,7 @@ export function BlogAdmin() {
   async function refresh() { const data = await request("/api/blog"); setArticles(data.articles) }
   const views = useMemo(() => new Map(stats?.blog.map(item => [item.slug, item.views])), [stats])
 
-  if (loading) return <main className="admin-login"><p>Cargando…</p></main>
+  if (loading) return <main><BrandLoader label="Cargando administración" /></main>
   if (locked) return <main className="admin-login">
     <Link href="/" className="brand__mark brand-draw" aria-label="MG Legales, inicio"><BrandMark /></Link>
     <h1>Acceso al estudio.</h1>
@@ -115,7 +120,7 @@ export function BlogAdmin() {
     </header>
 
     <div className="admin-body">
-      {tab === "resumen" && <Overview stats={stats} days={days} setDays={setDays} openArticles={() => setTab("articulos")} />}
+      {tab === "resumen" && <Overview stats={stats} statsError={statsError} days={days} setDays={setDays} openArticles={() => setTab("articulos")} />}
       {tab === "articulos" && (editing
         ? <Editor key={editing.originalSlug || "new"} initial={editing.article} originalSlug={editing.originalSlug} request={request}
             onClose={() => setEditing(null)} onSaved={refresh} />
@@ -127,15 +132,17 @@ export function BlogAdmin() {
 
 /* ---------- Resumen ---------- */
 
-function Overview({ stats, days, setDays, openArticles }: { stats?: Stats; days: number; setDays: (days: number) => void; openArticles: () => void }) {
+function Overview({ stats, statsError, days, setDays, openArticles }: { stats?: Stats; statsError: boolean; days: number; setDays: (days: number) => void; openArticles: () => void }) {
   const [hover, setHover] = useState<number | null>(null)
-  if (!stats) return <section className="admin-section"><p className="admin-muted">Cargando estadísticas…</p></section>
+  const [selected, setSelected] = useState<string>()
+  if (!stats) return <section className="admin-section">{statsError ? <p className="admin-muted" role="status">No se pudieron cargar las estadísticas de producción. Recargá la página para reintentar.</p> : <BrandLoader compact label="Cargando estadísticas" />}</section>
   const max = Math.max(1, ...stats.series.map(day => day.visits))
-  const active = hover !== null ? stats.series[hover] : undefined
+  const selectedDay = stats.series.find(day => day.day === selected)
+  const active = hover !== null ? stats.series[hover] : selectedDay
   const contacts = stats.contactsByType.filter(item => item.count > 0)
   return <section className="admin-section">
     <div className="admin-head">
-      <h1>Resumen</h1>
+      <div><h1>Resumen</h1><p className="admin-muted">Producción · www.mglegales.com · Hora argentina</p></div>
       <div className="admin-range" role="group" aria-label="Período">
         {[7, 30, 90].map(value => <button key={value} aria-pressed={days === value} onClick={() => setDays(value)}>{value} días</button>)}
       </div>
@@ -143,38 +150,75 @@ function Overview({ stats, days, setDays, openArticles }: { stats?: Stats; days:
 
     <div className="admin-kpis">
       <Kpi label="Visitas" value={stats.summary.visits} />
-      <Kpi label="Consultas" value={stats.summary.contacts} hint="WhatsApp, llamadas, correos, mapa y formularios" />
+      <Kpi label="Interacciones" value={stats.summary.contacts} hint="WhatsApp, llamadas, correos, mapa y formularios" />
       <Kpi label="Páginas vistas" value={stats.summary.pageViews} />
-      <Kpi label="Tasa de consulta" value={`${stats.summary.conversionRate.toLocaleString("es-AR")} %`} hint="Consultas por cada 100 páginas vistas" />
+      <Kpi label="Tasa de interacción" value={`${stats.summary.conversionRate.toLocaleString("es-AR")} %`} hint="Interacciones por cada 100 páginas vistas" />
     </div>
 
     <div className="admin-card">
-      <div className="admin-card__head"><h2>Visitas por día</h2><p className="admin-muted" aria-live="polite">{active ? `${shortDate(active.day)} · ${number.format(active.visits)} visitas · ${number.format(active.contacts)} consultas` : "Tocá o pasá el cursor por una barra para ver el detalle"}</p></div>
+      <div className="admin-card__head"><h2>Visitas por día</h2><p className="admin-muted" aria-live="polite">{active ? `${shortDate(active.day)} · ${number.format(active.visits)} visitas · ${number.format(active.contacts)} interacciones` : "Seleccioná un día para ver todas sus interacciones"}</p></div>
       <div className="admin-chart" onMouseLeave={() => setHover(null)}>
         {stats.series.map((day, index) => <button key={day.day} className="admin-chart__bar" style={{ ["--h" as string]: `${day.visits / max * 100}%` }}
-          aria-label={`${shortDate(day.day)}: ${day.visits} visitas, ${day.contacts} consultas`} data-active={hover === index || undefined}
+          aria-label={`${shortDate(day.day)}: ${day.visits} visitas, ${day.contacts} interacciones`} data-active={hover === index || selected === day.day || undefined} aria-pressed={selected === day.day} onClick={() => setSelected(day.day)}
           onMouseEnter={() => setHover(index)} onFocus={() => setHover(index)} onBlur={() => setHover(null)}><span /></button>)}
       </div>
       <div className="admin-chart__axis"><span>{shortDate(stats.series[0].day)}</span><span>{number.format(max)} máx.</span><span>{shortDate(stats.series.at(-1)!.day)}</span></div>
     </div>
 
+    {selectedDay && <DailyDetails key={selectedDay.day} day={selectedDay} close={() => setSelected(undefined)} />}
+
     <div className="admin-columns">
       <div className="admin-card">
-        <h2>Consultas por canal</h2>
-        {contacts.length ? <Rows items={stats.contactsByType.map(item => ({ key: item.type, label: item.label, value: item.count }))} /> : <p className="admin-muted">Todavía no hay consultas en este período.</p>}
+        <h2>Interacciones por canal</h2>
+        {contacts.length ? <Rows items={stats.contactsByType.map(item => ({ key: item.type, label: item.label, value: item.count }))} /> : <p className="admin-muted">Todavía no hay interacciones en este período.</p>}
       </div>
       <div className="admin-card">
         <h2>Páginas más vistas</h2>
-        {stats.topPages.length ? <Rows items={stats.topPages.map(page => ({ key: page.path, label: pageName(page.path), value: page.views, note: page.contacts ? `${page.contacts} consultas` : undefined }))} /> : <p className="admin-muted">Sin visitas registradas todavía.</p>}
+        {stats.topPages.length ? <Rows items={stats.topPages.map(page => ({ key: page.path, label: pageName(page.path), value: page.views, note: page.contacts ? `${page.contacts} interacciones` : undefined }))} /> : <p className="admin-muted">Sin visitas registradas todavía.</p>}
       </div>
     </div>
 
     <div className="admin-card">
-      <div className="admin-card__head"><h2>Artículos más leídos</h2><button className="text-link" onClick={openArticles}>Ver artículos</button></div>
-      {stats.blog.length ? <Rows items={stats.blog.map(item => ({ key: item.slug, label: item.title, value: item.views, note: item.contacts ? `${item.contacts} consultas` : undefined }))} /> : <p className="admin-muted">Todavía no hay lecturas del blog en este período.</p>}
+      <h2>Origen del tráfico</h2>
+      {stats.sources.length ? <Rows items={stats.sources.map(source => ({ key: source.source, label: source.source, value: source.views, note: `${number.format(source.contacts)} interacciones` }))} /> : <p className="admin-muted">Sin datos en este período.</p>}
     </div>
-    <p className="admin-footnote">Medición propia, sin cookies ni datos personales. Se cuentan clics reales en los botones del sitio. {stats.environment !== "production" && <>Estás viendo datos del entorno <strong>{stats.environment}</strong>, separados de producción.</>}</p>
+    <div className="admin-card">
+      <div className="admin-card__head"><h2>Artículos más leídos</h2><button className="text-link" onClick={openArticles}>Ver artículos</button></div>
+      {stats.blog.length ? <Rows items={stats.blog.map(item => ({ key: item.slug, label: item.title, value: item.views, note: item.contacts ? `${item.contacts} interacciones` : undefined }))} /> : <p className="admin-muted">Todavía no hay lecturas del blog en este período.</p>}
+    </div>
+    <p className="admin-footnote">Medición propia, sin cookies ni datos personales. Los clics y formularios representan acciones en el sitio. Los eventos históricos pueden carecer de datos de origen.</p>
   </section>
+}
+
+const detailTime = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Buenos_Aires", hour: "2-digit", minute: "2-digit", second: "2-digit" })
+const detailLabels: Record<string, string> = { page_view: "Página vista", whatsapp_click: "WhatsApp", phone_click: "Teléfono", email_click: "Correo", map_click: "Cómo llegar", form_submit: "Formulario" }
+
+function DailyDetails({ day, close }: { day: Stats["series"][number]; close: () => void }) {
+  const [contactsOnly, setContactsOnly] = useState(true)
+  const [page, setPage] = useState(1)
+  const [details, setDetails] = useState<DayDetails>()
+  const [error, setError] = useState(false)
+  useEffect(() => {
+    const controller = new AbortController()
+    setDetails(undefined); setError(false)
+    fetch(`/api/stats?day=${day.day}&page=${page}&contacts=${contactsOnly}`, { cache: "no-store", signal: controller.signal })
+      .then(response => { if (!response.ok) throw new Error(); return response.json() })
+      .then(setDetails).catch(() => { if (!controller.signal.aborted) setError(true) })
+    return () => controller.abort()
+  }, [day.day, page, contactsOnly])
+  return <div className="admin-card admin-day-details">
+    <div className="admin-card__head"><div><h2>Detalle del {shortDate(day.day)}</h2><p className="admin-muted">{number.format(day.visits)} visitas · {number.format(day.views)} páginas vistas · {number.format(day.contacts)} interacciones</p></div><button className="admin-quiet" onClick={close}><X size={15} /> Cerrar</button></div>
+    <div className="admin-range admin-detail-filter" role="group" aria-label="Eventos del día">
+      <button aria-pressed={contactsOnly} onClick={() => { setContactsOnly(true); setPage(1) }}>Interacciones ({number.format(day.contacts)})</button>
+      <button aria-pressed={!contactsOnly} onClick={() => { setContactsOnly(false); setPage(1) }}>Todos ({number.format(day.contacts + day.views)})</button>
+    </div>
+    {error ? <p role="alert">No se pudo cargar el detalle.</p> : !details ? <BrandLoader compact label="Cargando detalle" /> : details.events.length ? <>
+      <div className="admin-detail-scroll"><table className="admin-detail-table"><thead><tr>{["Hora", "Acción", "Página", "Botón / destino", "Origen", "Página de entrada"].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead><tbody>
+        {details.events.map((event, index) => <tr key={index}><td>{detailTime.format(new Date(event.at))}</td><td>{detailLabels[event.type]}</td><td>{pageName(event.path)}<small>{event.path !== pageName(event.path) && event.path}</small></td><td>{event.target || "—"}</td><td>{event.source || "Sin datos"}{event.medium && <small>Medio: {event.medium}</small>}{event.campaign && <small>Campaña: {event.campaign}</small>}</td><td>{event.landing || "—"}</td></tr>)}
+      </tbody></table></div>
+      <div className="admin-card__head"><button className="admin-quiet" disabled={page === 1} onClick={() => setPage(page - 1)}>Anterior</button><span className="admin-muted">Página {page}</span><button className="admin-quiet" disabled={!details.hasMore} onClick={() => setPage(page + 1)}>Siguiente</button></div>
+    </> : <p className="admin-muted">No hay {contactsOnly ? "interacciones" : "eventos"} registrados para este día.</p>}
+  </div>
 }
 
 const pageNames: Record<string, string> = { "/": "Inicio", "/blog": "Blog", "/gracias": "Gracias", ...serviceNames }

@@ -188,7 +188,7 @@ Para un servidor único con disco persistente, `BLOG_DATA_FILE` permite utilizar
 
 ### Métricas
 
-El sitio registra sus propias métricas, sin cookies ni datos personales: páginas vistas y clics reales en WhatsApp, teléfono, correo y «cómo llegar», además de los formularios enviados. Un identificador aleatorio en `sessionStorage` permite contar visitas, no personas. Los eventos se guardan en la tabla `mg_events`, que se crea sola en la base de `DATABASE_URL`. Producción, previews y desarrollo quedan separados por `VERCEL_ENV`. El resumen está en la pestaña **Resumen** de `/admin` y en `GET /api/stats?days=30`.
+El sitio registra sus propias métricas, sin cookies ni datos personales: páginas vistas y clics reales en WhatsApp, teléfono, correo y «cómo llegar», además de los formularios enviados. Un identificador aleatorio en `sessionStorage` permite contar visitas, no personas. Los eventos se guardan en la tabla `mg_events`, que se crea sola en la base de `DATABASE_URL`. Solo se registran eventos del dominio de producción (`mglegales.com` / `www.mglegales.com`) con `VERCEL_ENV=production`. El resumen utiliza exclusivamente eventos de producción y está en la pestaña **Resumen** de `/admin` y en `GET /api/stats?days=30`. Al seleccionar un día se puede consultar cada interacción, con hora argentina, página, botón, origen de la visita, página de entrada y datos UTM disponibles. Los registros previos conservan su información original.
 
 ### MCP (ChatGPT, Claude, Gemini)
 

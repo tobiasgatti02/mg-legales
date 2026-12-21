@@ -13,11 +13,34 @@ function sessionId() {
   } catch { return "" }
 }
 
+type Attribution = { source: string; medium: string; campaign: string; landing: string }
+let currentAttribution: Attribution | undefined
+function sessionAttribution(): Attribution {
+  if (currentAttribution) return currentAttribution
+  try {
+    const saved = sessionStorage.getItem("mg-attribution")
+    if (saved) return currentAttribution = JSON.parse(saved)
+  } catch { /* storage unavailable */ }
+  const params = new URLSearchParams(window.location.search)
+  let referrer = ""
+  try { referrer = new URL(document.referrer).hostname } catch { /* direct visit */ }
+  const external = referrer && !/^(www\.)?mglegales\.com$/i.test(referrer)
+  const paidGoogle = params.has("gclid") || params.has("gbraid") || params.has("wbraid")
+  currentAttribution = {
+    source: params.get("utm_source") || (paidGoogle ? "google" : external ? referrer : "Directo"),
+    medium: params.get("utm_medium") || (paidGoogle ? "cpc" : external ? "referencia" : ""),
+    campaign: params.get("utm_campaign") || "",
+    landing: window.location.pathname,
+  }
+  try { sessionStorage.setItem("mg-attribution", JSON.stringify(currentAttribution)) } catch { /* storage unavailable */ }
+  return currentAttribution
+}
+
 /** Sends one first-party event. Nothing is sent from the admin. */
 export function sendEvent(type: ClientEvent, target = "") {
   const path = window.location.pathname
-  if (path.startsWith("/admin")) return
-  const body = JSON.stringify({ type, path, target, sid: sessionId() })
+  if (!/^(www\.)?mglegales\.com$/i.test(window.location.hostname) || path.startsWith("/admin")) return
+  const body = JSON.stringify({ type, path, target, sid: sessionId(), ...sessionAttribution() })
   if (!navigator.sendBeacon?.("/api/track", new Blob([body], { type: "application/json" })))
     void fetch("/api/track", { method: "POST", body, keepalive: true, headers: { "Content-Type": "application/json" } }).catch(() => {})
 }
@@ -39,7 +62,12 @@ export function SiteAnalytics() {
       const type = classify(link.href)
       if (!type) return
       const area = link.closest("[data-track-area]")?.getAttribute("data-track-area")
-      sendEvent(type, (area || link.textContent || "").trim().replace(/\s+/g, " ").slice(0, 80))
+        || (link.closest(".floating-contact") ? "Botón flotante" : link.closest("header") ? "Encabezado" : link.closest("footer, .footer-contacts") ? "Pie de página" : "Contenido")
+      const label = (link.getAttribute("aria-label") || link.textContent || "").trim().replace(/\s+/g, " ")
+      const phone = type === "whatsapp_click" ? link.href.match(/(?:wa\.me\/|[?&]phone=)(\+?\d+)/i)?.[1]
+        : type === "phone_click" ? link.href.replace(/^tel:/i, "") : undefined
+      const destination = phone && !label.includes(phone) ? ` · ${phone}` : ""
+      sendEvent(type, `${area} · ${label}${destination}`.slice(0, 80))
     }
     document.addEventListener("click", onClick, { capture: true })
     return () => document.removeEventListener("click", onClick, { capture: true })

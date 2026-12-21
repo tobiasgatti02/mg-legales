@@ -10,20 +10,20 @@ import { listArticles } from "./blog-store"
  *  visitor's sessionStorage only lets us count visits, not people. */
 export const eventTypes = ["page_view", "whatsapp_click", "phone_click", "email_click", "map_click", "form_submit"] as const
 export type EventType = typeof eventTypes[number]
-export type TrackedEvent = { at: string; env: string; type: EventType; path: string; target: string; sid: string }
+export type TrackedEvent = { at: string; env: string; type: EventType; path: string; target: string; sid: string; source: string; medium: string; campaign: string; landing: string }
 
 const contactTypes: EventType[] = ["whatsapp_click", "phone_click", "email_click", "map_click", "form_submit"]
 export const eventLabels: Record<EventType, string> = {
   page_view: "Páginas vistas",
   whatsapp_click: "Clics en WhatsApp",
-  phone_click: "Llamadas",
-  email_click: "Correos",
+  phone_click: "Clics en teléfono",
+  email_click: "Clics en correo",
   map_click: "Cómo llegar",
   form_submit: "Formularios enviados",
 }
 
 // Production, preview and local data never mix, even on a shared database.
-const environment = () => process.env.VERCEL_ENV || "development"
+const production = "production"
 const filePath = () => join(dirname(process.env.BLOG_DATA_FILE || join(process.cwd(), ".blog-data", "articles.json")), "events.json")
 const fileAllowed = () => process.env.NODE_ENV === "development" || Boolean(process.env.BLOG_DATA_FILE)
 
@@ -40,6 +40,10 @@ function ensureTable() {
       target text NOT NULL DEFAULT '',
       sid text NOT NULL DEFAULT ''
     );
+    ALTER TABLE mg_events ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT '';
+    ALTER TABLE mg_events ADD COLUMN IF NOT EXISTS medium text NOT NULL DEFAULT '';
+    ALTER TABLE mg_events ADD COLUMN IF NOT EXISTS campaign text NOT NULL DEFAULT '';
+    ALTER TABLE mg_events ADD COLUMN IF NOT EXISTS landing text NOT NULL DEFAULT '';
     CREATE INDEX IF NOT EXISTS mg_events_env_at_idx ON mg_events (env, at DESC);`).catch(error => { ready = undefined; throw error })
   return sql
 }
@@ -50,15 +54,16 @@ function localEvents(): TrackedEvent[] {
 }
 
 export async function recordEvent(event: Omit<TrackedEvent, "at" | "env">) {
+  if (process.env.VERCEL_ENV !== production) return
   const sql = ensureTable()
   if (sql) {
     await ready
-    await sql.query("INSERT INTO mg_events (env, type, path, target, sid) VALUES ($1, $2, $3, $4, $5)", [environment(), event.type, event.path, event.target, event.sid])
+    await sql.query("INSERT INTO mg_events (env, type, path, target, sid, source, medium, campaign, landing) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)", [production, event.type, event.path, event.target, event.sid, event.source, event.medium, event.campaign, event.landing])
     return
   }
   if (!fileAllowed()) return
   // Local prototype: keep the most recent 20,000 events.
-  const events = [...localEvents(), { ...event, at: new Date().toISOString(), env: environment() }].slice(-20_000)
+  const events = [...localEvents(), { ...event, at: new Date().toISOString(), env: production }].slice(-20_000)
   const file = filePath()
   mkdirSync(dirname(file), { recursive: true })
   const temp = file + "." + randomUUID()
@@ -66,28 +71,29 @@ export async function recordEvent(event: Omit<TrackedEvent, "at" | "env">) {
   renameSync(temp, file)
 }
 
-type Row = { day: string; type: EventType; path: string; count: number }
+type Row = { day: string; type: EventType; path: string; source: string; count: number }
 const zone = "America/Argentina/Buenos_Aires"
+const startOfDay = (day: string) => new Date(`${day}T00:00:00-03:00`).toISOString()
 const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso))
 
 async function rows(days: number): Promise<{ rows: Row[]; visits: Map<string, number> }> {
-  const since = new Date(Date.now() - days * 86_400_000).toISOString()
+  const since = startOfDay(dayOf(new Date(Date.now() - (days - 1) * 86_400_000).toISOString()))
   const sql = ensureTable()
   if (sql) {
     await ready
     const [grouped, sessions] = await Promise.all([
-      sql.query(`SELECT to_char(at AT TIME ZONE '${zone}', 'YYYY-MM-DD') AS day, type, path, count(*)::int AS count
-        FROM mg_events WHERE env = $1 AND at >= $2 GROUP BY 1, 2, 3`, [environment(), since]),
+      sql.query(`SELECT to_char(at AT TIME ZONE '${zone}', 'YYYY-MM-DD') AS day, type, path, source, count(*)::int AS count
+        FROM mg_events WHERE env = $1 AND at >= $2 GROUP BY 1, 2, 3, 4`, [production, since]),
       sql.query(`SELECT to_char(at AT TIME ZONE '${zone}', 'YYYY-MM-DD') AS day, count(DISTINCT sid)::int AS visits
-        FROM mg_events WHERE env = $1 AND at >= $2 AND sid <> '' GROUP BY 1`, [environment(), since]),
+        FROM mg_events WHERE env = $1 AND at >= $2 AND sid <> '' GROUP BY 1`, [production, since]),
     ])
     return { rows: grouped.rows as Row[], visits: new Map(sessions.rows.map(row => [row.day as string, row.visits as number])) }
   }
   const counts = new Map<string, Row>(), sids = new Map<string, Set<string>>()
   for (const event of localEvents()) {
-    if (event.env !== environment() || event.at < since) continue
-    const day = dayOf(event.at), key = `${day}|${event.type}|${event.path}`
-    const row = counts.get(key) ?? { day, type: event.type, path: event.path, count: 0 }
+    if (event.env !== production || event.at < since) continue
+    const day = dayOf(event.at), source = event.source || "", key = JSON.stringify([day, event.type, event.path, source])
+    const row = counts.get(key) ?? { day, type: event.type, path: event.path, source, count: 0 }
     row.count++; counts.set(key, row)
     if (event.sid) { const set = sids.get(day) ?? new Set(); set.add(event.sid); sids.set(day, set) }
   }
@@ -100,6 +106,7 @@ export async function getStats(days = 30) {
 
   const totals = Object.fromEntries(eventTypes.map(type => [type, 0])) as Record<EventType, number>
   const pages = new Map<string, { views: number; contacts: number }>()
+  const sources = new Map<string, { views: number; contacts: number }>()
   const daily = new Map<string, { views: number; contacts: number }>()
   for (const row of data) {
     totals[row.type] += row.count
@@ -107,6 +114,11 @@ export async function getStats(days = 30) {
     const page = pages.get(row.path) ?? { views: 0, contacts: 0 }
     const day = daily.get(row.day) ?? { views: 0, contacts: 0 }
     if (contact) { page.contacts += row.count; day.contacts += row.count } else { page.views += row.count; day.views += row.count }
+    const source = row.source || "Sin datos de origen"
+    const origin = sources.get(source) ?? { views: 0, contacts: 0 }
+    if (contact) origin.contacts += row.count
+    else origin.views += row.count
+    sources.set(source, origin)
     pages.set(row.path, page); daily.set(row.day, day)
   }
 
@@ -120,7 +132,7 @@ export async function getStats(days = 30) {
 
   return {
     days,
-    environment: environment(),
+    environment: production,
     summary: {
       visits: series.reduce((sum, day) => sum + day.visits, 0),
       pageViews: totals.page_view,
@@ -129,8 +141,33 @@ export async function getStats(days = 30) {
     },
     contactsByType: contactTypes.map(type => ({ type, label: eventLabels[type], count: totals[type] })),
     series,
+    sources: [...sources].map(([source, counts]) => ({ source, ...counts })).sort((a, b) => b.contacts - a.contacts || b.views - a.views),
     topPages: pageList.filter(page => !page.path.startsWith("/blog/")).slice(0, 10),
     blog: pageList.filter(page => page.path.startsWith("/blog/")).map(page => ({ ...page, slug: page.path.slice(6), title: titles.get(page.path) ?? page.path.slice(6) })).slice(0, 20),
   }
 }
 export type Stats = Awaited<ReturnType<typeof getStats>>
+
+
+const detailPageSize = 50
+export async function getDayDetails(day: string, page = 1, contactsOnly = false) {
+  const since = startOfDay(day)
+  const until = new Date(Date.parse(since) + 86_400_000).toISOString()
+  const offset = (page - 1) * detailPageSize
+  const sql = ensureTable()
+  type Detail = Omit<TrackedEvent, "env" | "sid">
+  let events: Detail[]
+  if (sql) {
+    await ready
+    const result = await sql.query(`SELECT at, type, path, target, source, medium, campaign, landing
+      FROM mg_events WHERE env = $1 AND at >= $2 AND at < $3 AND (NOT $4::boolean OR type <> 'page_view')
+      ORDER BY at DESC, id DESC LIMIT $5 OFFSET $6`, [production, since, until, contactsOnly, detailPageSize + 1, offset])
+    events = result.rows as Detail[]
+  } else {
+    events = localEvents().filter(event => event.env === production && event.at >= since && event.at < until && (!contactsOnly || event.type !== "page_view"))
+      .sort((a, b) => b.at.localeCompare(a.at)).slice(offset, offset + detailPageSize + 1)
+      .map(({ at, type, path, target, source, medium, campaign, landing }) => ({ at, type, path, target, source, medium, campaign, landing }))
+  }
+  return { day, page, hasMore: events.length > detailPageSize, events: events.slice(0, detailPageSize) }
+}
+export type DayDetails = Awaited<ReturnType<typeof getDayDetails>>

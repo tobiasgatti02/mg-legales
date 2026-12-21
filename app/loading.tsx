@@ -1,7 +1,5 @@
-import { BrandMark } from "@/components/brand-mark"
+import { BrandLoader } from "@/components/brand-loader"
 
 export default function Loading() {
-  return <div className="route-loading" role="status" aria-label="Cargando">
-    <div className="route-loading__mark"><BrandMark /></div>
-  </div>
+  return <BrandLoader />
 }
