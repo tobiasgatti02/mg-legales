@@ -1015,3 +1015,6 @@ html.intro-seen .intro { display:none; }
 .insight-month__bar i { display:block; height:100%; background:#526c55; }
 .insight-month__bar.is-contacts i { background:#af915a; }
 @media(max-width:760px) { .insight-columns { grid-template-columns:1fr; } .insight-executive__top h2 { font-size:20px; } .insight-month { grid-template-columns:62px 1fr 1fr; gap:6px; } .insight-ads-kpis { grid-template-columns:1fr 1fr; } }
+
+.admin-range button { white-space:nowrap; }
+@media(min-width:761px) { .admin-range button { min-width:74px; } }

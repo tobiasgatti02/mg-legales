@@ -17,8 +17,8 @@ async function insightDatabase() {
     updated_at timestamptz NOT NULL DEFAULT now()
   ); CREATE TABLE IF NOT EXISTS mg_executive_reports (
     period_start date NOT NULL, period_end date NOT NULL, report text NOT NULL,
-    generated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY (period_start, period_end)
-  );`).catch(error => { ready = undefined; throw error })
+    generated_at timestamptz NOT NULL DEFAULT now(), report_version integer NOT NULL DEFAULT 1, PRIMARY KEY (period_start, period_end)
+  ); ALTER TABLE mg_executive_reports ADD COLUMN IF NOT EXISTS report_version integer NOT NULL DEFAULT 1;`).catch(error => { ready = undefined; throw error })
   await ready
   return sql
 }
@@ -62,14 +62,15 @@ export async function getDashboardStats(days: number) {
 }
 export type DashboardStats = Awaited<ReturnType<typeof getDashboardStats>>
 
+const reportVersion = 2
 export async function getCachedReport(start: string, end: string) {
   const sql = await insightDatabase()
   if (!sql) return undefined
-  const { rows } = await sql.query("SELECT report, generated_at AS at FROM mg_executive_reports WHERE period_start=$1 AND period_end=$2 AND generated_at > now() - interval '24 hours'", [start, end])
+  const { rows } = await sql.query("SELECT report, generated_at AS at FROM mg_executive_reports WHERE period_start=$1 AND period_end=$2 AND report_version=$3 AND generated_at > now() - interval '24 hours'", [start, end, reportVersion])
   return rows[0] as { report: string; at: string } | undefined
 }
 export async function cacheReport(start: string, end: string, report: string) {
   const sql = await insightDatabase()
-  if (sql) await sql.query(`INSERT INTO mg_executive_reports (period_start, period_end, report) VALUES ($1,$2,$3)
-    ON CONFLICT (period_start, period_end) DO UPDATE SET report=excluded.report, generated_at=now()`, [start, end, report])
+  if (sql) await sql.query(`INSERT INTO mg_executive_reports (period_start, period_end, report, report_version) VALUES ($1,$2,$3,$4)
+    ON CONFLICT (period_start, period_end) DO UPDATE SET report=excluded.report, report_version=excluded.report_version, generated_at=now()`, [start, end, report, reportVersion])
 }
