@@ -15,6 +15,7 @@ import { Instrument_Serif } from "next/font/google"
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" })
 const WhatsAppFloat = dynamic(() => import("@/components/whatsapp-float").then(m => m.WhatsAppFloat), { ssr: true })
 export const viewport: Viewport = { themeColor: "#f5f3ee", colorScheme: "light" }
+const preview = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production"
 
 export const metadata: Metadata = {
   metadataBase: new URL(deploymentUrl),
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     default: "Estudio Jurídico en Bahía Blanca y Tornquist | Mazzarini & Gatti",
     template: "%s",
   },
-  description: "Estudio jurídico en Bahía Blanca y Tornquist. Amparos de salud, accidentes de trabajo, despidos, familia, sucesiones y derecho inmobiliario.",
+  description: "Estudio jurídico en Bahía Blanca y Tornquist. Amparos de salud, accidentes de trabajo, despidos, familia, sucesiones, inmuebles y defensa de tránsito.",
   applicationName: "MG Legales",
   authors: [{ name: "Mazzarini & Gatti — Estudio Jurídico" }],
   formatDetection: { telephone: true, email: true, address: true },
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     images: [{url: "/opengraph-image", width: 1200, height: 630, alt: "MG Legales — Mazzarini & Gatti"}],
   },
   twitter: {card:"summary_large_image", images:["/opengraph-image"]},
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" } },
+  robots: preview ? { index: false, follow: false, googleBot: { index: false, follow: false } } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large" } },
 }
 
 // Previews and test domains never load ads or tag tracking.

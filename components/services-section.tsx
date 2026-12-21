@@ -20,7 +20,7 @@ const areas = [
 
 export function ServicesSection() {
   return <section id="areas" className="section-wrap areas" aria-labelledby="areas-title">
-    <header className="section-head">
+    <header id="servicios" className="section-head">
       <p className="eyebrow">Áreas de práctica</p>
       <h2 id="areas-title" className="reveal-words"><SplitText text="¿En qué podemos ayudarte hoy?" /></h2>
       <p className="section-sub">Seleccioná tu consulta para conocer cómo trabajamos y qué podés reclamar en cada rama.</p>

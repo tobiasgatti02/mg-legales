@@ -2,7 +2,7 @@ export type LegalSource = { title:string; url:string }
 
 export const legalSources: Record<string,LegalSource[]> = {
   "/amparos-de-salud":[
-    {title:"Constitución Nacional · artículo 43",url:"https://www.argentina.gob.ar/normativa/nacional/ley-24467-804/texto"},
+    {title:"Constitución Nacional · artículo 43",url:"https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto"},
     {title:"Ley 23.660 · Obras sociales",url:"https://www.argentina.gob.ar/normativa/nacional/ley-23660-62/actualizacion"},
     {title:"Ley 26.682 · Medicina prepaga",url:"https://www.argentina.gob.ar/normativa/nacional/ley-26682-182180/actualizacion"},
     {title:"Ley 24.901 · Prestaciones por discapacidad",url:"https://www.argentina.gob.ar/normativa/nacional/ley-24901-47677/actualizacion"},

@@ -6,7 +6,7 @@ import { ogImage } from "@/lib/seo"
 
 export const revalidate = 3600
 export const metadata: Metadata = {
-  title: "Abogados de Accidentes de Trabajo, ART y Despidos | MG Legales",
+  title: "Abogados laborales en Bahía Blanca: ART y despidos | MG Legales",
   description: "Abogados laborales en Bahía Blanca. Accidentes de trabajo, reclamos a la ART, despidos, trabajo no registrado y diferencias salariales.",
   openGraph: { images: [ogImage],
     title: "Despidos, Accidentes de Trabajo y Enfermedades Profesionales | MG Legales",

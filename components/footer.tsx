@@ -14,7 +14,7 @@ export function Footer() {
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} Mazzarini &amp; Gatti · Estudio jurídico</span>
         <span>Berutti 323, Bahía Blanca · 25 de Mayo 243, Tornquist</span>
-        <Link href="/admin">Administración</Link>
+        <Link href="/admin" rel="nofollow">Administración</Link>
       </div>
     </>}/>
   </footer>

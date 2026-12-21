@@ -33,6 +33,6 @@ export function FAQSection({ includeGuide = false }: { includeGuide?: boolean })
   return <section id="preguntas" className="section-wrap split-section" aria-labelledby="faq-title">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema(faqs)) }} />
     <SectionHead eyebrow="Preguntas y respuestas" title="Preguntas frecuentes" id="faq-title" />
-    <div className="faq-list">{faqs.map(faq => <details key={faq.question} className="faq-item"><summary className="faq-question">{faq.question}</summary><div className="faq-answer">{faq.answer}{faq.question === "¿Qué es un amparo de salud?" && <a className="source-inline" href="https://www.argentina.gob.ar/normativa/nacional/ley-24467-804/texto" target="_blank" rel="noopener noreferrer">Constitución Nacional · art. 43 ↗</a>}</div></details>)}{includeGuide && <AmparoGuideQuestions className="practice-guide" />}</div>
+    <div className="faq-list">{faqs.map(faq => <details key={faq.question} className="faq-item"><summary className="faq-question">{faq.question}</summary><div className="faq-answer">{faq.answer}{faq.question === "¿Qué es un amparo de salud?" && <a className="source-inline" href="https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto" target="_blank" rel="noopener noreferrer">Constitución Nacional · art. 43 ↗</a>}</div></details>)}{includeGuide && <AmparoGuideQuestions className="practice-guide" />}</div>
   </section>
 }

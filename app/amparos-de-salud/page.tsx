@@ -30,10 +30,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.mglegales.com/amparos-de-salud",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
 }
 
 const casos = [

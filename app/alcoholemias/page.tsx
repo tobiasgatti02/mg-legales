@@ -23,6 +23,12 @@ const steps = [
   { title: "Presentamos la defensa", text: "Redactamos e ingresamos el descargo o impugnación ante el Juzgado de Faltas correspondiente (municipal o provincial de la región), y las apelaciones posteriores si correspondieren." },
 ]
 
+const faqs = [
+  { question: "¿Qué hago si me hicieron una multa por alcoholemia en Bahía Blanca?", answer: "Conservá el acta de infracción y el ticket del alcoholímetro, si te lo entregaron. Consultanos cuanto antes para revisar el expediente, el procedimiento y el plazo para presentar tu descargo." },
+  { question: "¿Puedo recuperar la licencia si me la retuvieron por alcoholemia?", answer: "Depende de la infracción y del estado del expediente. Evaluamos las alternativas de defensa y los pasos necesarios para recuperar el registro ante la autoridad competente." },
+  { question: "¿Dónde atienden consultas por alcoholemia?", answer: "Atendemos estos casos exclusivamente en Bahía Blanca y la zona, incluyendo Tornquist, Coronel Rosales, Punta Alta y Villarino." },
+]
+
 export default function Page() {
   return <PracticePage
     path={path}
@@ -43,6 +49,7 @@ export default function Page() {
       { title: "Análisis técnico del acta", text: "Verificamos si el alcoholímetro tenía la homologación y calibración vigente, y si el procedimiento cumplió con la ley." },
       { title: "Reducción de multa e inhabilitación", text: "Si no corresponde la nulidad total, buscamos atenuar el monto económico (UF) y el plazo de suspensión." },
     ] }]}
+    faqs={faqs}
     closing={{ title: "No dejes vencer los plazos ni pagues de más sin revisar antes tu multa.", cta: consultation }}
   >
     <section className="section-wrap" aria-labelledby="transito-proceso">

@@ -28,7 +28,7 @@ export function CommitmentSection() {
 
 export function AboutSection() {
   return <section id="estudio" className="section-wrap team-section" aria-labelledby="estudio-title">
-    <div className="team-copy">
+    <div id="nosotros" className="team-copy">
       <p className="eyebrow">El estudio</p>
       <h2 id="estudio-title" className="reveal-words"><SplitText text="Dres. Agustín Mazzarini y Agustín Gatti" /></h2>
       <p className="lead">Somos un estudio jurídico con sede en Bahía Blanca y Tornquist dedicado a brindar soluciones legales concretas en el fuero federal y provincial. Trabajamos con un enfoque práctico y humano, priorizando respuestas rápidas en situaciones urgentes y transparencia en cada etapa del proceso.</p>
