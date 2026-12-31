@@ -193,7 +193,7 @@ html.lenis { scroll-behavior: auto; }
 .skip-link { position: absolute; left: 15px; top: 10px; padding: 12px 20px; background: var(--foreground); color: var(--background); transform: translateY(-200%); }
 .skip-link:focus { transform: translateY(0); z-index: 5; }
 .site-nav { gap: clamp(10px,1.25vw,23px); }
-.site-nav a { font-size: 12px; }
+.site-nav a,.nav-areas > button { font-size: 12px; }
 .site-header__inner { gap: clamp(12px,1.8vw,25px); }
 .primary-link svg,.header-cta svg,.practice-card svg,.blog-row svg { transition: transform .32s cubic-bezier(.16,1,.3,1); }
 .primary-link:hover svg,.header-cta:hover svg,.practice-card:hover svg,.blog-row:hover svg { transform: translate(3px,-3px); }
@@ -375,7 +375,7 @@ section.section-wrap { padding-block: clamp(64px, 9vw, 128px); border-top: 1px s
 /* Header + practice-area dropdown */
 .site-header { transition: box-shadow .4s var(--ease); }
 .nav-areas { position: relative; }
-.nav-areas > button { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; background: none; border: 0; padding: 0; color: inherit; }
+.nav-areas > button { display: flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; color: inherit; }
 .nav-areas > button svg { transition: transform .4s var(--ease); }
 .nav-areas[data-open] > button svg { transform: rotate(180deg); }
 .nav-areas[data-open] .nav-label::after { transform: scaleX(1); }
